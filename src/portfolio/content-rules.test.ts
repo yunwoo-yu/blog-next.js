@@ -101,9 +101,9 @@ describe('포트폴리오 본문 규칙', () => {
 			.find(item => item.caseSlug === 'avatar-studio-performance')!;
 
 		expect(avatar.summary).toBe(
-			'인수한 WebGL 아바타 서비스의 3D 뷰에 Suspense 경계를 두고 CDN 자산 경로를 환경 변수 상수로 정리했습니다. 첫 콘텐츠 표시(FCP)는 3초 이상에서 400~600ms로 줄었습니다(Lighthouse 측정).',
+			'인수한 3D 아바타 서비스의 3D 뷰에 필요할 때 불러오는 경계(Suspense)를 두고 파일 주소(CDN)를 환경 변수 상수로 정리했습니다. 첫 콘텐츠 표시(FCP)는 3초 이상에서 400~600ms로 줄었습니다(Lighthouse 측정).',
 		);
-		expect(avatar.summary.length).toBeLessThanOrEqual(130);
+		expect(avatar.summary.length).toBeLessThanOrEqual(160);
 		for (const text of publicTexts()) {
 			expect(text, text).not.toMatch(/로딩 경계|3D 뷰의 로딩을|Suspense[^.]*로 (개선|단축)/);
 		}

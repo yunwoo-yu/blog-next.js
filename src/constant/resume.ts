@@ -249,7 +249,7 @@ const PROJECTS: ServiceProject[] = [
 				caseSlug: 'wellomarket-checkout',
 				date: '2026.02 ~ 2026.05',
 				summary:
-					'웰마켙 결제부터 배송조회·배송완료·리뷰 작성까지 사용자 화면과 입점업체 어드민 개발, 오픈 후 1개월간 결제 금액 관련 CS·API 에러 0건',
+					'상품 결제부터 배송 조회·리뷰 작성까지 고객 화면과 입점업체 주문 관리자 화면을 만들었고, 오픈 후 1개월간 결제 금액 관련 CS·API 에러 0건',
 				highlights: ['CS·API 에러 0건'],
 			},
 			{
@@ -257,7 +257,7 @@ const PROJECTS: ServiceProject[] = [
 				caseSlug: 'wello-responsive-search',
 				date: '2026.04',
 				summary:
-					'Wello PC 반응형 전환과 카테고리별 통합검색 구축, 검색 조건을 URL에 담아 공유·새로고침 후에도 복원, GA4 전후 비교 기준 데스크톱 평균 참여 시간 약 20% 증가',
+					'PC 화면을 화면 크기에 맞게 바뀌도록 고치고 카테고리별 통합검색을 만들었습니다. 검색 조건을 주소에 담아 링크 공유·새로고침에도 유지, GA4 전후 비교 기준 데스크톱 평균 참여 시간 약 20% 증가',
 				highlights: ['참여 시간 약 20% 증가'],
 			},
 			{
@@ -265,7 +265,7 @@ const PROJECTS: ServiceProject[] = [
 				caseSlug: 'donation-duplicate-guard',
 				date: '2025.12 ~ 2026.01',
 				summary:
-					'외부 지로 납부 구조의 고향사랑기부에서 결제 직전 최신 완료 이력을 재조회해 중복 기부를 확인하도록 개선(앱·웹뷰·웹 공통), 관련 CS 재문의 약 70% 감소(CS 담당자 전언)',
+					'고향사랑기부를 외부에서 납부하는 구조라 중복 기부가 생겨, 납부 직전에 최근 기부 내역을 다시 확인해 안내하도록 고침(앱·웹뷰·웹 공통), 관련 CS 재문의 약 70% 감소(CS 담당자 전언)',
 				highlights: ['CS 재문의 약 70% 감소'],
 			},
 			{
@@ -273,35 +273,35 @@ const PROJECTS: ServiceProject[] = [
 				caseSlug: 'mydata-integration',
 				date: '2025.12 ~ 2026.01',
 				summary:
-					'의료·통신·신용 마이데이터(KHIS·KOSCOM·NICE) 본인인증부터 전송요구·전자서명까지 연동 플로우와 재동의·철회·전송 이력 연결 관리 화면 개발, 일괄 철회는 일부 실패해도 실패한 항목만 안내',
+					'건강·통신·신용 정보를 가져오는 마이데이터(KHIS·KOSCOM·NICE) 연동을 개발했습니다. 본인인증부터 정보 요청·전자서명까지의 흐름과 재동의·철회·전송 이력 관리 화면을 만들고, 일괄 철회가 일부 실패하면 실패한 항목만 안내',
 				highlights: ['마이데이터(KHIS·KOSCOM·NICE)'],
 			},
 			{
 				title: 'React 19·Next.js 16 메이저 업그레이드',
 				date: '2025.12 ~ 2026.01',
 				summary:
-					'팀이 파트를 나눠 진행한 Wello 모노레포의 React 19, Next.js 16 메이저 업그레이드에서 코드모드로 비동기 params 등 변경 사항을 일괄 전환하고 맡은 파트에 적용',
-				highlights: ['코드모드로 비동기 params 등 변경 사항을 일괄 전환'],
+					'여러 앱이 모인 웰로 저장소를 React 19, Next.js 16으로 올리는 작업을 팀이 나눠 진행했습니다. 자동 변환 도구인 코드모드로 비동기 params 등 변경 사항을 일괄 전환하고 맡은 파트에 적용',
+				highlights: ['비동기 params 등 변경 사항을 일괄 전환'],
 			},
 			{
 				title: '번들 크기 줄이기: 라이브러리 교체와 tree shaking 정리',
 				date: '2025.12 ~ 2026.01',
 				summary:
-					'약 200KB 이상인 html2canvas-pro를 modern-screenshot으로 바꾸고 lottie-web은 SVG 전용 빌드로 줄였으며, 앱마다 감싸던 Radix Theme를 걷어내고 sideEffects 설정을 더해 번들러가 안 쓰는 코드를 걸러내게 함',
+					'처음 내려받는 코드 크기를 줄였습니다. 200KB 넘던 화면 캡처 라이브러리를 가벼운 것으로 바꾸고, 애니메이션 라이브러리는 필요한 기능만 담은 버전으로 줄였으며, 중복 스타일 래퍼를 걷어내고 sideEffects 설정을 더해 번들러가 안 쓰는 코드를 걸러내게 함',
 				highlights: ['sideEffects 설정을 더해 번들러가 안 쓰는 코드를 걸러내게 함'],
 			},
 			{
 				title: 'SSR 환경의 로그인 세션·개인화 데이터 오류 수정',
 				date: '2025.12 ~ 2026.01',
 				summary:
-					'로그인 후 이동이 클라이언트 내비게이션이라 서버가 새 쿠키를 못 읽던 세션 갱신 문제와, 캐시 때문에 다른 사용자의 지역 소식이 보이던 문제, 마이페이지 로그인 여부 판단 지연으로 생기던 화면 깜빡임을 고침',
+					'서버에서 먼저 그리는 화면(SSR)의 오류 세 가지를 고쳤습니다. 로그인 직후 서버가 새 로그인 정보를 못 읽던 문제, 캐시 때문에 다른 사용자의 지역 소식이 보이던 문제, 마이페이지 화면이 깜빡이던 문제',
 				highlights: ['다른 사용자의 지역 소식이 보이던 문제'],
 			},
 			{
 				title: 'API 쿼리 계층을 자동 생성 클라이언트로 전환',
 				date: '2025.12',
 				summary:
-					'직접 감싸 관리하던 API 호출과 쿼리키 팩토리를 OpenAPI 스펙에서 만든 클라이언트와 팩토리 함수로 바꾸고 기존 호출부를 옮겨 수동 래퍼 코드를 없앰',
+					'직접 짜 관리하던 서버 요청 코드를 API 명세(OpenAPI)로 자동 생성한 코드로 바꾸고 기존 호출부를 옮겨 수동 래퍼 코드를 없앰',
 				highlights: ['수동 래퍼 코드를 없앰'],
 			},
 		],
@@ -319,7 +319,7 @@ const PROJECTS: ServiceProject[] = [
 				caseSlug: 'wellobiz-chakra-zod',
 				date: '2026.01',
 				summary:
-					'Wello-biz의 Chakra UI·yup·Swiper 등 레거시 스택을 공통 디자인 시스템·Tailwind·Zod·Embla로 전환해 모노레포 다른 앱과 UI·검증 방식을 통일하고, 입력·출력 타입이 다른 폼도 받는 Zod 폼 resolver를 직접 작성',
+					'Wello-biz만 오래된 UI·검증 도구(Chakra UI·yup·Swiper)를 써서, 다른 앱과 같은 도구(공통 디자인 시스템·Tailwind·Zod·Embla)로 바꿔 통일했습니다. 입력·출력 형태가 다른 폼도 받도록 Zod 폼 resolver를 직접 작성',
 				highlights: ['Zod 폼 resolver를 직접 작성'],
 			},
 		],
@@ -336,14 +336,14 @@ const PROJECTS: ServiceProject[] = [
 				caseSlug: 'admin-session-refresh',
 				date: '2026.01',
 				summary:
-					'Next.js·Vue 통합 어드민에서 401 응답 시 토큰을 갱신해 재요청하고 동시 갱신은 한 번으로 묶었으며, 쿠키를 접속 도메인별로 분리해 탭 2개 작업 시 로그아웃되던 문제 해소',
+					'운영자가 쓰는 어드민에서 로그인 만료 시 자동으로 로그인을 연장하고 요청을 다시 보내도록 했고(동시 연장은 한 번으로 묶음), 두 서비스의 로그인 정보가 섞이지 않게 분리해 탭 2개 작업 시 로그아웃되던 문제 해소',
 				highlights: ['로그아웃되던 문제 해소'],
 			},
 			{
 				title: '관리자 페이지 ISMS-P 인증 심사 결함 조치',
 				date: '2025.12 ~ 2026.01',
 				summary:
-					'웰로·웰로비즈 관리자 페이지의 개인정보 목록을 검색할 때만 조회하도록 바꾸고 열람 사유 선택·확인 절차를 추가해 ISMS-P 인증 심사 결함 조치',
+					'관리자 페이지에서 개인정보 목록이 처음부터 전부 보이던 것을 검색할 때만 조회하도록 바꾸고, 열람 사유를 선택·확인하는 절차를 추가해 ISMS-P 인증 심사 결함 조치',
 				highlights: ['ISMS-P 인증 심사 결함 조치'],
 			},
 		],
@@ -360,7 +360,7 @@ const PROJECTS: ServiceProject[] = [
 				caseSlug: 'ai-chatbot-cms',
 				date: '2025.01 ~ 2025.08',
 				summary:
-					'OpenAI Assistants 챗봇의 스트림 응답·읽던 위치 유지와 지식 파일 관리 CMS 개발. 고객사 코드로 설정을 조회해 서버에서 메타데이터·Open Graph를 생성하고, 운영자가 CMS에서 값을 바꾸면 프론트엔드 재배포 없이 반영',
+					'AI 챗봇의 스트림 응답(답변이 이어서 나옴)·읽던 위치 유지와 지식 파일 관리 CMS를 개발. 고객사 코드로 설정을 조회해 서버에서 메타데이터·Open Graph(링크 미리보기)를 만들고, 운영자가 CMS에서 값을 바꾸면 프론트엔드 재배포 없이 반영',
 				highlights: ['읽던 위치 유지', '프론트엔드 재배포 없이 반영'],
 				links: [
 					{
@@ -383,7 +383,7 @@ const PROJECTS: ServiceProject[] = [
 				caseSlug: 'swing-frontend',
 				date: '2024.01 ~ 2024.07',
 				summary:
-					'Swing 서비스 웹(Webpack 5) 프론트엔드를 단독 개발하고 관리자 CMS(Vite) 프론트엔드를 개발, 웹 로그인 토큰을 쿠키로 공유해 Unity WebGL 가상 오피스가 인증하도록 연동(Unity 개발은 담당하지 않음)',
+					'가상 오피스 서비스 Swing의 사용자 웹 프론트엔드를 단독 개발하고 관리자 CMS 화면도 개발했습니다. 웹 로그인 정보를 쿠키로 공유해 3D 가상 오피스(Unity WebGL)도 인증되도록 연동(Unity 개발은 담당하지 않음)',
 				highlights: ['프론트엔드를 단독 개발'],
 			},
 		],
@@ -400,7 +400,7 @@ const PROJECTS: ServiceProject[] = [
 				caseSlug: 'avatar-studio-performance',
 				date: '2023.10 ~ 2023.12',
 				summary:
-					'인수한 WebGL 아바타 서비스의 3D 뷰에 Suspense 경계를 두고 CDN 자산 경로를 환경 변수 상수로 정리했습니다. 첫 콘텐츠 표시(FCP)는 3초 이상에서 400~600ms로 줄었습니다(Lighthouse 측정).',
+					'인수한 3D 아바타 서비스의 3D 뷰에 필요할 때 불러오는 경계(Suspense)를 두고 파일 주소(CDN)를 환경 변수 상수로 정리했습니다. 첫 콘텐츠 표시(FCP)는 3초 이상에서 400~600ms로 줄었습니다(Lighthouse 측정).',
 				highlights: ['400~600ms로 줄었습니다'],
 			},
 		],
