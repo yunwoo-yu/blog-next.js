@@ -5,9 +5,10 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import PortfolioPrintPage, { metadata } from '@/app/portfolio/print/page';
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
-import { META_AUTHOR_NAME } from '@/constant';
+import { META_AUTHOR_NAME, WWW_BASE_URL } from '@/constant';
 import RESUME from '@/constant/resume';
 import { EXAMPLE_NOTICE, getExampleScreen } from '@/portfolio/examples';
+import { buildCasePath } from '@/portfolio/links';
 import { getPortfolioExperience, PORTFOLIO_KEY_RESULTS } from '@/portfolio/overview';
 import {
 	getPrintContacts,
@@ -233,6 +234,10 @@ describe('/portfolio/print', () => {
 			expect(rows.map(row => row.dataset.otherItem)).toEqual(getPrintOthers().map(entry => entry.item.slug));
 			for (const [index, { item, line }] of getPrintOthers().entries()) {
 				expect(rows[index].textContent).toBe(`${item.title}${item.organization} · ${item.period}${line}`);
+				expect(within(rows[index]).getByRole('link', { name: item.title })).toHaveAttribute(
+					'href',
+					`${WWW_BASE_URL}${buildCasePath(item.slug)}`,
+				);
 				expect(container.querySelector(`[data-print-case="${item.slug}"]`)).toBeNull();
 			}
 		});

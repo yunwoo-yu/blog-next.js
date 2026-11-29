@@ -1,3 +1,5 @@
+import { WWW_BASE_URL } from '@/constant';
+import { buildCasePath } from '@/portfolio/links';
 import { getPrintOthers, getPrintReferences, PRINT_PORTFOLIO_URL } from '@/portfolio/print';
 import { cn } from '@/utils/utils';
 
@@ -26,7 +28,9 @@ const PrintOthers = () => {
 						data-other-item={item.slug}
 						className="break-inside-avoid border-t-[0.5pt] border-print-rule py-[2.5mm] first:border-t-0">
 						<p className="text-[10pt] font-bold text-print-ink">
-							{item.title}
+							<a href={`${WWW_BASE_URL}${buildCasePath(item.slug)}`} className="underline underline-offset-2">
+								{item.title}
+							</a>
 							<span className="ml-[2mm] text-[9pt] font-normal text-print-ink-3">
 								{item.organization} · {item.period}
 							</span>

@@ -45,13 +45,12 @@ export const PRINT_FEATURED: readonly PrintFeatured[] = [
 	},
 	{
 		slug: 'admin-session-refresh',
-		oneLine:
-			'401을 받으면 토큰을 갱신해 다시 요청하고, 다른 탭이 먼저 갱신했는지는 쿠키의 토큰과 비교해 판단하게 했습니다.',
+		oneLine: '생성 API 클라이언트는 요청 토큰과 현재 쿠키를 비교해 재요청하고, 같은 실행 환경의 갱신은 공유했습니다.',
 	},
 	{
 		slug: 'donation-duplicate-guard',
 		oneLine:
-			'이전 납부 결과가 서비스 내역에 반영된 뒤 최신 이력을 다시 조회하고, 완료 이력이 있으면 사용자가 기부를 계속할지 고르게 했습니다.',
+			'정산 요청 결과를 기다린 뒤 최신 완료 이력을 조회하고, 이력이 있으면 사용자가 기부를 계속할지 고르게 했습니다.',
 	},
 	{
 		slug: 'avatar-studio-performance',
@@ -68,7 +67,7 @@ export const PRINT_OTHERS: readonly PrintOther[] = [
 	},
 	{
 		slug: 'wellobiz-chakra-zod',
-		line: '화면 구성·검증 도구를 공통 기준으로 바꾸고, 배열·객체 안의 입력 칸에도 오류가 표시되게 검증 결과를 연결했습니다.',
+		line: '기업정보 폼의 로고·주소는 looseObject로 보존했습니다. resolver는 파싱 결과·중첩 오류를 연결합니다. UI는 공통 디자인 시스템으로 맞췄습니다.',
 	},
 	{
 		slug: 'swing-frontend',

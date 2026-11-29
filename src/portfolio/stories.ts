@@ -95,7 +95,7 @@ export const STORIES: CaseStory[] = [
 			},
 			{
 				problem: '결제 직전에 재고가 소진되거나 주문이 만료될 때',
-				fix: '결제 버튼을 누르면 체크아웃을 다시 호출해 서버가 재고와 쿠폰을 검증하게 하고, 재고 오류는 안내 창으로 알린 뒤 장바구니에서 다시 고르게 했습니다.',
+				fix: '결제 버튼을 누르면 체크아웃을 호출해 서버가 재고와 쿠폰을 검증하게 하고, 재고 오류는 안내 창으로 알린 뒤 장바구니에서 다시 고르게 했습니다.',
 				basis: 'code',
 				diagram: {
 					actors: ['결제 화면', '체크아웃 API', '장바구니'],
@@ -215,7 +215,7 @@ export const STORIES: CaseStory[] = [
 			},
 			{
 				problem: 'Zod가 선언하지 않은 값을 제출 데이터에서 지우는 문제',
-				fix: '값을 그대로 보내야 하는 폼의 검증 설정을 looseObject로 바꿔 필드가 빠지지 않게 했습니다.',
+				fix: '기업 기본정보 폼의 검증 스키마 밖에 있던 로고·주소 부가값을 looseObject로 보존했습니다. resolver는 파싱 결과를 반환하고 중첩 오류를 입력 칸에 연결합니다.',
 				basis: 'resume',
 			},
 		],
@@ -234,7 +234,7 @@ export const STORIES: CaseStory[] = [
 		troubles: [
 			{
 				problem: '같은 탭의 요청 여러 개가 동시에 401을 받을 때',
-				fix: '같은 탭 안에서 진행 중인 갱신 Promise를 함께 기다리게 했고, 다른 탭이 먼저 갱신했는지는 쿠키 토큰 비교로 확인했습니다.',
+				fix: '같은 실행 환경 안에서 진행 중인 갱신 Promise를 함께 기다리게 했습니다. Next.js 생성 API 클라이언트는 요청 토큰과 현재 쿠키를 비교하지만, 탭 사이의 갱신을 직렬화하는 잠금은 아닙니다.',
 				basis: 'resume',
 				diagram: {
 					actors: ['같은 탭 요청 A', '같은 탭 요청 B', '인증 서버'],
@@ -249,14 +249,14 @@ export const STORIES: CaseStory[] = [
 			},
 			{
 				problem: '다른 탭이 먼저 토큰을 갱신했을 때',
-				fix: '다르면 갱신 없이 쿠키의 토큰으로 바로 다시 요청했습니다.',
+				fix: '생성 API 클라이언트에서 실패한 요청 토큰과 현재 쿠키가 다르면 그 값으로 재요청하고, 갱신 실패 뒤에도 쿠키를 다시 확인했습니다.',
 				basis: 'code',
 				diagram: {
 					actors: ['탭 1', '쿠키', '탭 2', '인증 서버'],
 					steps: [
 						{ from: 0, to: 1, label: '갱신 성공, 새 토큰을 쿠키에 저장' },
 						{ from: 2, to: 3, label: '옛 토큰으로 요청, 401', tone: 'problem' },
-						{ from: 2, to: 1, label: '실패한 토큰과 쿠키의 토큰 비교', tone: 'fix' },
+						{ from: 2, to: 1, label: '생성 API: 실패한 요청 토큰과 현재 쿠키 비교', tone: 'fix' },
 						{ from: 2, to: 3, label: '다르면 갱신 없이 쿠키의 토큰으로 재요청', tone: 'fix' },
 					],
 				},
@@ -282,7 +282,7 @@ export const STORIES: CaseStory[] = [
 		troubles: [
 			{
 				problem: '정산이 끝나기 전에 최신 이력을 조회하면 생기는 중복',
-				fix: '진입할 때 정산 요청을 한 번 보내 Promise를 보관하고, 결제 버튼을 누르면 그 결과를 기다린 뒤 최신 완료 이력을 조회하게 순서를 고정했습니다.',
+				fix: '진입할 때 정산 요청을 한 번 보내 Promise를 보관하고, 결제 버튼을 누르면 그 결과를 기다린 뒤 최신 완료 이력을 조회합니다. 정산 실패에도 조회는 진행하므로 정산 성공이나 서버의 중복 납부 방지를 보장하는 구조는 아닙니다.',
 				basis: 'resume',
 				diagram: {
 					actors: ['사용자', '기부 화면', '서버'],
@@ -292,7 +292,7 @@ export const STORIES: CaseStory[] = [
 						{ from: 1, to: 2, label: '정산이 끝나기 전에 최신 완료 이력 조회', tone: 'problem' },
 						{ from: 2, to: 1, label: '직전 납부가 이력에 없어 중복 확인을 통과할 수 있음', tone: 'problem' },
 						{ from: 1, to: 2, label: '정산이 끝나기를 기다린 뒤 최신 완료 이력 조회', tone: 'fix' },
-						{ from: 2, to: 1, label: '직전 납부까지 포함된 이력, 있으면 모달로 확인', tone: 'fix' },
+						{ from: 2, to: 1, label: '조회된 완료 이력이 있으면 모달로 확인', tone: 'fix' },
 					],
 				},
 			},
