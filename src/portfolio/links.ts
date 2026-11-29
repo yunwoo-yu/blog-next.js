@@ -1,4 +1,4 @@
-import { BLOG_POSTS_PATH, GITHUB_URL, LINKEDIN_URL, PORTFOLIO_PATH, RESUME_PATH } from '@/constant';
+import { BLOG_POSTS_PATH, GITHUB_URL, LINKEDIN_URL, PORTFOLIO_PATH } from '@/constant';
 
 /**
  * 클라이언트 컴포넌트가 가져오는 포트폴리오 상수. 이력서 원문(@/constant/resume)을 import 하면
@@ -16,7 +16,6 @@ export interface PortfolioLink {
 }
 
 export const PORTFOLIO_LINKS = {
-	resume: { label: '이력서', href: RESUME_PATH, external: false },
 	posts: { label: '블로그', href: BLOG_POSTS_PATH, external: false },
 	github: { label: 'GitHub', href: GITHUB_URL, external: true },
 	linkedin: { label: 'LinkedIn', href: LINKEDIN_URL, external: true },

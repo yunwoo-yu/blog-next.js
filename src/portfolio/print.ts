@@ -4,7 +4,6 @@ import {
 	GITHUB_URL,
 	META_AUTHOR_NAME,
 	PORTFOLIO_PATH,
-	RESUME_PATH,
 	REVERSE_INFINITE_SCROLL_POST_URL,
 	WWW_BASE_URL,
 } from '@/constant';
@@ -140,12 +139,11 @@ export const pickPrintTroubles = <T extends { diagram?: Pick<SequenceDiagram, 's
 
 export const getPrintTroubles = (slug: string) => pickPrintTroubles(getVisibleStory(getStory(slug)).troubles);
 
-/** 표지·마지막 쪽에 싣는 연락처 4줄. */
+/** 표지·마지막 쪽에 싣는 연락처. */
 export const getPrintContacts = () => [
 	{ label: '이메일', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
 	{ label: 'GitHub', value: GITHUB_URL, href: GITHUB_URL },
 	{ label: '블로그', value: WWW_BASE_URL, href: WWW_BASE_URL },
-	{ label: '이력서', value: `${WWW_BASE_URL}${RESUME_PATH}`, href: `${WWW_BASE_URL}${RESUME_PATH}` },
 ];
 
 /** 표지의 경력 줄(회사·기간). */

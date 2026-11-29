@@ -5,7 +5,6 @@ import { resolve } from 'node:path';
 import { render, screen } from '@testing-library/react';
 
 import { PORTFOLIO_CASES } from '@/portfolio/cases';
-import ResumePage, { metadata as resumeMetadata } from '../resume/page';
 import robots from '../robots';
 import sitemap from '../sitemap';
 import CasePage, { dynamicParams, generateMetadata, generateStaticParams } from './[slug]/page';
@@ -98,25 +97,9 @@ describe('sitemap / robots', () => {
 		expect(urls.filter(url => url.startsWith('https://ycow-dev.com/portfolio/'))).toHaveLength(9);
 	});
 
-	it('robots 는 /resume 과 /portfolio 를 막지 않아 크롤러가 /resume 의 noindex 를 읽게 한다', () => {
+	it('공개 포트폴리오의 크롤링을 허용한다', () => {
 		const rules = robots().rules as { disallow: string[] };
 
-		expect(rules.disallow).not.toContain('/resume');
-		expect(rules.disallow.some(path => '/resume'.startsWith(path))).toBe(false);
 		expect(rules.disallow.some(path => '/portfolio'.startsWith(path))).toBe(false);
-	});
-});
-
-describe('/resume', () => {
-	it('noindex 를 유지한다', () => {
-		expect(resumeMetadata.robots).toMatchObject({ index: false, follow: false });
-	});
-
-	it('모바일 차단 안내 없이 이력서 본문을 렌더한다', () => {
-		const { container } = render(<ResumePage />);
-
-		expect(container.textContent).not.toContain('모바일 환경은 지원하지 않습니다');
-		expect(container.querySelector('.hidden.md\\:block')).toBeNull();
-		expect(screen.getByRole('heading', { name: '경력' })).toBeInTheDocument();
 	});
 });

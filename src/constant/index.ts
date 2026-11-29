@@ -8,6 +8,7 @@ export const WWW_BASE_URL = 'https://www.ycow-dev.com';
 
 export const BLOG_POSTS_PATH = '/blog/posts';
 export const RESUME_PATH = '/resume';
+export const RESUME_ARCHIVE_PATH = `${RESUME_PATH}/archive/2026-10-15`;
 export const CAREER_PATH = '/career';
 export const PORTFOLIO_PATH = '/portfolio';
 
@@ -89,9 +90,5 @@ export const WEB_PATH = {
 	PORTFOLIO: {
 		path: () => PORTFOLIO_PATH,
 		label: 'Portfolio',
-	},
-	RESUME: {
-		path: () => RESUME_PATH,
-		label: 'Resume',
 	},
 };

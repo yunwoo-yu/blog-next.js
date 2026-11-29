@@ -52,7 +52,6 @@ const Header = () => {
 								aria-current={pathname.startsWith(item.path()) ? 'page' : undefined}
 								className={cn(
 									navigationMenuTriggerStyle(),
-									// 메뉴가 3개가 되어 좁은 화면에서 오른쪽 아이콘이 잘리지 않게 안쪽 여백을 줄인다.
 									'bg-transparent px-2 sm:px-4',
 									pathname.startsWith(item.path()) && 'bg-muted font-semibold',
 								)}>
@@ -71,7 +70,7 @@ const Header = () => {
 							<GitHubIcon width={16} height={16} />
 						</Link>
 					</li>
-					{/* 좁은 화면에서는 메뉴 3개와 겹치지 않게 LinkedIn 아이콘을 숨긴다(푸터에 링크가 있다). */}
+					{/* 좁은 화면에서 메뉴와 겹치지 않게 LinkedIn 아이콘을 숨긴다(푸터에 링크가 있다). */}
 					<li className="hidden sm:block">
 						<Link href={LINKEDIN_URL} target="_blank" aria-label="LinkedIn 프로필 열기" className={iconLinkStyle}>
 							<LinkedInIcon width={16} height={16} />

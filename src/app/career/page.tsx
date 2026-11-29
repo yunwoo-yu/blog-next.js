@@ -1,5 +1,10 @@
 import { redirect } from 'next/navigation';
 
+import { RESUME_PATH } from '@/constant';
+
+import { requireLocalResume } from '../resume/require-local-resume';
+
 export default function CareerPage() {
-	redirect('/resume');
+	requireLocalResume();
+	redirect(RESUME_PATH);
 }

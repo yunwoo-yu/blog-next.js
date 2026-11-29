@@ -85,6 +85,10 @@
 }
 
 @media print {
+  html:has([data-resume-archive]) {
+    color-scheme: light !important;
+  }
+
   :root,
   .dark {
     --background: 0 0% 100%;

@@ -76,7 +76,7 @@ describe('/portfolio/print', () => {
 		}
 	});
 
-	it('표지: 이름·총 경력·경력 기간·연락처 4개·기술 스택이 이력서와 같다', () => {
+	it('표지: 이름·총 경력·경력 기간·공개 연락처·기술 스택을 보여 준다', () => {
 		const { container } = render(<PortfolioPrintPage />);
 		const cover = pageOf(container, 'cover');
 
@@ -87,7 +87,8 @@ describe('/portfolio/print', () => {
 			expect(cover.textContent).toContain(period);
 		}
 		for (const { value } of getPrintContacts()) expect(cover.textContent).toContain(value);
-		expect(getPrintContacts()).toHaveLength(4);
+		expect(getPrintContacts()).toHaveLength(3);
+		expect(cover.querySelector('a[href$="/resume"]')).toBeNull();
 		for (const skill of getPrintSkills()) expect(cover.textContent).toContain(skill);
 		expect(cover.textContent).toContain(`${RESUME.projects.length}개 서비스`);
 		expect(cover.textContent).toContain(PRINT_IDENTITY_CLAIM);

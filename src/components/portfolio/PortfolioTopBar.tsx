@@ -19,11 +19,6 @@ const PortfolioTopBar = () => (
 			</Link>
 			<ul className="flex items-center">
 				<li>
-					<Link href={PORTFOLIO_LINKS.resume.href} className={linkStyle}>
-						{PORTFOLIO_LINKS.resume.label}
-					</Link>
-				</li>
-				<li>
 					<Link href={PORTFOLIO_LINKS.posts.href} className={linkStyle}>
 						{PORTFOLIO_LINKS.posts.label}
 					</Link>

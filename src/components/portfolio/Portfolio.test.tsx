@@ -24,13 +24,13 @@ afterEach(() => {
 });
 
 describe('PortfolioTopBar', () => {
-	it('이름과 이력서·블로그·GitHub 텍스트 링크를 가진다', () => {
+	it('이름과 블로그·GitHub 링크를 보여 주고 로컬 이력서 링크를 숨긴다', () => {
 		render(<PortfolioTopBar />);
 
 		const nav = screen.getByRole('navigation', { name: '포트폴리오 내비게이션' });
 
 		expect(within(nav).getByRole('link', { name: '유윤우' })).toHaveAttribute('href', '/portfolio');
-		expect(within(nav).getByRole('link', { name: '이력서' })).toHaveAttribute('href', '/resume');
+		expect(within(nav).queryByRole('link', { name: '이력서' })).not.toBeInTheDocument();
 		expect(within(nav).getByRole('link', { name: '블로그' })).toHaveAttribute('href', '/blog/posts');
 
 		const github = within(nav).getByRole('link', { name: /GitHub/ });
@@ -41,13 +41,13 @@ describe('PortfolioTopBar', () => {
 });
 
 describe('PortfolioOverview', () => {
-	it('히어로는 큰 이름과 프로젝트 보기·이력서 보기 버튼을 가진다', () => {
+	it('히어로는 이름과 프로젝트 보기 버튼을 보여 주고 로컬 이력서 링크를 숨긴다', () => {
 		render(<PortfolioOverview />);
 
 		expect(screen.getByRole('heading', { level: 1, name: '유윤우' })).toBeInTheDocument();
 		expect(document.body.textContent).not.toContain('만들어 온');
 		expect(screen.getByRole('link', { name: '프로젝트 보기' })).toHaveAttribute('href', '#projects');
-		expect(screen.getByRole('link', { name: '이력서 보기' })).toHaveAttribute('href', '/resume');
+		expect(screen.queryByRole('link', { name: '이력서 보기' })).not.toBeInTheDocument();
 		expect(document.getElementById('projects')).not.toBeNull();
 	});
 

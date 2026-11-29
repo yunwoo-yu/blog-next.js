@@ -6,12 +6,7 @@ import { META_AUTHOR_NAME } from '@/constant';
 import RESUME from '@/constant/resume';
 import { buildCasePath, PORTFOLIO_CASES, type PortfolioCase } from '@/portfolio/cases';
 import { getCaseCover } from '@/portfolio/covers';
-import {
-	getPortfolioActivities,
-	getPortfolioExperience,
-	PORTFOLIO_KEY_RESULTS,
-	PORTFOLIO_LINKS,
-} from '@/portfolio/overview';
+import { getPortfolioActivities, getPortfolioExperience, PORTFOLIO_KEY_RESULTS } from '@/portfolio/overview';
 import { cn } from '@/utils/utils';
 
 import CaseRow from './CaseRow';
@@ -59,11 +54,6 @@ const PortfolioOverview = () => {
 						<a href="#projects" className={cn(buttonBase, PRIMARY_BUTTON_CLASS)}>
 							프로젝트 보기
 						</a>
-						<Link
-							href={PORTFOLIO_LINKS.resume.href}
-							className={cn(buttonBase, 'bg-pf-gray-100 text-pf-gray-800 hover:bg-pf-gray-200')}>
-							이력서 보기
-						</Link>
 					</div>
 				</section>
 

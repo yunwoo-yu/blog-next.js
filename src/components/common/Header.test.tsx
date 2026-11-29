@@ -13,14 +13,15 @@ vi.mock('@/hooks/useScrollDirection', () => ({ default: () => true }));
 vi.mock('./ModeToggle', () => ({ ModeToggle: () => null }));
 
 describe('Header', () => {
-	it('블로그·포트폴리오·이력서 메뉴를 각자의 경로로 연결한다', () => {
+	it('공개 메뉴에는 블로그와 포트폴리오만 보여 준다', () => {
 		pathname.current = '/blog/posts';
 		render(<Header />);
 
 		for (const item of Object.values(WEB_PATH)) {
 			expect(screen.getByRole('link', { name: item.label })).toHaveAttribute('href', item.path());
 		}
-		expect(Object.values(WEB_PATH).map(item => item.label)).toEqual(['Posts', 'Portfolio', 'Resume']);
+		expect(Object.values(WEB_PATH).map(item => item.label)).toEqual(['Posts', 'Portfolio']);
+		expect(screen.queryByRole('link', { name: 'Resume' })).not.toBeInTheDocument();
 	});
 
 	it('360px 미만에서 GitHub 아이콘을 숨겨 메뉴와 테마 버튼의 폭을 확보한다', () => {
@@ -34,13 +35,12 @@ describe('Header', () => {
 	});
 
 	it('현재 경로의 메뉴만 현재 페이지로 표시한다', () => {
-		pathname.current = '/resume';
+		pathname.current = '/portfolio';
 		render(<Header />);
 
 		const nav = screen.getAllByRole('navigation')[0];
 
-		expect(within(nav).getByRole('link', { name: 'Resume' })).toHaveAttribute('aria-current', 'page');
+		expect(within(nav).getByRole('link', { name: 'Portfolio' })).toHaveAttribute('aria-current', 'page');
 		expect(within(nav).getByRole('link', { name: 'Posts' })).not.toHaveAttribute('aria-current');
-		expect(within(nav).getByRole('link', { name: 'Portfolio' })).not.toHaveAttribute('aria-current');
 	});
 });

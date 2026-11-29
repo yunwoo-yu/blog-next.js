@@ -64,14 +64,18 @@ export default function RootLayout({
 						},
 					}}
 				/>
-				<SpeedInsights />
-				<Analytics />
-				<Script
-					async
-					src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5735722585151965"
-					crossOrigin="anonymous"
-					strategy="afterInteractive"
-				/>
+				{process.env.NODE_ENV === 'production' && (
+					<>
+						<SpeedInsights />
+						<Analytics />
+						<Script
+							async
+							src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5735722585151965"
+							crossOrigin="anonymous"
+							strategy="afterInteractive"
+						/>
+					</>
+				)}
 			</body>
 		</html>
 	);
