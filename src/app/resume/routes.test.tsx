@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 
 import { readFile } from 'node:fs/promises';
-import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { render, screen } from '@testing-library/react';
 
@@ -69,7 +68,7 @@ it('개발 환경에서 최신 이력서 본문과 아카이브 링크를 렌더
 	expect(screen.getByRole('link', { name: '2026년 10월 15일 버전' })).toHaveAttribute('href', RESUME_ARCHIVE_PATH);
 });
 
-it('개발 환경에서 로컬 이력서를 회사·서비스·프로젝트 상세 순서로 렌더한다', async () => {
+it('개발 환경에서 저장소의 JSON을 읽어 회사·서비스·프로젝트 상세 순서로 렌더한다', async () => {
 	vi.stubEnv('NODE_ENV', 'development');
 	vi.mocked(readFile).mockResolvedValue(
 		JSON.stringify({
@@ -104,10 +103,7 @@ it('개발 환경에서 로컬 이력서를 회사·서비스·프로젝트 상�
 	);
 	const { container } = render(await ResumeArchivePage());
 
-	expect(readFile).toHaveBeenCalledWith(
-		join(homedir(), '.local', 'share', 'blog-next', 'resume-2026-10-15.json'),
-		'utf8',
-	);
+	expect(readFile).toHaveBeenCalledWith(join(process.cwd(), 'data', 'resume-2026-10-15.json'), 'utf8');
 	expect(screen.getByText('이전 이력서의 편집된 내용')).toBeInTheDocument();
 	expect(screen.getByRole('heading', { name: '자기소개' })).toHaveClass('after:bg-violet-200');
 	expect(screen.getByRole('heading', { level: 4, name: '회사 이름' }).closest('article')).toHaveClass('border-l');

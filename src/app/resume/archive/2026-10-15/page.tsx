@@ -1,5 +1,4 @@
 import { readFile } from 'node:fs/promises';
-import { homedir } from 'node:os';
 import { join } from 'node:path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -19,12 +18,12 @@ export const metadata: Metadata = {
 	robots: { index: false, follow: false },
 };
 
-const archiveFile = () => join(homedir(), '.local', 'share', 'blog-next', 'resume-2026-10-15.json');
+const archiveFile = join(process.cwd(), 'data', 'resume-2026-10-15.json');
 
 export default async function ResumeArchivePage() {
 	requireLocalResume();
 
-	const source = await readFile(archiveFile(), 'utf8').catch((error: NodeJS.ErrnoException) => {
+	const source = await readFile(archiveFile, 'utf8').catch((error: NodeJS.ErrnoException) => {
 		if (error.code === 'ENOENT') notFound();
 		throw error;
 	});
