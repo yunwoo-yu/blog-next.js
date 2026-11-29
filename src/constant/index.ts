@@ -91,4 +91,8 @@ export const WEB_PATH = {
 		path: () => PORTFOLIO_PATH,
 		label: 'Portfolio',
 	},
+	RESUME: {
+		path: () => RESUME_PATH,
+		label: 'Resume',
+	},
 };

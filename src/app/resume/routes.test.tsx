@@ -24,13 +24,21 @@ afterEach(() => {
 	vi.resetAllMocks();
 });
 
-it('프로덕션에서는 세 경로 모두 404를 반환하고 아카이브 파일을 읽지 않는다', async () => {
+it('프로덕션에 최신 이력서를 렌더하고 아카이브 접근과 링크를 차단한다', async () => {
 	vi.stubEnv('NODE_ENV', 'production');
 
-	expect(() => ResumePage()).toThrow('NEXT_HTTP_ERROR_FALLBACK;404');
-	expect(() => CareerPage()).toThrow('NEXT_HTTP_ERROR_FALLBACK;404');
+	render(<ResumePage />);
+
+	expect(screen.getByRole('heading', { name: '경력' })).toBeInTheDocument();
+	expect(screen.queryByRole('link', { name: '2026년 10월 15일 버전' })).not.toBeInTheDocument();
 	await expect(ResumeArchivePage()).rejects.toThrow('NEXT_HTTP_ERROR_FALLBACK;404');
 	expect(readFile).not.toHaveBeenCalled();
+});
+
+it('프로덕션에서 /career를 최신 이력서로 연결한다', () => {
+	vi.stubEnv('NODE_ENV', 'production');
+
+	expect(CareerPage).toThrow(expect.objectContaining({ digest: 'NEXT_REDIRECT;replace;/resume;307;' }));
 });
 
 it('두 이력서의 noindex 설정을 유지한다', () => {
@@ -43,7 +51,10 @@ it('로컬 실행 옵션이 꺼져 있으면 개발 환경에서도 아카이브
 	vi.stubEnv('NODE_ENV', 'development');
 	vi.stubEnv('BLOG_NEXT_LOCAL_RESUME', undefined);
 
-	expect(() => ResumePage()).toThrow('NEXT_HTTP_ERROR_FALLBACK;404');
+	render(<ResumePage />);
+
+	expect(screen.getByRole('heading', { name: '경력' })).toBeInTheDocument();
+	expect(screen.queryByRole('link', { name: '2026년 10월 15일 버전' })).not.toBeInTheDocument();
 	await expect(ResumeArchivePage()).rejects.toThrow('NEXT_HTTP_ERROR_FALLBACK;404');
 	expect(readFile).not.toHaveBeenCalled();
 });

@@ -13,15 +13,14 @@ vi.mock('@/hooks/useScrollDirection', () => ({ default: () => true }));
 vi.mock('./ModeToggle', () => ({ ModeToggle: () => null }));
 
 describe('Header', () => {
-	it('공개 메뉴에는 블로그와 포트폴리오만 보여 준다', () => {
+	it('공개 메뉴에 최신 이력서 링크를 보여 준다', () => {
 		pathname.current = '/blog/posts';
 		render(<Header />);
 
 		for (const item of Object.values(WEB_PATH)) {
 			expect(screen.getByRole('link', { name: item.label })).toHaveAttribute('href', item.path());
 		}
-		expect(Object.values(WEB_PATH).map(item => item.label)).toEqual(['Posts', 'Portfolio']);
-		expect(screen.queryByRole('link', { name: 'Resume' })).not.toBeInTheDocument();
+		expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute('href', '/resume');
 	});
 
 	it('360px 미만에서 GitHub 아이콘을 숨겨 메뉴와 테마 버튼의 폭을 확보한다', () => {
