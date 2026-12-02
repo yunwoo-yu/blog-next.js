@@ -1,12 +1,18 @@
 import type { ReactNode } from 'react';
 
 import PortfolioTopBar from '@/components/portfolio/PortfolioTopBar';
+import { requireLocalPreview } from '@/utils/local-preview';
 import { cn } from '@/utils/utils';
 
 import './portfolio.css';
 
-/** 포트폴리오 영역은 사이트 테마와 무관하게 흰 바탕의 라이트 팔레트로 고정한다(portfolio.css). */
+/**
+ * 포트폴리오 영역은 사이트 테마와 무관하게 흰 바탕의 라이트 팔레트로 고정한다(portfolio.css).
+ * 아직 공개하지 않으므로 로컬 개발 서버에서만 연다(src/utils/local-preview.ts).
+ */
 export default function PortfolioLayout({ children }: { children: ReactNode }) {
+	requireLocalPreview();
+
 	return (
 		<div
 			className={cn(

@@ -8,7 +8,8 @@ export const WWW_BASE_URL = 'https://www.ycow-dev.com';
 
 export const BLOG_POSTS_PATH = '/blog/posts';
 export const RESUME_PATH = '/resume';
-export const RESUME_ARCHIVE_PATH = `${RESUME_PATH}/archive/2026-10-15`;
+/** 작업 중인 최신 이력서. 로컬 개발 서버에서만 열린다(src/utils/local-preview.ts). */
+export const RESUME_LATEST_PATH = `${RESUME_PATH}/latest`;
 export const CAREER_PATH = '/career';
 export const PORTFOLIO_PATH = '/portfolio';
 

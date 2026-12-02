@@ -8,6 +8,7 @@ import { PORTFOLIO_CASES } from '@/portfolio/cases';
 import robots from '../robots';
 import sitemap from '../sitemap';
 import CasePage, { dynamicParams, generateMetadata, generateStaticParams } from './[slug]/page';
+import PortfolioLayout from './layout';
 import PortfolioPage, { metadata } from './page';
 
 const jsonLdOf = (container: HTMLElement) =>
@@ -86,9 +87,32 @@ describe('/portfolio/[slug]', () => {
 	});
 });
 
-describe('sitemap / robots', () => {
-	it('포트폴리오와 모든 사례를 사이트맵에 넣고 /resume 은 넣지 않는다', async () => {
+describe('로컬 전용 공개 범위', () => {
+	afterEach(() => vi.unstubAllEnvs());
+
+	it('공개 빌드에서는 포트폴리오 레이아웃이 404 를 내고 사이트맵에서 빠진다', async () => {
+		vi.stubEnv('NODE_ENV', 'production');
+		vi.stubEnv('BLOG_NEXT_LOCAL_RESUME', '1');
+
+		expect(() => PortfolioLayout({ children: null })).toThrow('NEXT_HTTP_ERROR_FALLBACK;404');
 		const urls = (await sitemap()).map(entry => entry.url);
+		expect(urls.some(url => url.includes('/portfolio'))).toBe(false);
+	});
+
+	it('개발 환경이라도 로컬 실행 옵션이 꺼져 있으면 404 를 낸다', () => {
+		vi.stubEnv('NODE_ENV', 'development');
+		vi.stubEnv('BLOG_NEXT_LOCAL_RESUME', undefined);
+
+		expect(() => PortfolioLayout({ children: null })).toThrow('NEXT_HTTP_ERROR_FALLBACK;404');
+	});
+});
+
+describe('sitemap / robots', () => {
+	it('로컬 미리보기에서는 포트폴리오와 모든 사례를 사이트맵에 넣고 /resume 은 넣지 않는다', async () => {
+		vi.stubEnv('NODE_ENV', 'development');
+		vi.stubEnv('BLOG_NEXT_LOCAL_RESUME', '1');
+		const urls = (await sitemap()).map(entry => entry.url);
+		vi.unstubAllEnvs();
 
 		expect(urls).toContain('https://ycow-dev.com/portfolio');
 		for (const item of PORTFOLIO_CASES) expect(urls).toContain(`https://ycow-dev.com/portfolio/${item.slug}`);

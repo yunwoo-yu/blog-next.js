@@ -13,6 +13,7 @@ import HideOnPortfolio from '@/components/common/HideOnPortfolio';
 import JsonLd from '@/components/common/JsonLd';
 import { ThemeProvider } from '@/components/common/provider/ThemeProvider';
 import { BASE_URL, GITHUB_URL, LINKEDIN_URL, META_AUTHOR_NAME, META_TITLE, ROOT_META_DATA } from '@/constant';
+import { isLocalPreviewEnabled } from '@/utils/local-preview';
 
 export const metadata: Metadata = {
 	...ROOT_META_DATA,
@@ -36,7 +37,7 @@ export default function RootLayout({
 						본문 바로가기
 					</a>
 					<HideOnPortfolio>
-						<Header />
+						<Header showPortfolio={isLocalPreviewEnabled()} />
 					</HideOnPortfolio>
 					{/* 이름을 주지 않으면 React가 자동 이름을 붙여 root와 별개 그룹이 생기고,
 					    같은 콘텐츠가 root와 함께 두 번 페이드된다. 이름을 고정해 CSS로 제어한다. */}
