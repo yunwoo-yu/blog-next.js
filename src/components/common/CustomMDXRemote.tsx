@@ -22,7 +22,7 @@ const options: Options = {
 
 const CustomMDXRemote = ({ source }: CustomMDXRemoteProps) => {
 	return (
-		<div className="prose max-w-4xl dark:prose-invert">
+		<div className="prose max-w-4xl [overflow-wrap:anywhere] dark:prose-invert [&_pre]:[overflow-wrap:normal]">
 			<MDXRemote
 				source={source}
 				options={{

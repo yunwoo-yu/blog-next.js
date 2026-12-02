@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
-import { join } from 'node:path';
+import { isAbsolute, join, relative, sep } from 'node:path';
 import { globSync } from 'glob';
 import { VFile } from 'vfile';
 import { matter } from 'vfile-matter';
@@ -112,10 +112,18 @@ export const getAllPostsPath = (category?: string) => {
 export const getPostDetail = async (category: string, slug: string) => {
 	// join 이 ../ 를 정리하므로, 정리된 결과가 mdx 루트 안에 있는지까지 확인한다.
 	const postPath = join(PATH, category, slug, 'index.mdx');
+	const relativePath = relative(PATH, postPath);
 
 	// 없는 주소에서 readFileSync 가 그대로 던지면 404 가 아니라 500 이 된다.
 	// 호출부가 notFound() 로 넘길 수 있게 null 을 돌려준다.
-	if (!postPath.startsWith(`${PATH}/`) || !existsSync(postPath)) return null;
+	if (
+		relativePath === '..' ||
+		relativePath.startsWith(`..${sep}`) ||
+		isAbsolute(relativePath) ||
+		!existsSync(postPath)
+	) {
+		return null;
+	}
 
 	const source = readFileSync(postPath, 'utf-8');
 	const deleteFrontmatterSource = source.replace(/---[\s\S]*?---/, '');
@@ -125,7 +133,7 @@ export const getPostDetail = async (category: string, slug: string) => {
 
 export const getAllPosts = async (postPaths: string[]): Promise<PostListTypes[]> => {
 	const posts = postPaths.map(postPath => {
-		const [category, slug] = postPath.split('/').slice(-3);
+		const [category, slug] = postPath.split(/[\\/]/).slice(-3);
 
 		return { frontmatter: readFrontmatter(postPath, { category, slug }), category, slug };
 	});

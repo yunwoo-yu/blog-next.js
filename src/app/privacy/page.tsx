@@ -15,7 +15,7 @@ const LAST_UPDATED = '2026년 4월 17일';
 const PrivacyPage = () => {
 	return (
 		<section className="mx-auto max-w-3xl px-5 py-20">
-			<div className="prose max-w-none dark:prose-invert">
+			<div className="prose max-w-none dark:prose-invert [&_a]:[overflow-wrap:anywhere]">
 				<h1>개인정보처리방침</h1>
 				<p className="text-sm">최종 업데이트: {LAST_UPDATED}</p>
 				<p>
