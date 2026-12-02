@@ -88,8 +88,8 @@ const PortfolioOverview = () => {
 										</span>
 										<span
 											className={cn(
-												'mt-3 font-bold leading-[1.1] tracking-[-0.03em]',
-												featured ? 'text-[56px] md:text-[88px]' : 'text-[36px] text-pf-blue md:text-[40px]',
+												'mt-3 whitespace-nowrap font-bold leading-[1.1] tracking-[-0.03em]',
+												featured ? 'text-[56px] md:text-[72px]' : 'text-[36px] text-pf-blue md:text-[40px]',
 											)}>
 											<CountUp value={result.value} />
 										</span>

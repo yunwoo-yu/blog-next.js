@@ -10,7 +10,7 @@ export const PORTFOLIO_TITLE = `${META_AUTHOR_NAME} 포트폴리오`;
 export const PORTFOLIO_DESCRIPTION = `프론트엔드 개발자 ${META_AUTHOR_NAME}의 포트폴리오. 결제·통합검색·마이데이터·폼 검증 전환·어드민 토큰 갱신·AI 챗봇·WebGL 성능 개선 등 웰로와 살린의 ${RESUME.projects.length}개 서비스에서 풀어 온 ${PORTFOLIO_CASES.length}가지 문제를 문제, 해결, 결과 순서로 정리했습니다.`;
 
 export interface PortfolioKeyResult {
-	/** 크게 보이는 수치. 해당 사례의 이력서 원문(career-detail.ts)에 그대로 있어야 한다(테스트로 보장). */
+	/** 크게 보이는 결과. 해당 사례의 이력서 원문(career-detail.ts)에 그대로 있어야 한다. */
 	value: string;
 	/** 수치 아래 회색 설명. 원문에 있는 사실만 줄여 쓴다. */
 	label: string;
@@ -20,13 +20,13 @@ export interface PortfolioKeyResult {
 	tag: string;
 }
 
-/** 첫 화면의 핵심 숫자 2개. 지어낸 수치를 넣지 않고, 집계 근거가 없는 전언(중복 기부 약 70%)은 올리지 않는다. */
+/** 첫 화면에서 강조하는 사례별 결과. */
 export const PORTFOLIO_KEY_RESULTS: PortfolioKeyResult[] = [
 	{
-		value: '0건',
-		label: '오픈 후 1개월 결제 금액 관련 CS 문의·API 에러 로그',
-		slug: 'wellomarket-checkout',
-		tag: '결제',
+		value: '약 20%',
+		label: '데스크톱 평균 참여 시간 증가 · GA4, PC 웹 개편 전후 2주 비교',
+		slug: 'wello-responsive-search',
+		tag: '통합검색',
 	},
 	{
 		value: '400~600ms',

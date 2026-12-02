@@ -1,6 +1,6 @@
 import type { ResumeLinkProps } from '@/components/resume/ResumeLink';
 import { ORGANIZATIONS } from '@/constant/organizations';
-import { SWING_PROJECT_TITLE } from '@/constant/resume';
+import { SWING_PROJECT_TITLE, WELLO_MARKET_PROJECT_TITLE } from '@/constant/resume';
 import { CAREER_DETAIL, getCareerProjects, type Project } from './career-detail';
 import { buildCasePath } from './links';
 
@@ -49,26 +49,26 @@ const STAGE_IDS: CaseStage['id'][] = ['problem', 'contribution', 'result'];
 const CASE_SOURCES: PortfolioCaseSource[] = [
 	{
 		slug: 'wellomarket-checkout',
-		title: '웰마켙 결제·배송·리뷰와 입점업체 어드민 구축',
+		title: WELLO_MARKET_PROJECT_TITLE,
 		summary:
-			'쿠폰·포인트를 반영한 최종 금액은 서버에서 결제 직전에 확인한 값 하나로 정해 결제사에 보내고, 배송조회·리뷰 작성 화면과 판매 업체용 관리 화면은 서버의 주문 상태를 기준으로 만들었습니다.',
-		keywords: ['PG', '쿠폰·포인트', '주문 상태', '결제 금액'],
+			'결제·배송 고객 흐름과 운영 어드민의 입점업체 관리·반품 화면을 구축했습니다. 개발 환경에서 주문 상태를 바꿔 고객 화면을 반복 검증했습니다.',
+		keywords: ['결제', '웰포인트', '배송조회', '주문 상태'],
 		resumeRef: {
 			organization: ORGANIZATIONS.WELLO,
 			service: 'Wello',
-			project: '웰마켙 결제·배송·리뷰와 입점업체 어드민 구축',
+			project: WELLO_MARKET_PROJECT_TITLE,
 		},
 	},
 	{
 		slug: 'wello-responsive-search',
-		title: 'Wello PC 반응형 전환 및 통합검색 구축',
+		title: 'Wello PC 웹 개편: 6개 분야 통합검색 구축',
 		summary:
-			'PC에서도 600px 고정폭으로 보이던 화면을 넓히고, 흩어진 콘텐츠를 한 화면에서 찾는 통합검색을 만들었습니다. 검색 조건을 주소에 기록해 링크를 공유하거나 새로고침해도 다시 불러올 수 있게 했습니다.',
-		keywords: ['PC 반응형', '통합검색', 'URL', 'GA4'],
+			'여러 메뉴에 흩어진 콘텐츠를 6개 분야 통합검색으로 모으고, PC 검색 화면은 600px 본문 양옆에 필터와 보조 영역을 배치했습니다. 검색 조건을 URL에 담아 링크를 공유하거나 새로고침해도 같은 조건으로 볼 수 있게 했습니다.',
+		keywords: ['6개 분야', '통합검색', 'URL', 'GA4'],
 		resumeRef: {
 			organization: ORGANIZATIONS.WELLO,
 			service: 'Wello',
-			project: 'Wello PC 반응형 전환 및 통합검색 구축',
+			project: 'Wello PC 웹 개편: 6개 분야 통합검색 구축',
 		},
 	},
 	{
@@ -76,7 +76,7 @@ const CASE_SOURCES: PortfolioCaseSource[] = [
 		title: '외부 납부 환경의 중복 기부 재확인',
 		summary:
 			'외부 납부 화면을 다녀온 뒤 서버에서 최신 납부 내역을 다시 확인하고, 완료 이력이 있으면 사용자가 계속 기부할지 고르게 했습니다. 중복 기부 관련 CS 재문의가 약 70% 줄었습니다(CS 담당자 전언).',
-		keywords: ['정산', '납부 식별값', '웹뷰', 'CS 재문의'],
+		keywords: ['확인 버튼', '납부 번호', '웹뷰', 'CS 재문의'],
 		resumeRef: { organization: ORGANIZATIONS.WELLO, service: 'Wello', project: '외부 납부 환경의 중복 기부 재확인' },
 	},
 	{

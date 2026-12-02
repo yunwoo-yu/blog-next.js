@@ -36,12 +36,12 @@ interface PrintOther {
 export const PRINT_FEATURED: readonly PrintFeatured[] = [
 	{
 		slug: 'wellomarket-checkout',
-		oneLine: '결제사로 보내는 금액은 서버 확정값 하나로 정하고, 구매 후 버튼도 서버 주문 상태로 정했습니다.',
+		oneLine: '결제·배송 흐름을 만들고 개발 환경에서 주문 상태별 고객 화면을 반복 검증했습니다.',
 	},
 	{
 		slug: 'wello-responsive-search',
 		oneLine:
-			'흩어진 콘텐츠를 통합검색으로 모으고, 주소에 검색 조건을 담아 공유·새로고침·뒤로가기 뒤에도 같은 조건으로 볼 수 있게 했습니다.',
+			'흩어진 콘텐츠를 6개 분야 통합검색으로 모으고, URL에 검색 조건을 담아 공유·새로고침·뒤로가기 뒤에도 같은 조건으로 볼 수 있게 했습니다.',
 	},
 	{
 		slug: 'admin-session-refresh',
@@ -50,7 +50,7 @@ export const PRINT_FEATURED: readonly PrintFeatured[] = [
 	{
 		slug: 'donation-duplicate-guard',
 		oneLine:
-			'정산 요청 결과를 기다린 뒤 최신 완료 이력을 조회하고, 이력이 있으면 사용자가 기부를 계속할지 고르게 했습니다.',
+			'미완료 기부의 완료 처리를 기다린 뒤 최신 완료 이력을 조회하고, 이력이 있으면 사용자가 기부를 계속할지 고르게 했습니다.',
 	},
 	{
 		slug: 'avatar-studio-performance',

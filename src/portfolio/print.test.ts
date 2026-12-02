@@ -63,9 +63,6 @@ describe('인쇄 문구 데이터', () => {
 			PORTFOLIO_CASES.find(item => item.slug === slug)!.stages.find(stage => stage.id === 'result')!.text;
 		const donationCase = PORTFOLIO_CASES.find(item => item.slug === 'donation-duplicate-guard')!;
 
-		expect(resultOf('wellomarket-checkout')).toMatch(
-			/^오픈 후 1개월 동안 결제 금액 관련 CS 문의와 API 에러 로그는 0건이었습니다\./,
-		);
 		expect(resultOf('wello-responsive-search')).toMatch(
 			/^데스크톱 평균 참여 시간이 약 20% 증가했습니다\(GA4, 개편 전후 2주 단순 비교\)\./,
 		);

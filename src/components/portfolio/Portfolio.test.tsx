@@ -51,7 +51,7 @@ describe('PortfolioOverview', () => {
 		expect(document.getElementById('projects')).not.toBeNull();
 	});
 
-	it('핵심 숫자가 수치가 나온 사례로 연결된다', () => {
+	it('대표 결과가 해당 사례로 연결된다', () => {
 		render(<PortfolioOverview />);
 
 		expect(PORTFOLIO_KEY_RESULTS).toHaveLength(2);
@@ -138,7 +138,7 @@ describe('CaseStudy', () => {
 		}
 	});
 
-	it('큰 숫자는 수치가 있는 사례에만 그리고 없으면 숫자 영역 자체를 두지 않는다', () => {
+	it('대표 결과가 있는 사례에만 결과 영역을 표시한다', () => {
 		for (const each of PORTFOLIO_CASES) {
 			const keyResult = PORTFOLIO_KEY_RESULTS.find(result => result.slug === each.slug);
 			const { unmount } = render(<CaseStudy item={each} />);

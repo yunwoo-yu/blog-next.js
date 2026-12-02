@@ -68,8 +68,10 @@ interface ExampleRow {
 }
 
 interface OrderSummaryData extends ExampleFrame {
-	lines: ExampleRow[];
-	displayTotal: ExampleRow;
+	/** 입점업체별 묶음: 상품 금액과 그 업체의 배송비·배송비 쿠폰 */
+	vendors: { name: string; lines: ExampleRow[] }[];
+	/** 상품별 쿠폰 할인 합계와 주문에 적용한 포인트 */
+	discounts: ExampleRow[];
 	confirmedTotal: ExampleRow;
 	button: string;
 	note: string;
@@ -161,20 +163,34 @@ export const EXAMPLE_SCREENS: readonly ExampleScreen[] = [
 		slug: 'wellomarket-checkout',
 		kind: 'order-summary',
 		title: '샘플마켓 주문 결제',
-		alt: '가상 결제 화면: 화면 합계와 서버 확정 금액을 나눠 표시',
-		caption: '결제사에는 서버가 확정한 금액만 보냅니다.',
+		alt: '가상 결제 화면: 업체별로 묶인 상품·배송비·배송비 쿠폰과 결제 금액',
+		caption: '업체마다 배송비와 배송비 쿠폰을 따로 반영합니다.',
 		data: {
-			address: 'shop.example.test/checkout',
-			lines: [
-				{ label: '상품 금액', value: '15,000원' },
-				{ label: '배송비', value: '3,000원' },
-				{ label: '쿠폰', value: '-4,000원' },
-				{ label: '포인트', value: '-2,000원' },
+			address: 'shop.example.test/order/pre-order-01',
+			vendors: [
+				{
+					name: '업체 A',
+					lines: [
+						{ label: '상품 금액', value: '12,000원' },
+						{ label: '배송비', value: '3,000원' },
+						{ label: '배송비 쿠폰', value: '-3,000원' },
+					],
+				},
+				{
+					name: '업체 B',
+					lines: [
+						{ label: '상품 금액', value: '13,000원' },
+						{ label: '배송비', value: '2,500원' },
+					],
+				},
 			],
-			displayTotal: { label: '화면 합계(표시용)', value: '12,000원' },
-			confirmedTotal: { label: '결제 금액(서버가 확정)', value: '12,000원' },
-			button: '12,000원 결제하기',
-			note: '결제사로 보내는 값: 서버가 확정한 결제 금액',
+			discounts: [
+				{ label: '상품 쿠폰 합계', value: '-2,000원' },
+				{ label: '포인트', value: '-1,000원' },
+			],
+			confirmedTotal: { label: '결제 금액(서버 확정)', value: '24,500원' },
+			button: '24,500원 결제하기',
+			note: '결제 버튼을 누르면 서버가 최종 금액을 확정',
 		},
 	},
 	{

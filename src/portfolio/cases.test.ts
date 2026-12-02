@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 
 import RESUME from '@/constant/resume';
 import { getCategoryList } from '@/utils/post-utils';
@@ -11,6 +11,9 @@ import { getPortfolioExperience, PORTFOLIO_KEY_RESULTS } from './overview';
 
 /** 이력서에만 있어야 하는 퇴사 사유 전체. */
 const EXIT_REASONS = RESUME.careers.flatMap(career => career.exitReason ?? []);
+const ROOT = process.cwd();
+const SRC = join(ROOT, 'src');
+const sourcePath = (file: string) => relative(SRC, file).split(sep).join('/');
 
 const projectText = (slug: string) => {
 	const item = PORTFOLIO_CASES.find(c => c.slug === slug)!;
@@ -146,16 +149,16 @@ describe('포트폴리오 개요 데이터', () => {
 		}
 	});
 
-	it('핵심 숫자는 연결된 사례의 이력서 원문(career-detail.ts)에 그대로 나온다', () => {
-		expect(PORTFOLIO_KEY_RESULTS.map(result => result.value)).toEqual(['0건', '400~600ms']);
+	it('대표 결과는 연결된 사례의 이력서 원문(career-detail.ts)에 그대로 나온다', () => {
+		expect(PORTFOLIO_KEY_RESULTS.map(result => result.value)).toEqual(['약 20%', '400~600ms']);
 		for (const result of PORTFOLIO_KEY_RESULTS) {
 			const item = getPortfolioCase(result.slug);
 
 			expect(item, result.slug).toBeDefined();
 			const text = projectText(result.slug);
 
-			expect(text.includes(result.value), `[${result.slug}] 원문에 없는 수치: ${result.value}`).toBe(true);
-			// 설명에 붙은 보조 수치(1개월·3초)도 원문에 있어야 한다.
+			expect(text.includes(result.value), `[${result.slug}] 원문에 없는 결과: ${result.value}`).toBe(true);
+			// 설명에 붙은 보조 수치도 원문에 있어야 한다.
 			for (const number of result.label.match(/\d[\d~.,]*\S?/g) ?? []) {
 				expect(text.includes(number), `[${result.slug}] 원문에 없는 수치: ${number}`).toBe(true);
 			}
@@ -173,7 +176,6 @@ describe('블로그 콘텐츠와의 분리', () => {
 });
 
 describe('블로그·루트 번들과의 분리', () => {
-	const SRC = join(process.cwd(), 'src');
 	const HEAVY = /ServiceSceneCanvas|@react-three|from 'three'|from "three"|import\('three'\)/;
 
 	const walk = (dir: string): string[] =>
@@ -203,13 +205,11 @@ describe('블로그·루트 번들과의 분리', () => {
 	it('portfolio.css 는 portfolio layout 에서만 불러온다', () => {
 		const importers = walk(SRC).filter(file => /portfolio\.css/.test(readFileSync(file, 'utf8')));
 
-		expect(importers.map(file => file.slice(SRC.length + 1))).toEqual(['app/portfolio/layout.tsx']);
+		expect(importers.map(sourcePath)).toEqual(['app/portfolio/layout.tsx']);
 	});
 });
 
 describe('클라이언트 번들과 이력서 원문의 분리', () => {
-	const ROOT = process.cwd();
-	const SRC = join(ROOT, 'src');
 	/** 포트폴리오 전용 클라이언트 컴포넌트 위치. 아이콘 패키지 금지는 여기에만 적용한다. */
 	const PORTFOLIO_ROOTS = ['components/portfolio', 'app/portfolio'].map(path => join(SRC, path));
 	/** 클라이언트 번들에 실리면 안 되는 서버 전용 데이터·아이콘 모듈. */
@@ -280,7 +280,7 @@ describe('클라이언트 번들과 이력서 원문의 분리', () => {
 	const isPortfolioFile = (file: string) => PORTFOLIO_ROOTS.some(root => file.startsWith(root));
 
 	it('src 전체에서 클라이언트 컴포넌트를 찾는다(검사가 빈 채로 통과하지 않는다)', () => {
-		const names = clientFiles().map(file => file.slice(SRC.length + 1));
+		const names = clientFiles().map(sourcePath);
 
 		expect(names).toEqual(
 			expect.arrayContaining(['components/portfolio/PrintButton.tsx', 'components/common/Header.tsx']),
@@ -297,14 +297,13 @@ describe('클라이언트 번들과 이력서 원문의 분리', () => {
 	it('클라이언트 컴포넌트의 import 사슬은 이력서 원문·사례 데이터·아이콘에 닿지 않는다', () => {
 		for (const file of clientFiles()) {
 			const { files, packages } = reach(file);
-			const relative = [...files].map(item =>
-				item
-					.slice(SRC.length + 1)
+			const modules = [...files].map(item =>
+				sourcePath(item)
 					.replace(/\.tsx?$/, '')
 					.replace(/\/index$/, ''),
 			);
 
-			for (const forbidden of FORBIDDEN_FILES) expect(relative, `${file}: ${forbidden}`).not.toContain(forbidden);
+			for (const forbidden of FORBIDDEN_FILES) expect(modules, `${file}: ${forbidden}`).not.toContain(forbidden);
 			if (isPortfolioFile(file)) {
 				for (const forbidden of FORBIDDEN_PACKAGES)
 					expect([...packages], `${file}: ${forbidden}`).not.toContain(forbidden);
@@ -315,7 +314,7 @@ describe('클라이언트 번들과 이력서 원문의 분리', () => {
 	it('사슬 추적이 실제로 동작한다: 서버 컴포넌트 ui.tsx 는 covers 와 lucide-react 에 닿는다', () => {
 		const { files, packages } = reach(join(SRC, 'components/portfolio/ui.tsx'));
 
-		expect([...files].some(file => file.endsWith('portfolio/covers.ts'))).toBe(true);
+		expect([...files].map(sourcePath)).toContain('portfolio/covers.ts');
 		expect([...packages]).toContain('lucide-react');
 	});
 

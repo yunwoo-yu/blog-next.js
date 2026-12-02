@@ -8,17 +8,24 @@ import type { ExampleTheme } from './theme';
 
 type Data = Extract<ExampleScreen, { kind: 'order-summary' }>['data'];
 
-/** 주문 요약: 왼쪽 금액 내역, 오른쪽 화면 합계(표시용)와 서버 확정 결제 금액·결제 버튼. */
+/** 사전 주문서: 왼쪽 입점업체별 상품·배송비·배송비 쿠폰, 오른쪽 상품 쿠폰·포인트와 서버 확정 결제 금액·결제 버튼. */
 const OrderSummary = ({ t, data }: { t: ExampleTheme; data: Data }) => (
 	<div className={t.split}>
-		<Panel t={t} className="grid content-start gap-[0.25em]">
-			{data.lines.map(line => (
-				<ValueRow key={line.label} t={t} label={line.label} value={line.value} />
-			))}
-		</Panel>
 		<div className="grid content-start gap-[0.4em]">
-			<div className={cn('rounded-[0.5em] px-[0.7em] py-[0.4em]', t.box)}>
-				<ValueRow t={t} label={data.displayTotal.label} value={data.displayTotal.value} />
+			{data.vendors.map(vendor => (
+				<Panel key={vendor.name} t={t} className="grid content-start gap-[0.25em]">
+					<p className={cn('mb-[0.1em] font-bold', t.strong)}>{vendor.name}</p>
+					{vendor.lines.map(line => (
+						<ValueRow key={line.label} t={t} label={line.label} value={line.value} />
+					))}
+				</Panel>
+			))}
+		</div>
+		<div className="grid content-start gap-[0.4em]">
+			<div className={cn('grid gap-[0.25em] rounded-[0.5em] px-[0.7em] py-[0.4em]', t.box)}>
+				{data.discounts.map(line => (
+					<ValueRow key={line.label} t={t} label={line.label} value={line.value} />
+				))}
 			</div>
 			<div className={cn('rounded-[0.5em] px-[0.7em] py-[0.4em]', t.accentLine, t.accentFill)}>
 				<ValueRow t={t} label={data.confirmedTotal.label} value={data.confirmedTotal.value} />

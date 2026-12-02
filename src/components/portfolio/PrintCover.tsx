@@ -21,7 +21,7 @@ const TOC_NUM_CLASS = 'w-[8mm] flex-none text-[11pt] font-bold tabular-nums text
 const joinNames = (names: string[], separator: string) => names.join(separator);
 
 /**
- * 표지: 한 쪽에 정체성·경력·연락처·기술 스택·대표 숫자 2개·대표 사례 목차를 담는다. 꼬리말은 찍지 않는다.
+ * 표지: 한 쪽에 정체성·경력·연락처·기술 스택·대표 결과·대표 사례 목차를 담는다. 꼬리말은 찍지 않는다.
  * 사례 쪽 수는 내용만큼 흐르므로 목차에는 쪽 번호를 싣지 않고 번호·제목만 둔다.
  */
 const PrintCover = () => {
@@ -51,7 +51,7 @@ const PrintCover = () => {
 				</p>
 			</header>
 
-			<div className="mt-[6mm] grid grid-cols-2 gap-[10mm]">
+			<div className="mt-[6mm] grid grid-cols-1 gap-[4mm] sm:grid-cols-2 sm:gap-[10mm] print:grid-cols-2 print:gap-[10mm]">
 				<section aria-labelledby="print-careers">
 					<PrintLabel id="print-careers">경력</PrintLabel>
 					<ul>
@@ -74,7 +74,7 @@ const PrintCover = () => {
 				<p className="mt-[1mm] text-[10pt] text-print-ink">{getPrintSkills().join(' · ')}</p>
 			</section>
 
-			<ul className="mt-[6mm] grid grid-cols-2 gap-[5mm]" aria-label="대표 숫자">
+			<ul className="mt-[6mm] grid grid-cols-1 gap-[5mm] sm:grid-cols-2 print:grid-cols-2" aria-label="대표 결과">
 				{PORTFOLIO_KEY_RESULTS.map(result => (
 					<li key={result.value} className="border-[1pt] border-print-ink px-[5mm] py-[4mm]">
 						<p className="text-[26pt] font-bold text-print-ink">{result.value}</p>

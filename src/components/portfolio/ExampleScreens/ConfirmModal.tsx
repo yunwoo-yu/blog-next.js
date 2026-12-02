@@ -20,7 +20,7 @@ const ConfirmModal = ({ t, data }: { t: ExampleTheme; data: Data }) => (
 				{data.rows.map(row => (
 					<div key={row.label}>
 						<dt className={t.muted}>{row.label}</dt>
-						<dd className={cn('font-bold tabular-nums', t.strong)}>{row.value}</dd>
+						<dd className={cn('font-bold tabular-nums [overflow-wrap:anywhere]', t.strong)}>{row.value}</dd>
 					</div>
 				))}
 			</dl>

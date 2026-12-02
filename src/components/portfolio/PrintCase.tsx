@@ -96,11 +96,12 @@ const PrintCase = ({ item, entry, index }: PrintCaseProps) => {
 					</PrintBlock>
 				)}
 
-				{/* 구현 포인트 아래에 가상의 예시 화면(왼쪽)과 결과(오른쪽)를 나란히 둬 높이를 아낀다. 읽는 순서는 예시 → 결과. */}
+				{/* 읽는 순서는 예시 → 결과. 화면 폭이 넓거나 인쇄할 때는 두 구역을 나란히 둔다. */}
 				<div
 					className={cn(
 						'mt-[4mm] break-inside-avoid',
-						example && 'grid grid-cols-[105mm_minmax(0,1fr)] items-start gap-[6mm]',
+						example &&
+							'grid grid-cols-1 items-start gap-[4mm] sm:grid-cols-[105mm_minmax(0,1fr)] sm:gap-[6mm] print:grid-cols-[105mm_minmax(0,1fr)] print:gap-[6mm]',
 					)}>
 					{example && <ExampleScreen example={example} variant="print" className="break-inside-avoid" />}
 					{result && (

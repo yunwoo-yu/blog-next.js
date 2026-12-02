@@ -98,10 +98,10 @@ describe('/portfolio/print', () => {
 		expect(cover.textContent).not.toMatch(/수치는 측정|측정·관측|관측|전언|기재/);
 	});
 
-	it('표지의 숫자 카드는 테두리형 2개이고 값은 사례 결과 문장의 수치와 일치한다', () => {
+	it('표지의 결과 카드 내용은 사례 결과 문장과 일치한다', () => {
 		const { container } = render(<PortfolioPrintPage />);
 		const cover = pageOf(container, 'cover');
-		const stats = within(within(cover).getByRole('list', { name: '대표 숫자' })).getAllByRole('listitem');
+		const stats = within(within(cover).getByRole('list', { name: '대표 결과' })).getAllByRole('listitem');
 
 		expect(stats).toHaveLength(PORTFOLIO_KEY_RESULTS.length);
 		for (const [index, result] of PORTFOLIO_KEY_RESULTS.entries()) {
@@ -169,7 +169,6 @@ describe('/portfolio/print', () => {
 		it('수치가 있는 사례의 결과는 수치 문장으로 시작하고 출처를 괄호로 단다', () => {
 			const { container } = render(<PortfolioPrintPage />);
 			const expected: Record<string, string> = {
-				'wellomarket-checkout': '오픈 후 1개월 동안 결제 금액 관련 CS 문의와 API 에러 로그는 0건이었습니다.',
 				'wello-responsive-search': '데스크톱 평균 참여 시간이 약 20% 증가했습니다(GA4, 개편 전후 2주 단순 비교).',
 				'donation-duplicate-guard': '중복 기부 관련 CS 재문의가 약 70% 줄었습니다(CS 담당자 전언).',
 				'avatar-studio-performance': 'FCP가 3초 이상에서 400~600ms로 줄었습니다(Lighthouse 측정).',
