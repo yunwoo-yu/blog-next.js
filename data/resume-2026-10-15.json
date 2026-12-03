@@ -94,19 +94,19 @@
 							"date": "2026.01",
 							"details": [
 								{
-									"title": "Wello-biz는 Chakra UI 기반 공통 컴포넌트와 yup 검증, 여러 서드파티 UI 라이브러리가 섞여 있어, 공통 디자인 시스템과 Zod를 쓰는 모노레포의 다른 앱과 UI·검증 방식이 갈려 있었습니다.",
-									"highlights": ["Chakra UI 기반 공통 컴포넌트와 yup 검증", "UI·검증 방식이 갈려 있었습니다"]
+									"title": "Wello-biz는 Chakra UI·yup·Swiper 등 별도 라이브러리를 써서, 공통 디자인 시스템과 Zod를 쓰는 모노레포의 다른 앱과 같은 역할의 UI·검증 코드를 두 방식으로 유지했습니다.",
+									"highlights": ["같은 역할의 UI·검증 코드를 두 방식으로 유지"]
 								},
 								{
-									"title": "Chakra에 의존한 Modal·Alert·Table 등 글로벌 컴포넌트를 공통 디자인 시스템의 Modal·Button 조합으로 바꾸고, 캐러셀은 Embla Carousel로, 스와이프는 브라우저 Pointer Events 직접 구현으로 교체했습니다. yup 검증은 Zod로 전환했고, Zod가 선언하지 않은 필드를 제출 데이터에서 지우는 문제는 해당 폼의 스키마를 느슨한 객체로 바꿔 해결했습니다. 폼 라이브러리 연결부는 입력과 출력 타입이 다른 스키마도 받는 어댑터를 직접 작성해 통일했습니다.",
+									"title": "Chakra 컴포넌트는 공통 디자인 시스템으로, Swiper는 Embla로 바꾸고, react-swipeable은 Pointer Events로 직접 구현해 빠른 드래그 시 커서 유실을 고쳤습니다. yup→Zod 전환 중 미선언 필드가 제출 데이터에서 지워지는 문제는 느슨한 객체 스키마로 해결했습니다.",
 									"highlights": [
-										"Embla Carousel로, 스와이프는 브라우저 Pointer Events 직접 구현",
-										"느슨한 객체로 바꿔 해결"
+										"Pointer Events로 직접 구현해 빠른 드래그 시 커서 유실",
+										"미선언 필드가 제출 데이터에서 지워지는 문제"
 									]
 								},
 								{
-									"title": "wello-biz에서 Chakra UI(글로벌 테마 포함), yup, Swiper, react-swipeable, react-feather 의존성이 사라졌고, UI는 공통 디자인 시스템과 Tailwind, 검증은 Zod 하나로 통일됐습니다.",
-									"highlights": ["의존성이 사라졌고", "Zod 하나로 통일됐습니다"]
+									"title": "Wello-biz에서 직접 의존성 5개를 제거하고, 공통 UI는 디자인 시스템으로, 폼 검증은 Zod로 통일했습니다.",
+									"highlights": ["직접 의존성 5개를 제거", "폼 검증은 Zod로 통일"]
 								}
 							]
 						}
