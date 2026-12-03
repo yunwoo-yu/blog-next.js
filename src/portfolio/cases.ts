@@ -77,7 +77,11 @@ const CASE_SOURCES: PortfolioCaseSource[] = [
 		summary:
 			'외부 납부에서 돌아오면 완료 여부를 조회하고, 재기부 전에는 미완료 기부의 처리 요청이 끝난 뒤 최신 완료 이력을 조회해 계속할지 고르게 했고, 중복 기부 관련 CS 재문의는 약 70% 줄었습니다(CS 담당자 전언).',
 		keywords: ['확인 버튼', '납부 번호', '웹뷰', 'CS 재문의'],
-		resumeRef: { organization: ORGANIZATIONS.WELLO, service: 'Wello', project: '고향사랑기부 외부 납부 확인 및 중복 기부 재확인' },
+		resumeRef: {
+			organization: ORGANIZATIONS.WELLO,
+			service: 'Wello',
+			project: '고향사랑기부 외부 납부 확인 및 중복 기부 재확인',
+		},
 	},
 	{
 		slug: 'mydata-integration',
@@ -107,7 +111,7 @@ const CASE_SOURCES: PortfolioCaseSource[] = [
 		slug: 'admin-session-refresh',
 		title: 'Next.js·Vue 통합 어드민 토큰 자동 갱신',
 		summary:
-			'토큰이 만료되면 자동으로 갱신해 요청을 다시 보내도록 어드민을 고쳤습니다. 웰로·웰로비즈 어드민의 쿠키도 접속 도메인별로 나눠 서로 덮어쓰지 않게 했습니다.',
+			'웰로·웰로비즈 어드민을 함께 열면 한쪽이 로그아웃되던 문제를 고쳤습니다. 401이 오면 토큰을 갱신해 다시 요청하고 같은 탭의 동시 요청은 진행 중인 갱신을 함께 기다리게 했으며, 쿠키는 접속 도메인별로 분리했습니다.',
 		keywords: ['401', '갱신', '쿠키', '도메인별로 분리'],
 		resumeRef: {
 			organization: ORGANIZATIONS.WELLO,

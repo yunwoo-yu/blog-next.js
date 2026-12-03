@@ -186,11 +186,11 @@ const CORE_EXHIBITS: Exhibit[] = [
 		callouts: {
 			role: 'Wello-biz의 Chakra UI·yup과 서드파티 UI 라이브러리를 걷어내고 UI와 검증 기준을 공통 디자인 시스템·Zod로 맞췄습니다.',
 			problem:
-				'Chakra UI 기반 공통 컴포넌트와 yup 검증, 여러 서드파티 UI 라이브러리가 섞여 있어, 공통 디자인 시스템과 Zod를 쓰는 모노레포의 다른 앱과 UI·검증 방식이 갈려 있었습니다.',
+				'Chakra UI·yup·Swiper 등 별도 라이브러리를 써서, 공통 디자인 시스템과 Zod를 쓰는 모노레포의 다른 앱과 같은 역할의 UI·검증 코드를 두 방식으로 유지했습니다.',
 			decision:
 				'컴포넌트는 공통 디자인 시스템으로, 캐러셀과 스와이프는 더 단순한 구현으로 바꾸고, 사라지는 필드는 looseObject 스키마로 보존했습니다.',
 			outcome:
-				'Wello-biz 소스에는 Chakra UI, yup, Swiper를 직접 가져오는 코드가 남아 있지 않고, UI는 공통 디자인 시스템과 Tailwind로, 검증은 Zod 하나로 맞춰졌습니다.',
+				'Wello-biz에서 Chakra UI·yup·Swiper·react-swipeable·react-feather 직접 의존성 5개를 제거하고, 공통 UI는 디자인 시스템과 Tailwind로, 폼 검증은 Zod로 통일했습니다.',
 		},
 		screens: {},
 	},
@@ -220,8 +220,8 @@ const CORE_EXHIBITS: Exhibit[] = [
 export const EXHIBIT_ORDER = [
 	'wellomarket-checkout',
 	'wello-responsive-search',
-	'wellobiz-chakra-zod',
 	'admin-session-refresh',
+	'wellobiz-chakra-zod',
 	'donation-duplicate-guard',
 	'mydata-integration',
 	'ai-chatbot-cms',

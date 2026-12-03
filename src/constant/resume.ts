@@ -309,6 +309,30 @@ const PROJECTS: ServiceProject[] = [
 	},
 	{
 		organization: ORGANIZATIONS.WELLO,
+		service: 'Wello 통합 어드민',
+		serviceDescription: 'Wello·Wello-biz 통합 운영 어드민',
+		role: ['Next.js·Vue 통합 운영 어드민의 인증·세션 개선'],
+		techStack: ['Next.js', 'Vue'],
+		items: [
+			{
+				title: 'Next.js·Vue 통합 어드민 토큰 자동 갱신',
+				caseSlug: 'admin-session-refresh',
+				date: '2026.03',
+				summary:
+					'웰로·웰로비즈 어드민을 함께 열면 한쪽이 로그아웃되던 문제를 해결했습니다. 401 시 토큰을 갱신해 재요청하고, 같은 탭의 동시 요청은 진행 중인 갱신 Promise를 공유했으며, 다른 탭의 갱신은 쿠키 토큰 비교로 감지하고 쿠키는 도메인별로 분리했습니다.',
+				highlights: ['진행 중인 갱신 Promise를 공유'],
+			},
+			{
+				title: '관리자 페이지 ISMS-P 인증 심사 결함 조치',
+				date: '2025.12 ~ 2026.01',
+				summary:
+					'관리자 페이지에서 개인정보 목록이 처음부터 전부 보이던 것을 검색할 때만 조회하도록 바꾸고, 열람 사유를 선택·확인하는 절차를 추가해 ISMS-P 인증 심사 결함을 조치했습니다.',
+				highlights: ['ISMS-P 인증 심사 결함을 조치'],
+			},
+		],
+	},
+	{
+		organization: ORGANIZATIONS.WELLO,
 		service: 'Wello-biz',
 		serviceUrl: 'https://www.wellobiz.com/',
 		serviceDescription: 'B2B SaaS 비즈니스 플랫폼',
@@ -320,32 +344,8 @@ const PROJECTS: ServiceProject[] = [
 				caseSlug: 'wellobiz-chakra-zod',
 				date: '2026.01',
 				summary:
-					'Wello-biz만 오래된 UI·검증 도구(Chakra UI·yup·Swiper)를 써서, 다른 앱과 같은 도구(공통 디자인 시스템·Tailwind·Zod·Embla)로 바꿔 통일했습니다. 입력·출력 형태가 다른 폼도 받도록 Zod 폼 resolver를 직접 작성했습니다.',
-				highlights: ['Zod 폼 resolver를 직접 작성'],
-			},
-		],
-	},
-	{
-		organization: ORGANIZATIONS.WELLO,
-		service: 'Wello 통합 어드민',
-		serviceDescription: 'Wello·Wello-biz 통합 운영 어드민',
-		role: ['Next.js·Vue 통합 운영 어드민의 인증·세션 개선'],
-		techStack: ['Next.js', 'Vue'],
-		items: [
-			{
-				title: 'Next.js·Vue 통합 어드민 토큰 자동 갱신',
-				caseSlug: 'admin-session-refresh',
-				date: '2026.01',
-				summary:
-					'운영자가 쓰는 어드민에서 로그인이 만료되면 자동으로 연장하고 요청을 다시 보내도록 했고(동시 연장은 한 번으로 묶음), 두 서비스의 로그인 정보가 섞이지 않게 분리해 탭 2개로 작업하면 로그아웃되던 문제를 해소했습니다.',
-				highlights: ['로그아웃되던 문제를 해소'],
-			},
-			{
-				title: '관리자 페이지 ISMS-P 인증 심사 결함 조치',
-				date: '2025.12 ~ 2026.01',
-				summary:
-					'관리자 페이지에서 개인정보 목록이 처음부터 전부 보이던 것을 검색할 때만 조회하도록 바꾸고, 열람 사유를 선택·확인하는 절차를 추가해 ISMS-P 인증 심사 결함을 조치했습니다.',
-				highlights: ['ISMS-P 인증 심사 결함을 조치'],
+					'Wello-biz는 Chakra UI·yup·Swiper 등 별도 라이브러리를 써서 다른 앱과 UI·검증 코드를 두 방식으로 유지했습니다. 공통 디자인 시스템·Embla·Zod로 옮기며 드래그는 Pointer Events로 직접 구현했고, 입력·출력 타입이 다른 폼도 받는 Zod resolver를 작성해 직접 의존성 5개를 제거했습니다.',
+				highlights: ['Zod resolver를 작성', '직접 의존성 5개를 제거'],
 			},
 		],
 	},
