@@ -2,7 +2,7 @@ import { renderHighlightedText } from '@/components/resume/highlight';
 import { ResumeLink } from '@/components/resume/ResumeLink';
 import { getCareerPeriod } from '@/constant/resume';
 
-import type { ArchiveCareer } from './archive-data';
+import { type ArchiveCareer, sortServiceGroups } from './archive-data';
 
 import ResumeContainer from './ResumeContainer';
 
@@ -57,7 +57,7 @@ export default function Careers({ careers }: { careers: ArchiveCareer[] }) {
 							</header>
 
 							<div className="mt-7 flex flex-col gap-10 print:mt-4 print:gap-7">
-								{career.serviceGroups.map(group => (
+								{sortServiceGroups(career.serviceGroups).map(group => (
 									<section key={group.service} className="print:break-inside-auto">
 										<header className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 print:mb-3 print:break-after-avoid">
 											<h5 className="text-sm font-bold text-violet-700 print:!text-violet-700 dark:text-violet-300">
