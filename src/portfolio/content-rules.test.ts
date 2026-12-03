@@ -141,7 +141,7 @@ describe('포트폴리오 본문 규칙', () => {
 		for (const text of texts) expect(text, text).not.toMatch(defensive);
 	});
 
-	it('마이데이터는 구현 사실과 사업 심사 미통과(미출시)만 쓰고 성과나 성과 수치를 주장하지 않는다', () => {
+	it('마이데이터는 구현 사실만 쓰고 심사·운영 성과나 성과 수치를 주장하지 않는다', () => {
 		const item = PORTFOLIO_CASES.find(item => item.slug === 'mydata-integration')!;
 		const resume = RESUME.projects.flatMap(project => project.items).find(entry => entry.caseSlug === item.slug);
 		const exhibit = EXHIBITS.find(exhibit => exhibit.slug === item.slug)!;
@@ -157,13 +157,10 @@ describe('포트폴리오 본문 규칙', () => {
 			print.line,
 		];
 
-		// 사업 심사를 통과하지 못해 출시되지 않았다는 사실만 허용한다.
-		const NOT_LAUNCHED = /사업 심사(?:를 통과하지 못해| 미통과로) 출시되지 않았습니다\.?/;
 		for (const text of texts) {
-			expect(text.replace(NOT_LAUNCHED, ''), text).not.toMatch(/반려|심사|성과|운영|출시|달성|증가|감소|개선|\d[\d.,~]*\s*(?:%|건|ms|초)/);
+			expect(text, text).not.toMatch(/반려|심사|성과|운영|출시|달성|증가|감소|개선|\d[\d.,~]*\s*(?:%|건|ms|초)/);
 		}
 		for (const text of [item.stages[2].text, exhibit.callouts.outcome, print.line]) {
-			expect(text).toMatch(NOT_LAUNCHED);
 			expect(text).toContain('복원');
 			expect(text).toMatch(/실패한 (항목|기관)만 안내/);
 		}

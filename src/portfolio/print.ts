@@ -75,7 +75,7 @@ export const PRINT_OTHERS: readonly PrintOther[] = [
 	},
 	{
 		slug: 'mydata-integration',
-		line: '외부 인증 후 단계 복원과 일괄 철회에서 실패한 기관만 안내하도록 구현해 QA를 마쳤고, 사업 심사 미통과로 출시되지 않았습니다.',
+		line: '외부 인증 후 단계 복원과 일괄 철회에서 실패한 기관만 안내하도록 구현해 QA를 마쳤습니다.',
 	},
 ];
 
