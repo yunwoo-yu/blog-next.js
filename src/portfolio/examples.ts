@@ -239,7 +239,7 @@ export const EXAMPLE_SCREENS: readonly ExampleScreen[] = [
 			address: 'give.example.test/donate',
 			heading: '최근 기부 이력이 있습니다',
 			rows: [
-				{ label: '기관', value: '예시 기관' },
+				{ label: '지자체', value: '예시 지자체' },
 				{ label: '금액', value: '10,000원' },
 				{ label: '일시', value: '20XX.01.01 12:00' },
 			],

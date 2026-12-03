@@ -50,7 +50,7 @@ export const PRINT_FEATURED: readonly PrintFeatured[] = [
 	{
 		slug: 'donation-duplicate-guard',
 		oneLine:
-			'미완료 기부의 완료 처리를 기다린 뒤 최신 완료 이력을 조회하고, 이력이 있으면 사용자가 기부를 계속할지 고르게 했습니다.',
+			'외부 납부에서 돌아오면 완료 여부를 조회하고, 미완료 기부의 처리 요청이 끝난 뒤 최신 완료 이력을 조회해 기부를 계속할지 고르게 했습니다.',
 	},
 	{
 		slug: 'avatar-studio-performance',
@@ -75,7 +75,7 @@ export const PRINT_OTHERS: readonly PrintOther[] = [
 	},
 	{
 		slug: 'mydata-integration',
-		line: '인증·전자서명부터 재동의·철회·이력 화면을 구현하고, 외부 인증 후 단계 복원과 일부 실패 시 실패한 기관만 안내하도록 만들었습니다.',
+		line: '외부 인증 후 단계 복원과 일괄 철회에서 실패한 기관만 안내하도록 구현해 QA를 마쳤고, 사업 심사 미통과로 출시되지 않았습니다.',
 	},
 ];
 

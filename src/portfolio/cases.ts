@@ -73,22 +73,22 @@ const CASE_SOURCES: PortfolioCaseSource[] = [
 	},
 	{
 		slug: 'donation-duplicate-guard',
-		title: '외부 납부 환경의 중복 기부 재확인',
+		title: '고향사랑기부 외부 납부 확인 및 중복 기부 재확인',
 		summary:
-			'외부 납부 화면을 다녀온 뒤 서버에서 최신 납부 내역을 다시 확인하고, 완료 이력이 있으면 사용자가 계속 기부할지 고르게 했습니다. 중복 기부 관련 CS 재문의가 약 70% 줄었습니다(CS 담당자 전언).',
+			'외부 납부에서 돌아오면 완료 여부를 조회하고, 재기부 전에는 미완료 기부의 처리 요청이 끝난 뒤 최신 완료 이력을 조회해 계속할지 고르게 했고, 중복 기부 관련 CS 재문의는 약 70% 줄었습니다(CS 담당자 전언).',
 		keywords: ['확인 버튼', '납부 번호', '웹뷰', 'CS 재문의'],
-		resumeRef: { organization: ORGANIZATIONS.WELLO, service: 'Wello', project: '외부 납부 환경의 중복 기부 재확인' },
+		resumeRef: { organization: ORGANIZATIONS.WELLO, service: 'Wello', project: '고향사랑기부 외부 납부 확인 및 중복 기부 재확인' },
 	},
 	{
 		slug: 'mydata-integration',
-		title: '의료·통신·신용 마이데이터 연동 및 연결 관리 구축',
+		title: '의료·통신 마이데이터 연동 및 연결 관리 구축',
 		summary:
-			'기관마다 달랐던 개인정보 전송 절차를 본인인증부터 동의·전송·철회·이력 확인까지 이어지는 화면으로 만들었습니다. 외부 인증을 다녀와도 진행 단계를 이어갈 수 있도록 단계와 입력값을 저장했습니다.',
+			'의료·통신 기관마다 달랐던 절차를 본인인증부터 동의·전송·철회·이력 확인까지 이어지는 화면으로 만들고, 외부 인증을 다녀와도 진행 단계를 이어가게 했습니다.',
 		keywords: ['본인인증 SDK', '세션 스토리지', '일괄 철회', '전송 이력'],
 		resumeRef: {
 			organization: ORGANIZATIONS.WELLO,
 			service: 'Wello',
-			project: '의료·통신·신용 마이데이터 연동 및 연결 관리 구축',
+			project: '의료·통신 마이데이터 연동 및 연결 관리 구축',
 		},
 	},
 	{
