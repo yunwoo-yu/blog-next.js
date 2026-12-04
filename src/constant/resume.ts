@@ -462,7 +462,7 @@ const ACTIVITIES: Activity[] = [
 		title: '멋쟁이사자처럼 프론트엔드 스쿨 3기',
 		organization: '멋쟁이사자처럼',
 		period: '2022.08 ~ 2023.01',
-		items: [],
+		items: ['Dawn With Me 4인 팀장, 게시판 CRUD·프로필·인증 라우팅 구현'],
 		detail: [
 			'Dawn With Me 4인 팀을 이끌며 프로젝트 구조를 설계하고 게시판 CRUD·프로필·인증 라우팅을 구현했습니다. 별도 회고조의 조장을 맡아 매주 회고 모임을 운영했습니다.',
 		],

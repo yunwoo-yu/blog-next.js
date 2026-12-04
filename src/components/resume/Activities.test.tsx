@@ -17,13 +17,14 @@ describe('대외활동', () => {
 		}
 	});
 
-	it('수상·선정과 오픈소스 기여만 불릿으로 적고 활동 내용 서술은 싣지 않는다', () => {
+	it('활동마다 수상·선정·기여·역할을 짧은 불릿으로 적는다', () => {
 		render(<Activities />);
 
 		expect(screen.queryAllByRole('listitem').map(item => item.textContent)).toEqual([
 			'최종 주차 성능 최적화 과제 BP(Best Practice) 선정',
 			'과학기술정보통신부 장관상 대상 수상',
 			'Argo Workflows UI 기여 PR 3건 머지(1건 공동 작성)',
+			'Dawn With Me 4인 팀장, 게시판 CRUD·프로필·인증 라우팅 구현',
 		]);
 	});
 
@@ -38,13 +39,15 @@ describe('대외활동', () => {
 		expect(screen.getAllByRole('link')).toHaveLength(1);
 	});
 
-	it('수상이 없는 활동은 불릿 없이 활동명과 기간만 보여 준다', () => {
+	it('멋쟁이사자처럼은 팀 프로젝트 역할을 한 줄로 보여 준다', () => {
 		render(<Activities />);
 
 		const article = screen
 			.getByRole('heading', { level: 4, name: /멋쟁이사자처럼 프론트엔드 스쿨/ })
 			.closest('article')!;
 
-		expect(within(article).queryAllByRole('listitem')).toHaveLength(0);
+		expect(within(article).getAllByRole('listitem').map(item => item.textContent)).toEqual([
+			'Dawn With Me 4인 팀장, 게시판 CRUD·프로필·인증 라우팅 구현',
+		]);
 	});
 });
