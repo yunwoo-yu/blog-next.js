@@ -62,6 +62,22 @@ describe('프로젝트', () => {
 		}
 	});
 
+	it('각 항목 맨 앞에 굵은 소제목을 두고 요약은 그대로 읽힌다', () => {
+		render(<Projects />);
+
+		for (const project of RESUME.projects) {
+			const rows = within(getSection(project)).getAllByTestId('work-item');
+
+			project.items.forEach((item, index) => {
+				const first = rows[index].firstElementChild;
+
+				expect(first?.tagName, item.title).toBe('STRONG');
+				expect(first?.textContent, item.title).toBe(item.heading);
+				expect(first, item.title).toHaveClass('font-bold');
+			});
+		}
+	});
+
 	it('서비스 설명을 보여 주고 기술 키워드는 경력에서만 보여 준다', () => {
 		render(<Projects />);
 

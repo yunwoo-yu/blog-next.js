@@ -26,6 +26,11 @@ export type ProjectItem = {
 	caseSlug?: string;
 	/** 'YYYY.MM ~ YYYY.MM' 또는 'YYYY.MM'. */
 	date: string;
+	/**
+	 * 불릿 맨 앞에 굵게 서는 짧은 소제목(명사구). 프로젝트 제목은 이력서에 나오지 않으므로,
+	 * 요약을 읽지 않고 훑어도 무슨 일이었는지 드러나야 한다. 대괄호·화살표는 쓰지 않는다(테스트가 검사).
+	 */
+	heading: string;
 	/** 한 일과 그로 인한 결과를 이어 쓴 한 문장(예: ~전환해 ~개선). 개수·줄 수 같은 작업량 수치는 넣지 않는다. */
 	summary: string;
 	highlights: string[];
@@ -249,6 +254,7 @@ const PROJECTS: ServiceProject[] = [
 				title: WELLO_MARKET_PROJECT_TITLE,
 				caseSlug: 'wellomarket-checkout',
 				date: '2026.02 ~ 2026.05',
+				heading: '웰마켙 결제·배송',
 				summary:
 					'장바구니에서 사전 주문서를 생성해 결제로 연결하고 배송조회·취소·반품·구매확정까지 구현했습니다. 백엔드와 협업해 주문 상태를 바꾸는 개발 환경 전용 어드민 화면을 만들어, 상태별 고객 화면을 반복 검증할 수 있게 했습니다.',
 				highlights: ['배송조회·취소·반품·구매확정', '상태별 고객 화면을 반복 검증'],
@@ -257,6 +263,7 @@ const PROJECTS: ServiceProject[] = [
 				title: 'Wello PC 웹 개편: 6개 분야 통합검색 구축',
 				caseSlug: 'wello-responsive-search',
 				date: '2026.04',
+				heading: '6개 분야 통합검색',
 				summary:
 					'정책·답례품 등 여러 메뉴에 흩어진 6개 분야 콘텐츠를 한 번에 찾는 통합검색을 만들었습니다. PC에서는 좁은 본문 양옆에 필터 등을 두어 넓은 화면을 쓰게 했고, 데스크톱 평균 참여 시간이 약 20% 증가했습니다(GA4, PC 웹 개편 전후 2주 비교).',
 				highlights: ['참여 시간이 약 20% 증가'],
@@ -265,6 +272,7 @@ const PROJECTS: ServiceProject[] = [
 				title: '고향사랑기부 외부 납부 확인 및 중복 기부 재확인',
 				caseSlug: 'donation-duplicate-guard',
 				date: '2025.12 ~ 2026.01',
+				heading: '중복 기부 방지',
 				summary:
 					'외부 납부 후 확인 버튼을 누르지 않고 나가면 완료가 바로 반영되지 않아 중복 기부 CS가 반복됐습니다. 복귀 시 완료 여부를 조회하고, 재기부 전에는 미완료 기부의 처리 요청이 끝난 뒤 최신 완료 이력을 조회해 계속할지 고르게 했습니다. 관련 CS 재문의가 약 70% 줄었습니다(CS 담당자 전언).',
 				highlights: ['CS 재문의가 약 70% 줄었습니다'],
@@ -273,6 +281,7 @@ const PROJECTS: ServiceProject[] = [
 				title: '의료·통신 마이데이터 연동 및 연결 관리 구축',
 				caseSlug: 'mydata-integration',
 				date: '2025.12 ~ 2026.01',
+				heading: '마이데이터 연동',
 				summary:
 					'의료·통신 마이데이터 연동과 연결 관리 화면을 구축했습니다. 외부 본인인증 SDK 실행 순서를 커스텀 훅으로 추상화하고, 진행 단계·입력값을 유지해 인증 이탈이나 새로고침 뒤에도 이어서 진행되게 했습니다.',
 				highlights: ['본인인증 SDK 실행 순서를 커스텀 훅으로 추상화'],
@@ -280,6 +289,7 @@ const PROJECTS: ServiceProject[] = [
 			{
 				title: 'React 19·Next.js 16 메이저 업그레이드',
 				date: '2025.12 ~ 2026.01',
+				heading: '프레임워크 업그레이드',
 				summary:
 					'멀티앱 모노레포의 React 19·Next.js 16 메이저 업그레이드를 분담해 진행했습니다. 공식 codemod로 비동기 params 등 변경 사항을 일괄 전환하고 담당 앱의 호환성 이슈를 정리했습니다.',
 				highlights: ['React 19·Next.js 16 메이저 업그레이드', '담당 앱의 호환성 이슈를 정리'],
@@ -287,6 +297,7 @@ const PROJECTS: ServiceProject[] = [
 			{
 				title: '번들 크기 줄이기: 라이브러리 교체와 tree shaking 정리',
 				date: '2025.12 ~ 2026.01',
+				heading: '번들 크기 감축',
 				summary:
 					'초기 번들 크기를 줄였습니다. 200KB대 화면 캡처 라이브러리를 경량 패키지로 교체하고, 애니메이션 라이브러리 경량화 및 중복 설정 제거·sideEffects 명시로 tree-shaking이 동작하게 개선했습니다.',
 				highlights: ['초기 번들 크기를 줄였습니다', 'tree-shaking이 동작하게 개선'],
@@ -294,6 +305,7 @@ const PROJECTS: ServiceProject[] = [
 			{
 				title: 'SSR 환경의 로그인 세션·개인화 데이터 오류 수정',
 				date: '2025.12 ~ 2026.01',
+				heading: 'SSR 세션 오류 수정',
 				summary:
 					'SSR 환경의 인증·캐시 오류를 해결했습니다. 로그인 직후 서버가 새 세션을 못 읽던 문제, 사용자별 데이터에 revalidate 캐시가 걸려 최대 60초간 타인의 지역 소식이 노출되던 문제, 마이페이지 초기 렌더링 깜빡임을 수정했습니다.',
 				highlights: ['SSR 환경의 인증·캐시 오류를 해결', '타인의 지역 소식이 노출되던 문제'],
@@ -301,6 +313,7 @@ const PROJECTS: ServiceProject[] = [
 			{
 				title: 'API 쿼리 계층을 자동 생성 클라이언트로 전환',
 				date: '2025.12',
+				heading: 'API 쿼리 자동화',
 				summary:
 					'수동으로 작성·관리하던 API 요청 코드를 OpenAPI 명세 기반 자동 생성 클라이언트로 전환하고, 기존 호출부를 마이그레이션해 중복 래퍼 코드를 제거했습니다.',
 				highlights: ['OpenAPI 명세 기반 자동 생성 클라이언트로 전환', '중복 래퍼 코드를 제거'],
@@ -318,6 +331,7 @@ const PROJECTS: ServiceProject[] = [
 				title: 'Next.js·Vue 통합 어드민 토큰 자동 갱신',
 				caseSlug: 'admin-session-refresh',
 				date: '2026.03',
+				heading: '어드민 토큰 자동 갱신',
 				summary:
 					'웰로·웰로비즈 어드민을 함께 열면 한쪽이 로그아웃되던 문제를 해결했습니다. 401 시 토큰을 갱신해 재요청하고, 같은 탭의 동시 요청은 진행 중인 갱신 Promise를 공유했으며, 다른 탭의 갱신은 쿠키 토큰 비교로 감지하고 쿠키는 도메인별로 분리했습니다.',
 				highlights: ['진행 중인 갱신 Promise를 공유'],
@@ -325,6 +339,7 @@ const PROJECTS: ServiceProject[] = [
 			{
 				title: '관리자 페이지 ISMS-P 인증 심사 결함 조치',
 				date: '2025.12 ~ 2026.01',
+				heading: 'ISMS-P 결함 조치',
 				summary:
 					'관리자 페이지에서 개인정보 목록이 처음부터 전부 보이던 것을 검색할 때만 조회하도록 바꾸고, 열람 사유를 선택·확인하는 절차를 추가해 ISMS-P 인증 심사 결함을 조치했습니다.',
 				highlights: ['ISMS-P 인증 심사 결함을 조치'],
@@ -343,6 +358,7 @@ const PROJECTS: ServiceProject[] = [
 				title: 'Wello-biz 레거시 UI 스택 정리 (Chakra UI·yup 제거)',
 				caseSlug: 'wellobiz-chakra-zod',
 				date: '2026.01',
+				heading: '레거시 UI 정리',
 				summary:
 					'타 앱과 UI·폼 검증 스택이 달라 이원화돼 있던 Wello-biz를 공통 디자인 시스템·Embla·Zod로 통합했습니다. 드래그 인터랙션은 Pointer Events로 직접 구현하고, 입출력 타입이 다른 폼을 지원하는 커스텀 Zod resolver를 작성해 레거시 의존성 5개를 제거했습니다.',
 				highlights: ['커스텀 Zod resolver를 작성', '레거시 의존성 5개를 제거'],
@@ -360,6 +376,7 @@ const PROJECTS: ServiceProject[] = [
 				title: 'AI 챗봇 사용자 서비스·운영 CMS 구축',
 				caseSlug: 'ai-chatbot-cms',
 				date: '2025.01 ~ 2025.08',
+				heading: '챗봇·CMS 구축',
 				summary:
 					'AI 챗봇의 스트림 응답(답변이 이어서 나옴)·읽던 위치 유지와 지식 파일 관리 CMS를 개발했습니다. 고객사 코드로 설정을 조회해 서버에서 메타데이터·Open Graph(링크 미리보기)를 만들고, 운영자가 CMS에서 값을 바꾸면 프론트엔드 재배포 없이 반영되게 했습니다.',
 				highlights: ['읽던 위치 유지', '프론트엔드 재배포 없이 반영'],
@@ -383,6 +400,7 @@ const PROJECTS: ServiceProject[] = [
 				title: SWING_PROJECT_TITLE,
 				caseSlug: 'swing-frontend',
 				date: '2024.01 ~ 2024.07',
+				heading: '서비스 웹 단독 개발',
 				summary:
 					'가상 오피스 서비스 Swing의 사용자 웹 프론트엔드를 단독 개발하고 관리자 CMS 화면도 개발했습니다. 웹 로그인 정보를 쿠키로 공유해 3D 가상 오피스(Unity WebGL)도 인증되도록 연동했습니다(Unity 개발은 담당하지 않음).',
 				highlights: ['프론트엔드를 단독 개발'],
@@ -400,6 +418,7 @@ const PROJECTS: ServiceProject[] = [
 				title: '아바타 스튜디오 성능 개선',
 				caseSlug: 'avatar-studio-performance',
 				date: '2023.10 ~ 2023.12',
+				heading: '아바타 로딩 성능',
 				summary:
 					'인수한 3D 아바타 서비스의 초기 로딩 성능을 개선했습니다. 무거운 3D 뷰를 lazy 로딩과 Suspense 경계로 분리하고 에셋 CDN 경로를 정리해, FCP를 3초 이상에서 400~600ms로 단축했습니다(Lighthouse 측정).',
 				highlights: ['3D 뷰를 lazy 로딩과 Suspense 경계로 분리', 'FCP를 3초 이상에서 400~600ms로 단축'],

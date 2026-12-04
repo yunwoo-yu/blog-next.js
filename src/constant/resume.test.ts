@@ -110,7 +110,7 @@ describe('프로젝트 날짜 helper', () => {
 	});
 
 	it('서비스 기간은 가장 이른 시작부터 가장 늦은 종료까지다', () => {
-		const item = (date: string) => ({ title: date, caseSlug: 'x', date, summary: '', highlights: [] });
+		const item = (date: string) => ({ title: date, caseSlug: 'x', date, heading: '', summary: '', highlights: [] });
 
 		expect(getServicePeriod({ items: [item('2026.02 ~ 2026.05'), item('2025.12 ~ 2026.01'), item('2026.04')] })).toBe(
 			'2025.12 ~ 2026.05',
@@ -235,6 +235,16 @@ describe('이력서 프로젝트 데이터', () => {
 				expect(item.summary.includes(highlight), `[${item.title}] 요약에 없는 강조 문구: ${highlight}`).toBe(true);
 			}
 		}
+	});
+
+	it('항목마다 훑어보기 좋은 짧은 소제목을 맨 앞에 둔다', () => {
+		for (const item of items) {
+			expect(item.heading.trim(), item.title).toBe(item.heading);
+			expect(item.heading.length, item.title).toBeGreaterThan(0);
+			expect(item.heading.length, item.title).toBeLessThanOrEqual(18);
+			expect(item.heading, item.title).not.toMatch(/[[\]]|→/);
+		}
+		expect(new Set(items.map(item => item.heading)).size, '소제목은 항목을 가른다').toBe(items.length);
 	});
 });
 
