@@ -34,7 +34,7 @@ export default function Projects() {
 												)}
 											</div>
 
-											<ul className="mt-2 list-disc space-y-2 pl-5 marker:text-gray-400 print:space-y-1">
+											<ul className="mt-2 list-disc space-y-2 pl-5 marker:text-gray-400 print:mt-1 print:space-y-0.5">
 												{project.items.map(item => (
 													<li
 														key={item.title}

@@ -12,7 +12,7 @@ const body = 'text-gray-800 dark:text-gray-100 print:!text-gray-900';
 export default function Careers() {
 	return (
 		<ResumeContainer title="경력" titleClassName="print:mb-1 print:mt-2">
-			<div className="flex flex-col gap-8 border-l border-gray-300 pl-6 dark:border-gray-600 print:gap-4 print:border-gray-300">
+			<div className="flex flex-col gap-8 border-l border-gray-300 pl-6 dark:border-gray-600 print:gap-3 print:border-gray-300">
 				{RESUME.careers.map(career => {
 					const { text, duration, isOngoing } = getCareerPeriod(career);
 					const { projects, services } = getOrganizationSummary(RESUME.projects, career.organization);
@@ -33,7 +33,7 @@ export default function Careers() {
 									{career.exitReason && <span data-testid="exit-reason"> · {career.exitReason}</span>}
 								</p>
 							</div>
-							<p className={`mt-3 break-keep text-sm leading-7 print:mt-2 print:leading-6 ${body}`}>
+							<p className={`mt-3 break-keep text-sm leading-7 print:mt-1 print:leading-6 ${body}`}>
 								{career.description}
 							</p>
 							{/* 같은 서비스 목록이 바로 아래 프로젝트 섹션에 있으므로 인쇄에서는 줄여 2쪽에 맞춘다. */}

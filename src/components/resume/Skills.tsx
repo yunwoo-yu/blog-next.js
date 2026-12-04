@@ -12,7 +12,7 @@ export default function Skills() {
 				{skills.map(skill => (
 					<li
 						key={skill}
-						className="rounded-md bg-slate-200 px-2.5 py-1 text-xs font-medium text-slate-800 dark:bg-slate-700/80 dark:text-slate-100 print:!bg-slate-200 print:!text-slate-800">
+						className="rounded-md bg-slate-200 px-2.5 py-1 print:py-0.5 text-xs font-medium text-slate-800 dark:bg-slate-700/80 dark:text-slate-100 print:!bg-slate-200 print:!text-slate-800">
 						{skill}
 					</li>
 				))}

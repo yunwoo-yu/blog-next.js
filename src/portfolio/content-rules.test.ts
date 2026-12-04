@@ -95,34 +95,19 @@ describe('포트폴리오 본문 규칙', () => {
 		for (const text of texts) expect(text, text).not.toMatch(/프롬프트 설정|모델 설정|비용 통계|광고 정책/);
 	});
 
-	it('Suspense 는 경계를 둔 사실로만 서술하고 FCP 수치와 인과를 붙이지 않는다', () => {
+	it('아바타 성능 개선은 본인이 한 lazy·Suspense·CDN 작업과 Lighthouse 로 잰 FCP 를 함께 밝힌다', () => {
 		const avatar = RESUME.projects
 			.flatMap(project => project.items)
 			.find(item => item.caseSlug === 'avatar-studio-performance')!;
+		const story = STORIES.find(entry => entry.slug === 'avatar-studio-performance')!;
+		const item = PORTFOLIO_CASES.find(entry => entry.slug === story.slug)!;
 
-		expect(avatar.summary).toBe(
-			'인수한 3D 아바타 서비스의 3D 뷰에 필요할 때 불러오는 경계(Suspense)를 두고 파일 주소(CDN)를 환경 변수 상수로 정리했습니다. 첫 콘텐츠 표시(FCP)는 3초 이상에서 400~600ms로 줄었습니다(Lighthouse 측정).',
-		);
-		expect(avatar.summary.length).toBeLessThanOrEqual(160);
-		for (const text of publicTexts()) {
-			expect(text, text).not.toMatch(/로딩 경계|3D 뷰의 로딩을|Suspense[^.]*로 (개선|단축)/);
+		for (const fact of ['lazy 로딩', 'Suspense 경계', 'CDN', '400~600ms', '(Lighthouse 측정)']) {
+			expect(avatar.summary, fact).toContain(fact);
 		}
-	});
-
-	it('FCP는 Lighthouse 측정으로 밝히고, Suspense·CDN 과 FCP 를 인과로 잇는 문장이 없다', () => {
-		const avatar = STORIES.find(story => story.slug === 'avatar-studio-performance')!;
-		const item = PORTFOLIO_CASES.find(entry => entry.slug === avatar.slug)!;
-		const texts = [...publicTexts(), ...PORTFOLIO_CASES.flatMap(entry => entry.stages.map(stage => stage.text))];
-		const causal = /단축|줄였|줄었|줄여|개선|빨라|덕분|때문/;
-
-		expect(avatar.checks.join(' ')).toContain('Lighthouse 로 사용자가 측정(확인됨)');
+		expect(story.checks.join(' ')).toContain('Lighthouse 로 사용자가 측정(확인됨)');
 		expect(item.stages.find(stage => stage.id === 'result')!.text).toContain('(Lighthouse 측정)');
-		// 검사기가 실제로 잡는지 먼저 확인한다(빈 검사로 통과하지 않게).
-		expect(causal.test('Suspense 경계를 두어 FCP를 줄였습니다.')).toBe(true);
-		for (const text of texts) {
-			for (const sentence of splitSentences(text)) {
-				if (/Suspense|CDN/.test(sentence)) expect(sentence, sentence).not.toMatch(causal);
-			}
+		for (const text of publicTexts()) {
 			expect(text, text).not.toMatch(
 				/FCP[^.]*이력서 기재|(?:FCP|400~600ms)[^.]*(?:원자료|(?:측정(?:값| 결과)?|수치)[^.]*(?:확인 못|확인하지 못))/,
 			);

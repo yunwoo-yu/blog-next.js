@@ -37,7 +37,7 @@ export default function ResumePage() {
 				<Skills />
 				<Careers />
 				<Projects />
-				<div className="mt-16 print:mt-4">
+				<div className="mt-16 print:mt-2">
 					<Education />
 					<Activities />
 				</div>
