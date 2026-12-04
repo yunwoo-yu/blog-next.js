@@ -10,7 +10,7 @@ export default function Activities() {
 					<article key={activity.title} className="print:break-inside-avoid">
 						<header className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 print:mb-0">
 							<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-								<h4 className="text-base font-semibold leading-7 text-gray-950 dark:text-gray-100 print:!text-gray-950">
+								<h4 className="text-base font-semibold leading-7 print:leading-6 text-gray-950 dark:text-gray-100 print:!text-gray-950">
 									{activity.title}
 								</h4>
 								{activity.organization && (
@@ -31,7 +31,7 @@ export default function Activities() {
 									return (
 										<li
 											key={index}
-											className="my-1 text-sm leading-6 text-gray-700 dark:text-gray-200 print:!text-gray-800">
+											className="my-1 print:my-0.5 text-sm leading-6 text-gray-700 dark:text-gray-200 print:!text-gray-800">
 											{renderRichText(text, [], links)}
 										</li>
 									);

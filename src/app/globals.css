@@ -85,7 +85,7 @@
 }
 
 @media print {
-  html:has([data-resume-archive]) {
+  html:has([data-resume-archive], [data-resume-sheet]) {
     color-scheme: light !important;
   }
 
@@ -117,7 +117,7 @@
 
   @page {
     size: A4;
-    margin: 9mm 11mm;
+    margin: 8mm 11mm;
   }
 
   /* 제목이 페이지 하단에 혼자 남는 것 방지 */
