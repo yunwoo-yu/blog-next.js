@@ -13,22 +13,14 @@ vi.mock('@/hooks/useScrollDirection', () => ({ default: () => true }));
 vi.mock('./ModeToggle', () => ({ ModeToggle: () => null }));
 
 describe('Header', () => {
-	it('공개 메뉴에는 이력서만 보이고 포트폴리오는 숨긴다', () => {
+	it('공개 메뉴로 글·포트폴리오·이력서를 모두 보여 준다', () => {
 		pathname.current = '/blog/posts';
 		render(<Header />);
-
-		expect(screen.getByRole('link', { name: 'Posts' })).toHaveAttribute('href', WEB_PATH.POSTS.path());
-		expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute('href', '/resume');
-		expect(screen.queryByRole('link', { name: 'Portfolio' })).not.toBeInTheDocument();
-	});
-
-	it('로컬 미리보기에서는 포트폴리오 메뉴도 보여 준다', () => {
-		pathname.current = '/blog/posts';
-		render(<Header showPortfolio />);
 
 		for (const item of Object.values(WEB_PATH)) {
 			expect(screen.getByRole('link', { name: item.label })).toHaveAttribute('href', item.path());
 		}
+		expect(screen.getByRole('link', { name: 'Portfolio' })).toHaveAttribute('href', '/portfolio');
 	});
 
 	it('360px 미만에서 GitHub 아이콘을 숨겨 메뉴와 테마 버튼의 폭을 확보한다', () => {
@@ -43,7 +35,7 @@ describe('Header', () => {
 
 	it('현재 경로의 메뉴만 현재 페이지로 표시한다', () => {
 		pathname.current = '/portfolio';
-		render(<Header showPortfolio />);
+		render(<Header />);
 
 		const nav = screen.getAllByRole('navigation')[0];
 

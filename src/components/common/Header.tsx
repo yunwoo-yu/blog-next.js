@@ -20,14 +20,9 @@ import { ModeToggle } from './ModeToggle';
 const iconLinkStyle =
 	'flex size-9 items-center justify-center rounded-md border border-input bg-background shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground';
 
-interface HeaderProps {
-	/** 포트폴리오는 로컬 개발 서버에서만 열리므로 그때만 메뉴에 보인다. */
-	showPortfolio?: boolean;
-}
-
-const Header = ({ showPortfolio = false }: HeaderProps) => {
+const Header = () => {
 	const pathname = usePathname();
-	const menu = Object.values(WEB_PATH).filter(item => showPortfolio || item !== WEB_PATH.PORTFOLIO);
+	const menu = Object.values(WEB_PATH);
 	const showHeader = useScrollDirection();
 
 	return (

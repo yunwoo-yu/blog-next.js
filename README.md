@@ -55,6 +55,7 @@ yarn thumbnail:verify     # 모든 글의 썸네일이 실제로 열리는지 �
 | `/blog/posts/[category]/[slug]` | 정적 생성 | 내용이 빌드 시점에 정해진다 |
 | `/blog/posts`, `/blog/posts/[category]`, `/blog/tags/[tag]` | 동적 렌더 | 검색어·페이지 번호를 서버가 읽어야 한다 |
 | `/resume`, `/privacy`, `/feed.xml`, `/sitemap.xml` | 정적 생성 | |
+| `/portfolio`, `/portfolio/[slug]`, `/portfolio/print` | 정적 생성 | |
 
 목록 페이지를 정적으로 두면 빌드 때 만든 1페이지 HTML이 `?page=2` 요청에도 그대로 나가서, 화면이 한 번 그려졌다가 바뀝니다. 서버가 쿼리스트링을 읽도록 동적 렌더로 두었습니다.
 

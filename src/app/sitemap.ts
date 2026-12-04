@@ -2,7 +2,6 @@ import type { MetadataRoute } from 'next';
 
 import { BASE_URL, BLOG_POSTS_PATH, PORTFOLIO_PATH } from '@/constant';
 import { buildCasePath, PORTFOLIO_CASES } from '@/portfolio/cases';
-import { isLocalPreviewEnabled } from '@/utils/local-preview';
 import { countTags, getAllPosts, getAllPostsPath, getCategoryList } from '@/utils/post-utils';
 
 const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
@@ -27,22 +26,18 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
 			changeFrequency: 'weekly',
 			priority: 0.9,
 		},
-		// 포트폴리오는 아직 비공개(로컬 개발 서버 전용)라 공개 빌드의 사이트맵에는 넣지 않는다.
+		// 포트폴리오는 공개 페이지라 항상 넣는다.
 		// 날짜 필드가 없어 실제 변경일을 알 수 없으므로 lastModified 를 넣지 않는다.
-		...(isLocalPreviewEnabled()
-			? [
-					{
-						url: `${BASE_URL}${PORTFOLIO_PATH}`,
-						changeFrequency: 'monthly' as const,
-						priority: 0.8,
-					},
-					...PORTFOLIO_CASES.map(item => ({
-						url: `${BASE_URL}${buildCasePath(item.slug)}`,
-						changeFrequency: 'monthly' as const,
-						priority: 0.6,
-					})),
-				]
-			: []),
+		{
+			url: `${BASE_URL}${PORTFOLIO_PATH}`,
+			changeFrequency: 'monthly',
+			priority: 0.8,
+		},
+		...PORTFOLIO_CASES.map(item => ({
+			url: `${BASE_URL}${buildCasePath(item.slug)}`,
+			changeFrequency: 'monthly' as const,
+			priority: 0.6,
+		})),
 		...categoryData.categoryNameList.map(category => ({
 			url: `${BASE_URL}${BLOG_POSTS_PATH}/${category.label}`,
 			lastModified: latestPostDate,

@@ -24,7 +24,7 @@ afterEach(() => {
 });
 
 describe('PortfolioTopBar', () => {
-	it('이름과 블로그·GitHub 링크를 보여 주고 로컬 이력서 링크를 숨긴다', () => {
+	it('이름과 블로그·GitHub 링크를 보여 준다', () => {
 		render(<PortfolioTopBar />);
 
 		const nav = screen.getByRole('navigation', { name: '포트폴리오 내비게이션' });
@@ -41,7 +41,7 @@ describe('PortfolioTopBar', () => {
 });
 
 describe('PortfolioOverview', () => {
-	it('히어로는 이름과 프로젝트 보기 버튼을 보여 주고 로컬 이력서 링크를 숨긴다', () => {
+	it('히어로는 이름과 프로젝트 보기 버튼을 보여 준다', () => {
 		render(<PortfolioOverview />);
 
 		expect(screen.getByRole('heading', { level: 1, name: '유윤우' })).toBeInTheDocument();
