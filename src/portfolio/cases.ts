@@ -147,8 +147,8 @@ const CASE_SOURCES: PortfolioCaseSource[] = [
 		slug: 'avatar-studio-performance',
 		title: '아바타 스튜디오 성능 개선',
 		summary:
-			'3D 아바타 서비스의 3D 뷰에 Suspense 경계를 두고 편집 기능과 3D 표시를 분리했습니다. CDN 자산 경로는 환경 변수 상수로 정리했습니다. FCP는 3초 이상에서 400~600ms로 줄었습니다(Lighthouse 측정).',
-		keywords: ['WebGL', 'Suspense', 'CDN', 'Lighthouse', 'FCP'],
+			'인수한 3D 아바타 서비스의 무거운 3D 뷰를 lazy 로딩과 Suspense 경계로 분리하고 에셋을 S3·CDN에서 불러오게 해, FCP를 3초 이상에서 400~600ms로 단축했습니다(Lighthouse 측정).',
+		keywords: ['WebGL', 'lazy', 'Suspense', 'CDN', 'Lighthouse', 'FCP'],
 		resumeRef: { organization: ORGANIZATIONS.SALIN, service: 'Localo', project: '아바타 스튜디오 성능 개선' },
 	},
 ];

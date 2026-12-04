@@ -55,7 +55,7 @@ export const PRINT_FEATURED: readonly PrintFeatured[] = [
 	{
 		slug: 'avatar-studio-performance',
 		oneLine:
-			'3D 뷰에 Suspense 경계를 두고 편집 상태와 3D 표시를 분리했습니다. CDN 자산 경로는 환경 변수 상수로 정리했습니다.',
+			'무거운 3D 뷰를 lazy 로딩과 Suspense 경계로 분리하고, 아바타 에셋은 S3·CDN에서 불러오도록 옮겼습니다.',
 	},
 ];
 

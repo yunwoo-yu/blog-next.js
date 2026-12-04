@@ -197,10 +197,10 @@ const CORE_EXHIBITS: Exhibit[] = [
 	{
 		slug: 'avatar-studio-performance',
 		shortTitle: '아바타 스튜디오',
-		headline: '3D 뷰와 편집 기능의 역할 분리',
+		headline: '3D 뷰 lazy 로딩과 CDN 이전으로 첫 화면 단축',
 		ownedParts: [
-			'3D 뷰에 Suspense 경계 배치',
-			'CDN 자산 경로의 환경 변수 상수화',
+			'3D 뷰를 lazy 로딩과 Suspense 경계로 분리',
+			'아바타 파츠·JSON 에셋을 S3·CDN 경로로 이전하고 경로를 환경 변수 상수화',
 			'3D 뷰와 편집 상태를 역할별 컴포넌트·훅으로 분리(편집 화면이 데이터를 계산, 3D 뷰는 표시)',
 			'업로드 이미지의 텍스처 반영, 16MB·정사각형 검사',
 		],
@@ -209,7 +209,7 @@ const CORE_EXHIBITS: Exhibit[] = [
 			problem:
 				'3D 렌더링과 대용량 정적 자산이 진입을 막아 3초 이상 빈 화면이 보였고, 3D·편집 로직이 섞여 작은 변경도 위험했습니다.',
 			decision:
-				'3D 뷰에 Suspense 경계를 두고 편집 기능과 3D 표시를 분리했습니다. CDN 자산 경로는 환경 변수 상수로 정리했습니다.',
+				'무거운 3D 뷰를 lazy 로딩과 Suspense 경계로 분리하고, 아바타 파츠·JSON 에셋은 S3·CDN 경로에서 불러오도록 옮겼습니다. 편집 기능과 3D 표시도 역할별로 나눴습니다.',
 			outcome: 'FCP가 3초 이상에서 400~600ms로 줄었습니다(Lighthouse 측정).',
 		},
 		screens: {},
