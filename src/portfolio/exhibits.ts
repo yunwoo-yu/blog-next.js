@@ -137,7 +137,7 @@ const WELLO_MARKET_BUYBOX_PC: ServiceScreen = {
 const WELLO_MARKET_BUYBOX_PRINT: ServiceScreen = {
 	src: '/portfolio/print/welmarket-benefits.png',
 	width: 924,
-	height: 502,
+	height: 442,
 	alt: '웰마켙 상품 상세의 가격 42,900원과 구매 혜택 웰포인트 최대 500원 적립, 무료배송 부분.',
 	device: 'desktop',
 	kind: 'public-live',
@@ -157,8 +157,8 @@ const WELLO_SEARCH_RESULTS_PC: ServiceScreen = {
 const WELLO_SEARCH_RESULTS_PRINT: ServiceScreen = {
 	src: '/portfolio/print/wello-search-results.jpg',
 	width: 1260,
-	height: 610,
-	alt: '웰로 통합검색의 필터와 결과 목록. 카테고리 필터, 전체 97건, 답례품 이름과 기부시 증정 가격.',
+	height: 560,
+	alt: '웰로 통합검색의 필터와 결과 목록. 카테고리 필터, 전체 97건, 답례품 사진과 이름.',
 	device: 'desktop',
 	kind: 'public-live',
 	caption: '답례품 "한우" 검색 결과. 검색 조건은 주소에 남습니다.',
