@@ -57,7 +57,7 @@ const PrintCase = ({ item, entry, index }: PrintCaseProps) => {
 
 				<p
 					data-print-oneline
-					className="mt-[4mm] max-w-[160mm] break-inside-avoid border-l-[3pt] border-print-ink pl-[4mm] text-[10pt] font-semibold text-print-ink">
+					className="mt-[3mm] max-w-[160mm] break-inside-avoid border-l-[3pt] border-print-ink pl-[4mm] text-[10pt] font-semibold text-print-ink">
 					{entry.oneLine}
 				</p>
 

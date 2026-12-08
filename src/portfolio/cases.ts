@@ -112,7 +112,7 @@ const CASE_SOURCES: PortfolioCaseSource[] = [
 		title: 'Next.js·Vue 통합 어드민 토큰 자동 갱신',
 		summary:
 			'웰로·웰로비즈 어드민을 함께 열면 한쪽이 로그아웃되던 문제를 고쳤습니다. 401이 오면 토큰을 갱신해 다시 요청하고 같은 탭의 동시 요청은 진행 중인 갱신을 함께 기다리게 했으며, 쿠키는 접속 도메인별로 분리했습니다.',
-		keywords: ['401', '갱신', '쿠키', '도메인별로 분리'],
+		keywords: ['401', '갱신', '쿠키', '접속 호스트 단위'],
 		resumeRef: {
 			organization: ORGANIZATIONS.WELLO,
 			service: 'Wello 통합 어드민',

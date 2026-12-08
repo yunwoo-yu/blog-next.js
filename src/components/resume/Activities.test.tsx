@@ -46,8 +46,10 @@ describe('대외활동', () => {
 			.getByRole('heading', { level: 4, name: /멋쟁이사자처럼 프론트엔드 스쿨/ })
 			.closest('article')!;
 
-		expect(within(article).getAllByRole('listitem').map(item => item.textContent)).toEqual([
-			'Dawn With Me 4인 팀장, 게시판 CRUD·프로필·인증 라우팅 구현',
-		]);
+		expect(
+			within(article)
+				.getAllByRole('listitem')
+				.map(item => item.textContent),
+		).toEqual(['Dawn With Me 4인 팀장, 게시판 CRUD·프로필·인증 라우팅 구현']);
 	});
 });

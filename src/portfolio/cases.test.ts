@@ -150,7 +150,7 @@ describe('포트폴리오 개요 데이터', () => {
 	});
 
 	it('대표 결과는 연결된 사례의 이력서 원문(career-detail.ts)에 그대로 나온다', () => {
-		expect(PORTFOLIO_KEY_RESULTS.map(result => result.value)).toEqual(['약 20%', '400~600ms']);
+		expect(PORTFOLIO_KEY_RESULTS.map(result => result.value)).toEqual(['약 20%', '400~600ms', '약 70%']);
 		for (const result of PORTFOLIO_KEY_RESULTS) {
 			const item = getPortfolioCase(result.slug);
 

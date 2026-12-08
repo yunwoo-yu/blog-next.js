@@ -43,7 +43,7 @@ interface PrintBlockProps {
 
 /** 제목 + 본문 구역. 본문 문단은 160mm 폭으로 줄여 읽기 좋은 줄 길이를 지키고, 문단 사이는 1.5mm 띄운다. */
 export const PrintBlock = ({ id, title, className, children }: PrintBlockProps) => (
-	<section aria-labelledby={id} className={cn('mt-[5mm] [&>p+p]:mt-[1.5mm] [&>p]:max-w-[160mm]', className)}>
+	<section aria-labelledby={id} className={cn('mt-[3.5mm] [&>p+p]:mt-[1.5mm] [&>p]:max-w-[160mm]', className)}>
 		<h3 id={id} className="mb-[1.5mm] text-[11.5pt] font-bold text-print-ink">
 			{title}
 		</h3>

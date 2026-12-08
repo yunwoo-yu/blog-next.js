@@ -45,7 +45,8 @@ export const PRINT_FEATURED: readonly PrintFeatured[] = [
 	},
 	{
 		slug: 'admin-session-refresh',
-		oneLine: '생성 API 클라이언트는 요청 토큰과 현재 쿠키를 비교해 재요청하고, 같은 실행 환경의 갱신은 공유했습니다.',
+		oneLine:
+			'OpenAPI로 생성한 클라이언트는 요청 토큰과 쿠키를 비교해 재요청하고, 같은 실행 환경의 갱신은 공유했습니다.',
 	},
 	{
 		slug: 'donation-duplicate-guard',
@@ -54,8 +55,7 @@ export const PRINT_FEATURED: readonly PrintFeatured[] = [
 	},
 	{
 		slug: 'avatar-studio-performance',
-		oneLine:
-			'무거운 3D 뷰를 lazy 로딩과 Suspense 경계로 분리하고, 아바타 에셋은 S3·CDN에서 불러오도록 옮겼습니다.',
+		oneLine: '무거운 3D 뷰를 lazy 로딩과 Suspense 경계로 분리하고, 아바타 에셋은 S3·CDN에서 불러오도록 옮겼습니다.',
 	},
 ];
 
@@ -67,7 +67,7 @@ export const PRINT_OTHERS: readonly PrintOther[] = [
 	},
 	{
 		slug: 'wellobiz-chakra-zod',
-		line: '기업정보 폼의 로고·주소는 looseObject로 보존했습니다. resolver는 파싱 결과·중첩 오류를 연결합니다. UI는 공통 디자인 시스템으로 맞췄습니다.',
+		line: 'Chakra UI·yup 등 레거시 의존성 5개를 제거하고 공통 디자인 시스템·Zod로 UI와 폼 검증을 통일했습니다.',
 	},
 	{
 		slug: 'swing-frontend',

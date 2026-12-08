@@ -34,6 +34,12 @@ export const PORTFOLIO_KEY_RESULTS: PortfolioKeyResult[] = [
 		slug: 'avatar-studio-performance',
 		tag: '성능',
 	},
+	{
+		value: '약 70%',
+		label: '중복 기부 관련 CS 재문의 감소 · CS 담당자 확인',
+		slug: 'donation-duplicate-guard',
+		tag: '기부',
+	},
 ];
 
 /** 경력 요약. exitReason 은 공개 포트폴리오에 싣지 않으므로 가져오지 않는다. */

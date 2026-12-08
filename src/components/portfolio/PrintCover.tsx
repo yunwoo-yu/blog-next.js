@@ -74,11 +74,11 @@ const PrintCover = () => {
 				<p className="mt-[1mm] text-[10pt] text-print-ink">{getPrintSkills().join(' · ')}</p>
 			</section>
 
-			<ul className="mt-[6mm] grid grid-cols-1 gap-[5mm] sm:grid-cols-2 print:grid-cols-2" aria-label="대표 결과">
+			<ul className="mt-[6mm] grid grid-cols-1 gap-[4mm] sm:grid-cols-3" aria-label="대표 결과">
 				{PORTFOLIO_KEY_RESULTS.map(result => (
-					<li key={result.value} className="border-[1pt] border-print-ink px-[5mm] py-[4mm]">
-						<p className="text-[26pt] font-bold text-print-ink">{result.value}</p>
-						<p className="mt-[1mm] text-[9pt]">{result.label}</p>
+					<li key={result.value} className="border-[1pt] border-print-ink px-[4mm] py-[3.5mm]">
+						<p className="text-[20pt] font-bold text-print-ink">{result.value}</p>
+						<p className="mt-[1mm] text-[8.5pt]">{result.label}</p>
 					</li>
 				))}
 			</ul>

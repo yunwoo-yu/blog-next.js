@@ -54,7 +54,7 @@ describe('PortfolioOverview', () => {
 	it('대표 결과가 해당 사례로 연결된다', () => {
 		render(<PortfolioOverview />);
 
-		expect(PORTFOLIO_KEY_RESULTS).toHaveLength(2);
+		expect(PORTFOLIO_KEY_RESULTS).toHaveLength(3);
 		for (const result of PORTFOLIO_KEY_RESULTS) {
 			const link = screen.getByRole('link', {
 				name: new RegExp(`${escapeRegExp(result.value)}.*${escapeRegExp(result.label)}`),
