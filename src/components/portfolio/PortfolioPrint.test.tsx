@@ -93,7 +93,9 @@ describe('/portfolio/print', () => {
 		expect(getPrintContacts()).toHaveLength(3);
 		expect(cover.querySelector('a[href$="/resume"]')).toBeNull();
 		for (const skill of getPrintSkills()) expect(cover.textContent).toContain(skill);
-		expect(cover.textContent).toContain(`${RESUME.projects.length}개 서비스`);
+		expect(cover.textContent).toContain(
+			`정책 플랫폼, B2B 어드민, AI 챗봇, WebGL 서비스까지 ${RESUME.projects.length}개 제품 프론트엔드를 개발했습니다.`,
+		);
 		expect(cover.textContent).toContain(PRINT_IDENTITY_CLAIM);
 		expect(cover.textContent).toMatch(/사례 9개\s*전문/);
 		// 출처 안내문과 측정·관측·전언·기재 칩은 없다(출처는 수치 문장 안 괄호로 둔다).

@@ -7,6 +7,7 @@ import {
 	getPrintOthers,
 	getPrintSkills,
 	getTotalCareerDuration,
+	PRINT_COVER_SCOPE,
 	PRINT_IDENTITY_CLAIM,
 	PRINT_PORTFOLIO_URL,
 	PRINT_ROLE,
@@ -46,8 +47,8 @@ const PrintCover = () => {
 					총 경력 {getTotalCareerDuration()} · {joinNames(organizations, ' / ')}
 				</p>
 				<p className="max-w-[160mm] text-[11pt]">
-					{joinNames(organizations, '·')}에서 {RESUME.projects.length}개 서비스의 프론트엔드를 맡았습니다.{' '}
-					{PRINT_IDENTITY_CLAIM}
+					{joinNames(organizations, '·')}에서 {PRINT_COVER_SCOPE} {RESUME.projects.length}개 제품 프론트엔드를
+					개발했습니다. {PRINT_IDENTITY_CLAIM}
 				</p>
 			</header>
 

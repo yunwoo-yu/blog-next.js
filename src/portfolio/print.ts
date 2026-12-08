@@ -17,9 +17,10 @@ export const PRINT_TITLE = `${META_AUTHOR_NAME}_프론트엔드_포트폴리오`
 /** 꼬리말에 찍는 문서 이름. */
 export const PRINT_FOOTER_LABEL = `${META_AUTHOR_NAME} · 프론트엔드 포트폴리오`;
 export const PRINT_ROLE = '프론트엔드 개발자';
+/** 표지 소개글 첫 문장에 들어가는 서비스 범위. */
+export const PRINT_COVER_SCOPE = '정책 플랫폼, B2B 어드민, AI 챗봇, WebGL 서비스까지';
 /** 표지 소개글의 둘째 문장. */
-export const PRINT_IDENTITY_CLAIM =
-	'결제 금액, 검색 조건, 로그인 토큰처럼 화면과 서버의 값이 어긋나기 쉬운 부분을 주로 맡았습니다.';
+export const PRINT_IDENTITY_CLAIM = '운영 중 드러난 인증·성능·CS 문제를 원인을 짚어 개선해 왔습니다.';
 
 export interface PrintFeatured {
 	slug: string;

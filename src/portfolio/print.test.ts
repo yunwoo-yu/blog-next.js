@@ -9,6 +9,7 @@ import {
 	getPrintReferences,
 	getPrintTroubles,
 	getTotalCareerDuration,
+	PRINT_COVER_SCOPE,
 	PRINT_FEATURED,
 	PRINT_FEATURED_SLUGS,
 	PRINT_IDENTITY_CLAIM,
@@ -76,10 +77,9 @@ describe('인쇄 문구 데이터', () => {
 		expect(donationCase.summary).toContain('(CS 담당자 전언)');
 	});
 
-	it('표지 정체성 문장은 정해진 한 문장이다', () => {
-		expect(PRINT_IDENTITY_CLAIM).toBe(
-			'결제 금액, 검색 조건, 로그인 토큰처럼 화면과 서버의 값이 어긋나기 쉬운 부분을 주로 맡았습니다.',
-		);
+	it('표지 소개 둘째 문장은 정해진 한 문장이고, 앞 문장은 서비스 범위를 밝힌다', () => {
+		expect(PRINT_COVER_SCOPE).toBe('정책 플랫폼, B2B 어드민, AI 챗봇, WebGL 서비스까지');
+		expect(PRINT_IDENTITY_CLAIM).toBe('운영 중 드러난 인증·성능·CS 문제를 원인을 짚어 개선해 왔습니다.');
 	});
 
 	it('그 밖의 작업은 합친 챗봇부터 네 행이고 마이데이터는 구현만 기술한다', () => {
