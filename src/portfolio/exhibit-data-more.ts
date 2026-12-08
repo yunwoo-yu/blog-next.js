@@ -27,7 +27,7 @@ const WELLO_DONATION_GIFT_PRINT: ServiceScreen = {
 	alt: '고향사랑기부 답례품 상세의 배송 정보와 수량, 기부금액 100,000원, 기부하기 버튼 부분.',
 	device: 'desktop',
 	kind: 'public-live',
-	caption: '기부금액 100,000원과 기부하기. 납부는 외부 화면에서 이뤄집니다.',
+	caption: '기부금액 100,000원과 기부하기. 납부는 외부 화면에서.',
 };
 
 /**

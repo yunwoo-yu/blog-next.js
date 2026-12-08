@@ -141,7 +141,7 @@ const WELLO_MARKET_BUYBOX_PRINT: ServiceScreen = {
 	alt: '웰마켙 상품 상세의 가격 42,900원과 구매 혜택 웰포인트 최대 500원 적립, 무료배송 부분.',
 	device: 'desktop',
 	kind: 'public-live',
-	caption: '가격·구매 혜택·배송비. 웰포인트가 결제 금액에 더해지는 지점입니다.',
+	caption: '가격·구매 혜택·배송비. 웰포인트가 결제 금액에 더해집니다.',
 };
 
 const WELLO_SEARCH_RESULTS_PC: ServiceScreen = {
@@ -157,11 +157,11 @@ const WELLO_SEARCH_RESULTS_PC: ServiceScreen = {
 const WELLO_SEARCH_RESULTS_PRINT: ServiceScreen = {
 	src: '/portfolio/print/wello-search-results.jpg',
 	width: 1260,
-	height: 620,
+	height: 610,
 	alt: '웰로 통합검색의 필터와 결과 목록. 카테고리 필터, 전체 97건, 답례품 이름과 기부시 증정 가격.',
 	device: 'desktop',
 	kind: 'public-live',
-	caption: '주소 welfarehello.com/search?category=gifts&q=한우 로 연 결과. 검색 조건이 주소에 남습니다.',
+	caption: '답례품 "한우" 검색 결과. 검색 조건은 주소에 남습니다.',
 };
 
 const WELLOBIZ_HOME_PC_2026: ServiceScreen = {
