@@ -20,6 +20,9 @@ export interface ServiceScreen {
 	caption: string;
 }
 
+/** 실제로 공개된 서비스 화면에 붙이는 표기. 가상 화면(ExampleScreen)의 표기와 구분한다. */
+export const SERVICE_SCREEN_NOTICE = '현재 공개된 서비스 화면';
+
 export interface ExhibitCallouts {
 	/** 내가 맡은 부분 */
 	role: string;
@@ -44,6 +47,10 @@ export interface Exhibit {
 	mobile?: ServiceScreen;
 	/** 사례 상세에서 더 보여 주는 공개 화면들. 사례 화면이 아니라 서비스 맥락을 보여 준다. */
 	gallery?: ServiceScreen[];
+	/** 사례 본문에 싣는 실제 서비스 화면. 그 화면이 사례의 작업을 보여 줄 때만 채운다. */
+	detailScreen?: ServiceScreen;
+	/** 인쇄(PDF) 지면에 맞춰 자른 크롭. 웹 화면을 그대로 줄이면 글자를 읽을 수 없어 따로 둔다. */
+	printScreen?: ServiceScreen;
 }
 
 const WELLO_MARKET_PC: ServiceScreen = {
@@ -117,6 +124,56 @@ const WELLO_MARKET_PRODUCT_PC: ServiceScreen = {
 		'웰마켙 공개 상품 상세. 웰포인트 혜택이 결제 금액에 더해지는 지점입니다. 결제 화면은 로그인이 필요해 싣지 않았습니다.',
 };
 
+const WELLO_MARKET_BUYBOX_PC: ServiceScreen = {
+	src: '/portfolio/wello-market-product-pc-20261208.jpg',
+	width: 1440,
+	height: 900,
+	alt: '현재 공개된 웰마켙 상품 상세 화면. 상품명과 42,900원 가격, 구매 혜택의 웰포인트 최대 500원 적립, 무료배송, 옵션 선택과 구매하기 버튼이 보입니다.',
+	device: 'desktop',
+	kind: 'public-live',
+	caption: '웰마켙 상품 상세. 웰포인트 적립이 결제 금액에 더해지는 지점이고, 결제 화면은 로그인 뒤에 열립니다.',
+};
+
+const WELLO_MARKET_BUYBOX_PRINT: ServiceScreen = {
+	src: '/portfolio/print/welmarket-benefits.png',
+	width: 924,
+	height: 502,
+	alt: '웰마켙 상품 상세의 가격 42,900원과 구매 혜택 웰포인트 최대 500원 적립, 무료배송 부분.',
+	device: 'desktop',
+	kind: 'public-live',
+	caption: '가격·구매 혜택·배송비. 웰포인트가 결제 금액에 더해지는 지점입니다.',
+};
+
+const WELLO_SEARCH_RESULTS_PC: ServiceScreen = {
+	src: '/portfolio/wello-search-results-pc-20261208.jpg',
+	width: 835,
+	height: 645,
+	alt: '현재 공개된 웰로 통합검색 결과 화면. 왼쪽의 카테고리·지자체 필터와 전체 97건, 답례품 카드의 이름과 기부시 증정 가격이 보입니다.',
+	device: 'desktop',
+	kind: 'public-live',
+	caption: '답례품 "한우" 검색 결과. 주소 welfarehello.com/search?category=gifts&q=한우 에서 연 화면입니다.',
+};
+
+const WELLO_SEARCH_RESULTS_PRINT: ServiceScreen = {
+	src: '/portfolio/print/wello-search-results.jpg',
+	width: 1260,
+	height: 620,
+	alt: '웰로 통합검색의 필터와 결과 목록. 카테고리 필터, 전체 97건, 답례품 이름과 기부시 증정 가격.',
+	device: 'desktop',
+	kind: 'public-live',
+	caption: '주소 welfarehello.com/search?category=gifts&q=한우 로 연 결과. 검색 조건이 주소에 남습니다.',
+};
+
+const WELLOBIZ_HOME_PC_2026: ServiceScreen = {
+	src: '/portfolio/wellobiz-home-pc-20261208.jpg',
+	width: 1440,
+	height: 900,
+	alt: '현재 공개된 웰로비즈 소개 페이지. 상단 내비게이션의 서비스·요금안내·케이스저지·인사이트와 사업 지원 소개 문구, 무료로 시작하기 버튼이 보입니다.',
+	device: 'desktop',
+	kind: 'public-live',
+	caption: '웰로비즈 소개 페이지. 로그인 뒤에 열리는 앱 화면은 싣지 않았습니다.',
+};
+
 const WELLO_MARKET_MOBILE: ServiceScreen = {
 	src: '/portfolio/wello-market-mobile-20261012.jpg',
 	width: 390,
@@ -150,6 +207,8 @@ const CORE_EXHIBITS: Exhibit[] = [
 		screens: {},
 		identity: WELLO_MARKET_PC,
 		gallery: [WELLO_MARKET_LIST_PC, WELLO_MARKET_PRODUCT_PC, WELLO_MARKET_MOBILE],
+		detailScreen: WELLO_MARKET_BUYBOX_PC,
+		printScreen: WELLO_MARKET_BUYBOX_PRINT,
 	},
 	{
 		slug: 'wello-responsive-search',
@@ -172,6 +231,8 @@ const CORE_EXHIBITS: Exhibit[] = [
 		screens: { after: WELLO_SEARCH_PC },
 		mobile: WELLO_HOME_MOBILE,
 		gallery: [WELLO_HOME_PC, WELLO_SEARCH_MOBILE],
+		detailScreen: WELLO_SEARCH_RESULTS_PC,
+		printScreen: WELLO_SEARCH_RESULTS_PRINT,
 	},
 	{
 		slug: 'wellobiz-chakra-zod',
@@ -193,6 +254,7 @@ const CORE_EXHIBITS: Exhibit[] = [
 				'Wello-biz에서 Chakra UI·yup·Swiper·react-swipeable·react-feather 직접 의존성 5개를 제거하고, 공통 UI는 디자인 시스템과 Tailwind로, 폼 검증은 Zod로 통일했습니다.',
 		},
 		screens: {},
+		detailScreen: WELLOBIZ_HOME_PC_2026,
 	},
 	{
 		slug: 'avatar-studio-performance',
@@ -253,9 +315,14 @@ export const getStageScreen = (exhibit: Exhibit, variant: Variant): ServiceScree
 
 /** 전시가 쓰는 모든 공개 화면. */
 export const getAllScreens = (exhibit: Exhibit): ServiceScreen[] =>
-	[...Object.values(exhibit.screens), exhibit.identity, exhibit.mobile, ...(exhibit.gallery ?? [])].flatMap(screen =>
-		screen ? [screen] : [],
-	);
+	[
+		...Object.values(exhibit.screens),
+		exhibit.identity,
+		exhibit.mobile,
+		exhibit.detailScreen,
+		exhibit.printScreen,
+		...(exhibit.gallery ?? []),
+	].flatMap(screen => (screen ? [screen] : []));
 
 /** 도식이 쓰는 모든 이미지 경로. 테스트에서 파일 존재를 확인한다. */
 export const getExhibitImagePaths = () => EXHIBITS.flatMap(item => getAllScreens(item).map(screen => screen.src));

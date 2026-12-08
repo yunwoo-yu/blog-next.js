@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
+import { SERVICE_SCREEN_NOTICE, type ServiceScreen } from '@/portfolio/exhibits';
 import { cn } from '@/utils/utils';
 
 /** 인쇄 문서(/portfolio/print)의 반복 조각. 색은 tailwind.config.ts 의 print-* 토큰, 크기는 pt·mm 임의값을 쓴다. */
@@ -49,4 +50,25 @@ export const PrintBlock = ({ id, title, className, children }: PrintBlockProps) 
 		</h3>
 		{children}
 	</section>
+);
+
+/**
+ * 인쇄 지면에 넣는 실제 서비스 화면 크롭. 화면을 105mm 칸에 맞춰 잘라 두었으므로 그대로 채운다.
+ * PDF 에서 해상도가 깎이지 않도록 next/image 대신 원본 파일을 쓴다(이미지의 width·height 는 원본 크롭의 픽셀).
+ */
+export const PrintScreenFigure = ({ screen }: { screen: ServiceScreen }) => (
+	<figure data-print-screen={screen.src} className="mt-0 break-inside-avoid">
+		{/* biome-ignore lint/performance/noImgElement: PDF 는 이미지 최적화 경로를 거치면 인쇄 해상도가 떨어진다. */}
+		<img
+			src={screen.src}
+			alt={screen.alt}
+			width={screen.width}
+			height={screen.height}
+			className="block w-full rounded-[1.5mm] border-[0.5pt] border-print-rule"
+		/>
+		<figcaption className="mt-[1.5mm] text-[6.5pt] leading-[1.45] text-print-ink-3">
+			<span className="font-semibold text-print-ink-2">{SERVICE_SCREEN_NOTICE}</span>
+			{` · ${screen.caption}`}
+		</figcaption>
+	</figure>
 );

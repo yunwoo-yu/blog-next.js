@@ -10,6 +10,26 @@ const AITALKER_HOME_PC: ServiceScreen = {
 	caption: 'AI Talker(143AI) 공개 소개 페이지. 고객사 챗봇·CMS 화면이 아니며 작업 당시 화면과 다를 수 있습니다.',
 };
 
+const WELLO_DONATION_GIFT_PC: ServiceScreen = {
+	src: '/portfolio/wello-donation-gift-pc-20261208.jpg',
+	width: 1440,
+	height: 900,
+	alt: '현재 공개된 웰로 고향사랑기부 답례품 상세 화면. 1등급 한우 등심 400g을 세액공제로 0원, 무료배송, 기부금액 100,000원과 기부하기 버튼이 보입니다.',
+	device: 'desktop',
+	kind: 'public-live',
+	caption: '고향사랑기부 답례품 상세. 기부금액과 기부하기 버튼까지 로그인 없이 열립니다.',
+};
+
+const WELLO_DONATION_GIFT_PRINT: ServiceScreen = {
+	src: '/portfolio/print/wello-donation-pay.jpg',
+	width: 1210,
+	height: 560,
+	alt: '고향사랑기부 답례품 상세의 배송 정보와 수량, 기부금액 100,000원, 기부하기 버튼 부분.',
+	device: 'desktop',
+	kind: 'public-live',
+	caption: '기부금액 100,000원과 기부하기. 납부는 외부 화면에서 이뤄집니다.',
+};
+
 /**
  * 이력서의 나머지 프로젝트 전시. 문장은 이력서 본문에 있는 사실만 옮기고, 수치를 새로 만들지 않는다.
  */
@@ -33,6 +53,8 @@ export const MORE_EXHIBITS: Exhibit[] = [
 			outcome: '중복 기부 관련 CS 재문의가 약 70% 줄었습니다(CS 담당자 전언).',
 		},
 		screens: {},
+		detailScreen: WELLO_DONATION_GIFT_PC,
+		printScreen: WELLO_DONATION_GIFT_PRINT,
 	},
 	{
 		slug: 'mydata-integration',

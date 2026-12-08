@@ -6,7 +6,7 @@ import { GITHUB_URL } from '@/constant';
 import RESUME from '@/constant/resume';
 import { buildCasePath, PORTFOLIO_CASES } from '@/portfolio/cases';
 import { EXAMPLE_NOTICE, getExampleScreen } from '@/portfolio/examples';
-import { getExhibit } from '@/portfolio/exhibits';
+import { getExhibit, SERVICE_SCREEN_NOTICE } from '@/portfolio/exhibits';
 import { WORK_METHOD, WORK_METHOD_TITLE } from '@/portfolio/method';
 import { PORTFOLIO_KEY_RESULTS } from '@/portfolio/overview';
 import { STORIES } from '@/portfolio/stories';
@@ -255,18 +255,31 @@ describe('CaseStudy', () => {
 		}
 	});
 
-	it('사례 상세에 "공개 화면" 섹션과 서비스 스크린샷이 없다', () => {
+	it('별도 "공개 화면" 섹션 없이 해결 본문 아래에 실제 서비스 화면을 둔다', () => {
 		for (const each of PORTFOLIO_CASES) {
+			const screen = getExhibit(each.slug)!.detailScreen;
 			const { container, unmount } = render(<CaseStudy item={each} />);
 
 			expect(container.querySelector('#screens'), each.slug).toBeNull();
-			expect(container.textContent).not.toContain('공개 화면');
-			// 다른 프로젝트 목록의 56px 썸네일은 유지한다. 본문에는 이미지가 없다.
-			const bodyImages = [...container.querySelectorAll('img')].filter(img => !img.closest('nav'));
+			expect(container.textContent, each.slug).not.toContain('공개 화면');
 
-			expect(bodyImages, each.slug).toHaveLength(0);
+			const figures = container.querySelectorAll('figure[data-service-screen]');
+
+			expect(figures, each.slug).toHaveLength(screen ? 1 : 0);
+			if (screen) {
+				// 다른 프로젝트 목록의 56px 썸네일과 구분해, 본문 안의 그림만 센다.
+				const contribution = container.querySelector('#contribution') as HTMLElement;
+				const picture = within(contribution).getByRole('img', { name: screen.alt });
+				const figure = picture.closest('figure')!;
+				const caption = figure.querySelector('figcaption')!;
+
+				expect(figure.parentElement, each.slug).toBe(contribution);
+				expect(caption.textContent, each.slug).toContain(SERVICE_SCREEN_NOTICE);
+				expect(caption.textContent, each.slug).toContain(screen.caption);
+			}
 			unmount();
 		}
+		expect(PORTFOLIO_CASES.filter(each => getExhibit(each.slug)!.detailScreen).length).toBeGreaterThan(0);
 	});
 
 	it('해결 본문 바로 아래(어떻게 정했나 앞)에 가상의 예시 화면 figure 가 하나 있다', () => {

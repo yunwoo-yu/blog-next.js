@@ -8,6 +8,7 @@ import sitemap from '@/app/sitemap';
 import { META_AUTHOR_NAME, WWW_BASE_URL } from '@/constant';
 import RESUME from '@/constant/resume';
 import { EXAMPLE_NOTICE, getExampleScreen } from '@/portfolio/examples';
+import { getExhibit, SERVICE_SCREEN_NOTICE } from '@/portfolio/exhibits';
 import { buildCasePath } from '@/portfolio/links';
 import { WORK_METHOD, WORK_METHOD_TITLE } from '@/portfolio/method';
 import { getPortfolioExperience, PORTFOLIO_KEY_RESULTS } from '@/portfolio/overview';
@@ -194,25 +195,36 @@ describe('/portfolio/print', () => {
 			}
 		});
 
-		it('대표 사례마다 구현 포인트 아래·결과 위에 가상의 예시 화면이 하나 있고, 그 밖의 작업에는 없다', () => {
+		it('대표 사례마다 구현 포인트 아래·결과 위에 화면 하나가 있고, 공개 화면이 있으면 인쇄용 크롭을 쓴다', () => {
 			const { container } = render(<PortfolioPrintPage />);
+			const figures = getPrintFeatured().map(({ slug }) => getExhibit(slug)!.printScreen);
 
-			expect(container.querySelectorAll('figure[data-example-screen]')).toHaveLength(getPrintFeatured().length);
+			expect(container.querySelectorAll('figure[data-print-screen]')).toHaveLength(figures.filter(Boolean).length);
+			expect(figures.some(Boolean)).toBe(true);
 			for (const entry of getPrintFeatured()) {
 				const page = pageOf(container, 'case', entry.slug);
-				const example = getExampleScreen(entry.slug)!;
-				const figure = within(page).getByRole('img', { name: example.alt }).closest('figure')!;
+				const printScreen = getExhibit(entry.slug)!.printScreen;
+				const alt = printScreen?.alt ?? getExampleScreen(entry.slug)!.alt;
+				const figure = within(page).getByRole('img', { name: alt }).closest('figure')!;
 				const troubles = within(page).getByRole('heading', { level: 3, name: '구현 포인트' });
 				const result = within(page).getByRole('heading', { level: 3, name: '결과' });
 
-				expect(figure.dataset.exampleScreen).toBe(entry.slug);
 				expect(figure.className, entry.slug).toContain('break-inside-avoid');
-				expect(figure.querySelector('figcaption')?.textContent, entry.slug).toContain(EXAMPLE_NOTICE);
+				if (printScreen) {
+					expect(figure.dataset.printScreen, entry.slug).toBe(printScreen.src);
+					expect(figure.querySelector('figcaption')?.textContent, entry.slug).toContain(SERVICE_SCREEN_NOTICE);
+				} else {
+					expect(figure.dataset.exampleScreen, entry.slug).toBe(entry.slug);
+					expect(figure.querySelector('figcaption')?.textContent, entry.slug).toContain(EXAMPLE_NOTICE);
+				}
 				expect(troubles.compareDocumentPosition(figure) & Node.DOCUMENT_POSITION_FOLLOWING, entry.slug).toBeTruthy();
 				expect(figure.compareDocumentPosition(result) & Node.DOCUMENT_POSITION_FOLLOWING, entry.slug).toBeTruthy();
-				expect(page.querySelectorAll('figure[data-example-screen]'), entry.slug).toHaveLength(1);
+				expect(
+					page.querySelectorAll('figure[data-print-screen], figure[data-example-screen]'),
+					entry.slug,
+				).toHaveLength(1);
 			}
-			expect(pageOf(container, 'others').querySelector('figure[data-example-screen]')).toBeNull();
+			expect(pageOf(container, 'others').querySelector('figure')).toBeNull();
 		});
 
 		it('"담당:"·"내가 맡은 것" 문구가 문서 어디에도 없다', () => {

@@ -1,13 +1,14 @@
 import { renderRichText } from '@/components/resume/highlight';
 import type { PortfolioCase } from '@/portfolio/cases';
 import { getExampleScreen } from '@/portfolio/examples';
+import { getExhibit } from '@/portfolio/exhibits';
 import { getPrintTroubles, type PrintFeatured } from '@/portfolio/print';
 import { cn } from '@/utils/utils';
 
 import ExampleScreen from './ExampleScreen';
 import { splitParagraphs } from './Paragraphs';
 import PrintDiagram from './PrintDiagram';
-import { PrintBlock, PrintSheet } from './PrintParts';
+import { PrintBlock, PrintScreenFigure, PrintSheet } from './PrintParts';
 
 interface PrintCaseProps {
 	item: PortfolioCase;
@@ -37,6 +38,9 @@ const PrintCase = ({ item, entry, index }: PrintCaseProps) => {
 	const troubles = getPrintTroubles(item.slug);
 	const titleId = `print-case-${item.slug}`;
 	const example = getExampleScreen(item.slug);
+	// 공개 화면이 있는 사례는 인쇄용 크롭을, 없으면 가상 예시를 지면에 넣는다.
+	const screen = getExhibit(item.slug)?.printScreen;
+	const hasFigure = Boolean(screen || example);
 
 	return (
 		<article data-print-case={item.slug} aria-labelledby={titleId}>
@@ -100,10 +104,11 @@ const PrintCase = ({ item, entry, index }: PrintCaseProps) => {
 				<div
 					className={cn(
 						'mt-[4mm] break-inside-avoid',
-						example &&
+						hasFigure &&
 							'grid grid-cols-1 items-start gap-[4mm] sm:grid-cols-[105mm_minmax(0,1fr)] sm:gap-[6mm] print:grid-cols-[105mm_minmax(0,1fr)] print:gap-[6mm]',
 					)}>
-					{example && <ExampleScreen example={example} variant="print" className="break-inside-avoid" />}
+					{screen && <PrintScreenFigure screen={screen} />}
+					{!screen && example && <ExampleScreen example={example} variant="print" className="break-inside-avoid" />}
 					{result && (
 						<PrintBlock id={`${titleId}-result`} title="결과" className="mt-0 break-inside-avoid">
 							<StageText text={result.text} highlights={result.highlights} />
