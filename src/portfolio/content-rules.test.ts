@@ -4,6 +4,7 @@ import { CAREER_DETAIL } from './career-detail';
 import { PORTFOLIO_CASES } from './cases';
 import { EXAMPLE_SCREENS } from './examples';
 import { EXHIBITS } from './exhibits';
+import { WORK_METHOD } from './method';
 import { PORTFOLIO_KEY_RESULTS } from './overview';
 import { PRINT_FEATURED, PRINT_IDENTITY_CLAIM, PRINT_OTHERS, splitSentences } from './print';
 import { getVisibleStory, STORIES } from './stories';
@@ -17,6 +18,7 @@ const publicTexts = () => [
 		),
 	),
 	PRINT_IDENTITY_CLAIM,
+	...WORK_METHOD.flatMap(item => [item.heading, item.body]),
 	...PRINT_FEATURED.map(entry => entry.oneLine),
 	...PRINT_OTHERS.map(entry => entry.line),
 	...PORTFOLIO_KEY_RESULTS.map(entry => entry.label),

@@ -6,6 +6,7 @@ import { META_AUTHOR_NAME } from '@/constant';
 import RESUME from '@/constant/resume';
 import { buildCasePath, PORTFOLIO_CASES, type PortfolioCase } from '@/portfolio/cases';
 import { getCaseCover } from '@/portfolio/covers';
+import { WORK_METHOD, WORK_METHOD_TITLE } from '@/portfolio/method';
 import { getPortfolioActivities, getPortfolioExperience, PORTFOLIO_KEY_RESULTS } from '@/portfolio/overview';
 import { cn } from '@/utils/utils';
 
@@ -116,6 +117,18 @@ const PortfolioOverview = () => {
 								</li>
 							);
 						})}
+					</ul>
+				</section>
+
+				<section id="method" aria-labelledby="method-title" className="mt-16 scroll-mt-6">
+					<SectionTitle id="method-title">{WORK_METHOD_TITLE}</SectionTitle>
+					<ul className="mt-2">
+						{WORK_METHOD.map(item => (
+							<li key={item.heading} className="border-t border-pf-line py-4">
+								<p className="break-keep text-[17px] font-bold leading-[1.45] text-pf-gray-900">{item.heading}</p>
+								<p className="mt-1 break-keep text-[15px] leading-[1.65] text-pf-gray-700">{item.body}</p>
+							</li>
+						))}
 					</ul>
 				</section>
 

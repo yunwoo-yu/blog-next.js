@@ -7,6 +7,7 @@ import RESUME from '@/constant/resume';
 import { buildCasePath, PORTFOLIO_CASES } from '@/portfolio/cases';
 import { EXAMPLE_NOTICE, getExampleScreen } from '@/portfolio/examples';
 import { getExhibit } from '@/portfolio/exhibits';
+import { WORK_METHOD, WORK_METHOD_TITLE } from '@/portfolio/method';
 import { PORTFOLIO_KEY_RESULTS } from '@/portfolio/overview';
 import { STORIES } from '@/portfolio/stories';
 
@@ -93,6 +94,18 @@ describe('PortfolioOverview', () => {
 		expect(experience.textContent).toContain('살린');
 		expect(activities.textContent).toContain('과학기술정보통신부 장관상 대상 수상');
 		expect(activities.textContent).toContain('BP(Best Practice) 선정');
+	});
+
+	it('일하는 방식을 세 줄로 보여 준다', () => {
+		render(<PortfolioOverview />);
+
+		const method = document.getElementById('method')!;
+
+		expect(within(method).getByRole('heading', { level: 2, name: WORK_METHOD_TITLE })).toBeInTheDocument();
+		for (const item of WORK_METHOD) {
+			expect(method.textContent, item.heading).toContain(item.heading);
+			expect(method.textContent, item.heading).toContain(item.body);
+		}
 	});
 
 	it('3D 캔버스·영문 장식 라벨·필터 버튼이 없다', () => {

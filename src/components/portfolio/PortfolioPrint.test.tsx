@@ -9,6 +9,7 @@ import { META_AUTHOR_NAME, WWW_BASE_URL } from '@/constant';
 import RESUME from '@/constant/resume';
 import { EXAMPLE_NOTICE, getExampleScreen } from '@/portfolio/examples';
 import { buildCasePath } from '@/portfolio/links';
+import { WORK_METHOD, WORK_METHOD_TITLE } from '@/portfolio/method';
 import { getPortfolioExperience, PORTFOLIO_KEY_RESULTS } from '@/portfolio/overview';
 import {
 	getPrintContacts,
@@ -222,6 +223,20 @@ describe('/portfolio/print', () => {
 	});
 
 	describe('그 밖의 작업', () => {
+		it('마지막 쪽은 일하는 방식 세 줄로 시작하고 그 뒤에 그 밖의 작업이 온다', () => {
+			const { container } = render(<PortfolioPrintPage />);
+			const page = pageOf(container, 'others');
+			const method = within(page).getByRole('heading', { level: 2, name: WORK_METHOD_TITLE });
+			const others = within(page).getByRole('heading', { level: 2, name: '그 밖의 작업' });
+
+			expect(method.compareDocumentPosition(others) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+			for (const item of WORK_METHOD) {
+				expect(page.textContent, item.heading).toContain(item.heading);
+				expect(page.textContent, item.heading).toContain(item.body);
+			}
+			// 일하는 방식은 사례가 아니라 방식이므로 쪽을 따로 갖지 않는다.
+			expect(container.querySelector('[data-print-page="method"]')).toBeNull();
+		});
 		it('표 대신 사례당 한 줄(제목 · 회사·기간 · 한 줄 설명)로 지정 순서대로 나오고 사례 본문으로는 나오지 않는다', () => {
 			const { container } = render(<PortfolioPrintPage />);
 			const page = pageOf(container, 'others');
