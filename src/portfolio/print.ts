@@ -20,7 +20,7 @@ export const PRINT_ROLE = '프론트엔드 개발자';
 /** 표지 소개글 첫 문장에 들어가는 서비스 범위. */
 export const PRINT_COVER_SCOPE = '정책 플랫폼, B2B 어드민, AI 챗봇, WebGL 서비스까지';
 /** 표지 소개글의 둘째 문장. */
-export const PRINT_IDENTITY_CLAIM = '운영 중 드러난 인증·성능·CS 문제를 원인을 짚어 개선해 왔습니다.';
+export const PRINT_IDENTITY_CLAIM = '운영 중 드러난 인증·성능·CS 문제의 원인을 짚어 개선해 왔습니다.';
 
 export interface PrintFeatured {
 	slug: string;
@@ -36,15 +36,6 @@ interface PrintOther {
 /** 대표 사례. 이 순서대로 나오고, 사례마다 새 쪽에서 시작해 내용만큼 이어진다. */
 export const PRINT_FEATURED: readonly PrintFeatured[] = [
 	{
-		slug: 'wellomarket-checkout',
-		oneLine: '결제·배송 흐름을 만들고 개발 환경에서 주문 상태별 고객 화면을 반복 검증했습니다.',
-	},
-	{
-		slug: 'wello-responsive-search',
-		oneLine:
-			'흩어진 콘텐츠를 6개 분야 통합검색으로 모으고, URL에 검색 조건을 담아 공유·새로고침·뒤로가기 뒤에도 같은 조건으로 볼 수 있게 했습니다.',
-	},
-	{
 		slug: 'admin-session-refresh',
 		oneLine:
 			'OpenAPI로 생성한 클라이언트는 요청 토큰과 쿠키를 비교해 재요청하고, 같은 실행 환경의 갱신은 공유했습니다.',
@@ -53,6 +44,15 @@ export const PRINT_FEATURED: readonly PrintFeatured[] = [
 		slug: 'donation-duplicate-guard',
 		oneLine:
 			'외부 납부에서 돌아오면 완료 여부를 조회하고, 미완료 기부의 처리 요청이 끝난 뒤 최신 완료 이력을 조회해 기부를 계속할지 고르게 했습니다.',
+	},
+	{
+		slug: 'wellomarket-checkout',
+		oneLine: '결제·배송 흐름을 만들고 개발 환경에서 주문 상태별 고객 화면을 반복 검증했습니다.',
+	},
+	{
+		slug: 'wello-responsive-search',
+		oneLine:
+			'흩어진 콘텐츠를 6개 분야 통합검색으로 모으고, URL에 검색 조건을 담아 공유·새로고침·뒤로가기 뒤에도 같은 조건으로 볼 수 있게 했습니다.',
 	},
 	{
 		slug: 'avatar-studio-performance',

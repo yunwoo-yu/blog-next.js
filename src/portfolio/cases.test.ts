@@ -5,7 +5,14 @@ import RESUME from '@/constant/resume';
 import { getCategoryList } from '@/utils/post-utils';
 
 import { CAREER_DETAIL, getCareerProjects } from './career-detail';
-import { buildCasePath, findResumeProject, getAdjacentCases, getPortfolioCase, PORTFOLIO_CASES } from './cases';
+import {
+	buildCasePath,
+	CASE_PRIORITY,
+	findResumeProject,
+	getAdjacentCases,
+	getPortfolioCase,
+	PORTFOLIO_CASES,
+} from './cases';
 import { EXHIBITS } from './exhibits';
 import { getPortfolioExperience, PORTFOLIO_KEY_RESULTS } from './overview';
 
@@ -32,15 +39,12 @@ describe('포트폴리오 케이스 데이터', () => {
 		expect([...caseTitles].sort()).toEqual([...resumeTitles].sort());
 	});
 
-	it('사례는 경력 순서대로, 경력 안에서는 프로젝트 최신순이다', () => {
-		const expected = CAREER_DETAIL.flatMap(career =>
-			getCareerProjects(career).map(({ service, project }) => `${career.organization}/${service}/${project.title}`),
-		);
-		const actual = PORTFOLIO_CASES.map(
-			({ organization, service, resumeRef }) => `${organization}/${service}/${resumeRef.project}`,
-		);
+	it('앞세우는 사례 두 건이 먼저 오고, 나머지는 경력 순서대로 최신순이다', () => {
+		const priorityTitles = CASE_PRIORITY.map(slug => getPortfolioCase(slug)!.resumeRef.project);
+		const careerOrder = CAREER_DETAIL.flatMap(career => getCareerProjects(career).map(({ project }) => project.title));
+		const expected = [...priorityTitles, ...careerOrder.filter(title => !priorityTitles.includes(title))];
 
-		expect(actual).toEqual(expected);
+		expect(PORTFOLIO_CASES.map(({ resumeRef }) => resumeRef.project)).toEqual(expected);
 	});
 
 	it('챗봇은 같은 기간의 한 사례로 합쳐지고 이웃 프로젝트 순서가 이어진다', () => {

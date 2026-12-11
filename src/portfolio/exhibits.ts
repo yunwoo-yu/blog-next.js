@@ -280,11 +280,11 @@ const CORE_EXHIBITS: Exhibit[] = [
 
 /** 전시 순서. 사례 카드·월드 장의 순서와 같다(테스트가 cases.ts 와 맞는지 확인한다). */
 export const EXHIBIT_ORDER = [
+	'admin-session-refresh',
+	'donation-duplicate-guard',
 	'wellomarket-checkout',
 	'wello-responsive-search',
-	'admin-session-refresh',
 	'wellobiz-chakra-zod',
-	'donation-duplicate-guard',
 	'mydata-integration',
 	'ai-chatbot-cms',
 	'swing-frontend',

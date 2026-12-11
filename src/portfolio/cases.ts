@@ -189,7 +189,16 @@ const resolveCase = (source: PortfolioCaseSource): PortfolioCase => {
 	};
 };
 
-/** 경력 순서(CAREER_DETAIL) → 경력 안에서는 프로젝트 최신순. 사례 배열의 순서가 곧 목록·이전/다음 순서다. */
+/** 대표로 앞세우는 사례. 목록·이전/다음 순서에서 이 둘이 경력 순서보다 먼저 온다. */
+export const CASE_PRIORITY = ['admin-session-refresh', 'donation-duplicate-guard'] as const;
+
+const getPriorityRank = ({ slug }: PortfolioCaseSource) => {
+	const index = CASE_PRIORITY.indexOf(slug as (typeof CASE_PRIORITY)[number]);
+
+	return index === -1 ? CASE_PRIORITY.length : index;
+};
+
+/** 경력 순서(CAREER_DETAIL) → 경력 안에서는 프로젝트 최신순. 앞세우는 사례(CASE_PRIORITY)가 먼저 오고, 사례 배열의 순서가 곧 목록·이전/다음 순서다. */
 const getCaseOrder = ({ resumeRef: { organization, service, project } }: PortfolioCaseSource) => {
 	const careerIndex = CAREER_DETAIL.findIndex(career => career.organization === organization);
 	const projectIndex = getCareerProjects(CAREER_DETAIL[careerIndex]).findIndex(
@@ -200,7 +209,7 @@ const getCaseOrder = ({ resumeRef: { organization, service, project } }: Portfol
 };
 
 export const PORTFOLIO_CASES: PortfolioCase[] = [...CASE_SOURCES]
-	.sort((a, b) => getCaseOrder(a) - getCaseOrder(b))
+	.sort((a, b) => getPriorityRank(a) - getPriorityRank(b) || getCaseOrder(a) - getCaseOrder(b))
 	.map(resolveCase);
 
 export const getPortfolioCase = (slug: string) => PORTFOLIO_CASES.find(item => item.slug === slug);

@@ -32,19 +32,14 @@ describe('인쇄 문구 데이터', () => {
 		expect(getPrintOthers().map(entry => entry.item.slug)).toEqual(PRINT_OTHERS.map(entry => entry.slug));
 	});
 
-	it('대표 사례 순서: 결제와 중복 기부가 연달아 오지 않는다', () => {
-		const order = [...PRINT_FEATURED_SLUGS];
-
-		expect(order).toEqual([
-			'wellomarket-checkout',
-			'wello-responsive-search',
+	it('대표 사례 순서: 어드민 토큰 갱신과 중복 기부를 앞세우고 결제·검색·성능 사례가 뒤따른다', () => {
+		expect(PRINT_FEATURED_SLUGS).toEqual([
 			'admin-session-refresh',
 			'donation-duplicate-guard',
+			'wellomarket-checkout',
+			'wello-responsive-search',
 			'avatar-studio-performance',
 		]);
-		expect(Math.abs(order.indexOf('wellomarket-checkout') - order.indexOf('donation-duplicate-guard'))).toBeGreaterThan(
-			1,
-		);
 	});
 
 	it('문구 상한: 한 줄 요약 80자·2문장 이하, 그 밖의 작업 한 구절 90자·제목 45자', () => {
@@ -79,7 +74,7 @@ describe('인쇄 문구 데이터', () => {
 
 	it('표지 소개 둘째 문장은 정해진 한 문장이고, 앞 문장은 서비스 범위를 밝힌다', () => {
 		expect(PRINT_COVER_SCOPE).toBe('정책 플랫폼, B2B 어드민, AI 챗봇, WebGL 서비스까지');
-		expect(PRINT_IDENTITY_CLAIM).toBe('운영 중 드러난 인증·성능·CS 문제를 원인을 짚어 개선해 왔습니다.');
+		expect(PRINT_IDENTITY_CLAIM).toBe('운영 중 드러난 인증·성능·CS 문제의 원인을 짚어 개선해 왔습니다.');
 	});
 
 	it('그 밖의 작업은 합친 챗봇부터 네 행이고 마이데이터는 구현만 기술한다', () => {
