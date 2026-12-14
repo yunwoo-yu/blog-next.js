@@ -16,10 +16,10 @@ describe('일하는 방식 블록', () => {
 		}
 	});
 
-	it('범위 분리·기계 판정·사람 결정을 각각 한 줄로 둔다', () => {
+	it('설계 경계·분리 검증·최종 확인을 각각 한 줄로 둔다', () => {
 		const [scope, gate, human] = WORK_METHOD;
 
-		expect(scope.body).toContain('작업 지시서');
+		expect(scope.body).toContain('경계');
 		expect(gate.body).toContain('트리 해시');
 		expect(gate.body).toContain('평가 세션');
 		expect(human.body).toContain('diff');

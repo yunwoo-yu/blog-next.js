@@ -1,5 +1,5 @@
 import type { ResumeLinkProps } from '@/components/resume/ResumeLink';
-import { ARGO_WORKFLOWS_PR_URL, REVERSE_INFINITE_SCROLL_POST_URL } from '@/constant';
+import { ARGO_WORKFLOWS_PR_URL, HANGHAE_BP_PR_URL, REVERSE_INFINITE_SCROLL_POST_URL } from '@/constant';
 import { ORGANIZATIONS } from '@/constant/organizations';
 
 /** Swing 프로젝트 제목. 이력서·포트폴리오 상세·사례 카드·테스트가 같은 값을 쓴다. 서비스 웹만 단독, CMS 는 다른 개발자 기여가 있다. */
@@ -370,11 +370,11 @@ const PROJECTS: ServiceProject[] = [
 				date: '2025.01 ~ 2025.08',
 				heading: '챗봇·CMS 구축',
 				summary:
-					'AI 챗봇의 스트림 응답(답변이 이어서 나옴)·읽던 위치 유지와 지식 파일 관리 CMS를 개발했습니다. 고객사 코드로 설정을 조회해 서버에서 메타데이터·Open Graph(링크 미리보기)를 만들고, 운영자가 CMS에서 값을 바꾸면 프론트엔드 재배포 없이 반영되게 했습니다.',
+					'AI 챗봇의 스트림 응답(답변이 이어서 나옴)과 역방향 무한스크롤로 읽던 위치 유지를 구현하고, 지식 파일 관리 CMS를 개발했습니다. 고객사 코드로 설정을 조회해 서버에서 메타데이터·Open Graph(링크 미리보기)를 만들고, 운영자가 CMS에서 값을 바꾸면 프론트엔드 재배포 없이 반영되게 했습니다.',
 				highlights: ['읽던 위치 유지', '프론트엔드 재배포 없이 반영'],
 				links: [
 					{
-						title: '역방향 무한스크롤을 구현하는 2가지 방법',
+						title: '역방향 무한스크롤',
 						url: REVERSE_INFINITE_SCROLL_POST_URL,
 					},
 				],
@@ -427,7 +427,12 @@ const ACTIVITIES: Activity[] = [
 		title: '항해플러스 프론트엔드 6기',
 		organization: '',
 		period: '2025.07 ~ 2025.09',
-		items: ['최종 주차 성능 최적화 과제 BP(Best Practice) 선정'],
+		items: [
+			{
+				text: '최종 주차 성능 최적화 과제 BP(Best Practice) 선정',
+				links: [{ title: 'BP(Best Practice)', url: HANGHAE_BP_PR_URL }],
+			},
+		],
 		detail: [
 			'바닐라 JS로 Virtual DOM(JSX 파싱·diff)과 React 훅·메모이제이션을 직접 구현하고, Express 기반 SSR/SSG를 구현하며 프레임워크 내부 동작을 학습했습니다.',
 			'TDD 기반 단위·통합 테스트(Vitest + RTL + MSW)와 성능 프로파일링을 반복해 훈련했고, 최종 주차 성능 최적화 과제에서 BP(Best Practice)로 선정됐습니다.',

@@ -2,7 +2,7 @@
 
 import { render, screen, within } from '@testing-library/react';
 
-import RESUME, { getOrganizationSummary } from '@/constant/resume';
+import RESUME from '@/constant/resume';
 
 import Projects from './Projects';
 
@@ -14,38 +14,32 @@ const getSection = (project: Project) =>
 		.find(
 			heading =>
 				heading.textContent === project.service &&
-				heading.closest('div[data-org]')?.getAttribute('data-org') === project.organization,
+				heading.closest('[data-org]')?.getAttribute('data-org') === project.organization,
 		)!
 		.closest('section')!;
 
 describe('프로젝트', () => {
-	it('회사별로 묶고 회사 제목에 프로젝트 개수를 보여 준다', () => {
+	it('회사별 그룹 제목 없이 서비스 제목 줄에 회사를 표기한다', () => {
 		render(<Projects />);
 
-		const companies = screen.getAllByRole('heading', { level: 4 }).map(heading => heading.textContent);
+		expect(screen.queryAllByRole('heading', { level: 4 })).toHaveLength(0);
 
-		expect(companies).toEqual(
-			RESUME.careers.map(career => {
-				const { projects } = getOrganizationSummary(RESUME.projects, career.organization);
+		for (const project of RESUME.projects) {
+			const badge = within(getSection(project)).getByTestId('project-company');
 
-				return `${career.organization} 프로젝트 ${projects}개`;
-			}),
-		);
+			expect(badge.textContent, project.service).toBe(project.organization);
+		}
 	});
 
-	it('서비스 이름을 제목으로 그 회사 안에서 최신 서비스부터 나열한다', () => {
+	it('회사 순서대로 서비스 이름을 제목으로 나열한다', () => {
 		render(<Projects />);
 
-		for (const career of RESUME.careers) {
-			const group = document.querySelector(`div[data-org="${career.organization}"]`) as HTMLElement;
-			const titles = within(group)
-				.getAllByRole('heading', { level: 5 })
-				.map(heading => heading.textContent);
+		const titles = screen.getAllByRole('heading', { level: 5 }).map(heading => heading.textContent);
+		const expected = RESUME.careers.flatMap(career =>
+			RESUME.projects.filter(project => project.organization === career.organization).map(project => project.service),
+		);
 
-			expect(titles).toEqual(
-				RESUME.projects.filter(project => project.organization === career.organization).map(project => project.service),
-			);
-		}
+		expect(titles).toEqual(expected);
 	});
 
 	it('각 서비스 제목 아래에 그 서비스에서 한 일을 따로 모은다', () => {

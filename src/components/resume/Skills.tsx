@@ -7,7 +7,7 @@ export default function Skills() {
 	const skills = getSkills(RESUME.careers);
 
 	return (
-		<ResumeContainer title="기술 스택" titleClassName="print:mb-2 print:mt-2">
+		<ResumeContainer className="mt-10 print:mt-4">
 			<ul className="flex flex-wrap gap-2 print:gap-1.5">
 				{skills.map(skill => (
 					<li

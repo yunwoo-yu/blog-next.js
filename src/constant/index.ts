@@ -27,6 +27,9 @@ export const GITHUB_URL = 'https://github.com/yunwoo-yu';
 export const ARGO_WORKFLOWS_PR_URL =
 	'https://github.com/argoproj/argo-workflows/pulls?q=is%3Apr+is%3Amerged+involves%3Ayunwoo-yu';
 
+/** 항해플러스 프론트엔드 6기 최종 주차 성능 최적화 과제가 BP(Best Practice)로 선정된 PR. */
+export const HANGHAE_BP_PR_URL = 'https://github.com/hanghae-plus/front_6th_chapter4-2/pull/24';
+
 /** 이력서·포트폴리오 표지에 싣는 연락처 이메일. */
 export const CONTACT_EMAIL = 'skypnal12@gmail.com';
 

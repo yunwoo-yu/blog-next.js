@@ -64,10 +64,13 @@ it('/resume 은 공개 빌드에서 최신 이력서를 렌더한다', () => {
 	const { container } = render(<ResumePage />);
 
 	expect(readFile).not.toHaveBeenCalled();
-	expect(screen.getByRole('heading', { name: '자기소개' })).toBeInTheDocument();
-	expect(screen.getByRole('heading', { name: '기술 스택' })).toBeInTheDocument();
+	// 자기소개·기술 스택은 제목 없이 이어지고, 경력·프로젝트·학력·대외활동은 제목을 둔다.
+	expect(screen.queryByRole('heading', { name: '자기소개' })).toBeNull();
+	expect(screen.queryByRole('heading', { name: '기술 스택' })).toBeNull();
 	expect(screen.getByRole('heading', { name: '경력' })).toBeInTheDocument();
 	expect(screen.getByRole('heading', { name: '프로젝트' })).toBeInTheDocument();
+	expect(screen.getByRole('heading', { name: '학력' })).toBeInTheDocument();
+	expect(screen.getByRole('heading', { name: '대외활동' })).toBeInTheDocument();
 	expect(container.querySelector(`a[href="${PORTFOLIO_PATH}"]`)).not.toBeNull();
 	expect(container.querySelector(`a[href="${RESUME_ARCHIVE_PATH}"]`)).toBeNull();
 });

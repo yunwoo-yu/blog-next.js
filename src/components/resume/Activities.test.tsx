@@ -28,7 +28,7 @@ describe('대외활동', () => {
 		]);
 	});
 
-	it('오픈소스 기여는 내 기여 PR 필터 링크 하나로 걸고 PDF에서도 링크로 보인다', () => {
+	it('항해플러스 BP와 오픈소스 기여는 각각 실제 PR 링크로 걸고 PDF에서도 링크로 보인다', () => {
 		render(<Activities />);
 
 		const link = screen.getByRole('link', { name: 'Argo Workflows UI 기여 PR 3건 머지' });
@@ -36,7 +36,17 @@ describe('대외활동', () => {
 		expect(link).toHaveAttribute('href', expect.stringContaining('is%3Amerged+involves%3Ayunwoo-yu'));
 		expect(link.className).toContain('underline');
 		expect(link.className).toContain('print:!underline');
-		expect(screen.getAllByRole('link')).toHaveLength(1);
+
+		const bpLink = screen.getByRole('link', { name: 'BP(Best Practice)' });
+
+		expect(bpLink).toHaveAttribute('href', 'https://github.com/hanghae-plus/front_6th_chapter4-2/pull/24');
+
+		for (const anchor of screen.getAllByRole('link')) {
+			expect(anchor.className).toContain('underline');
+			expect(anchor.className).toContain('print:!underline');
+		}
+
+		expect(screen.getAllByRole('link')).toHaveLength(2);
 	});
 
 	it('멋쟁이사자처럼은 팀 프로젝트 역할을 한 줄로 보여 준다', () => {
