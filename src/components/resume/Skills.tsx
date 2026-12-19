@@ -3,8 +3,8 @@ import { SKILL_GROUPS } from '@/constant/resume';
 import ResumeContainer from './ResumeContainer';
 
 /**
- * 기술 스택: 분야 | 기술 | 실제로 쓴 곳 을 한 줄씩 적는다.
- * 기술 열의 폭을 고정해 '쓴 곳'이 세로로 맞춰지게 하고, 좁은 화면에서는 세 칸을 아래로 쌓는다.
+ * 기술 스택: 분야 | 기술 두 칸으로 한 줄씩 적는다.
+ * 분야 칸 폭을 고정해 기술 목록이 세로로 맞춰지게 하고, 좁은 화면에서는 두 칸을 아래로 쌓는다.
  */
 export default function Skills() {
 	return (
@@ -18,7 +18,7 @@ export default function Skills() {
 						<div
 							key={group.label}
 							data-testid="skill-group"
-							className="grid gap-y-1 py-2 first:pt-0 last:pb-0 sm:grid-cols-[88px_260px_minmax(0,1fr)] sm:items-baseline sm:gap-x-4 print:grid-cols-[72px_260px_minmax(0,1fr)] print:gap-x-4 print:py-1.5">
+							className="grid gap-y-1 py-2 first:pt-0 last:pb-0 sm:grid-cols-[96px_minmax(0,1fr)] sm:items-baseline sm:gap-x-4 print:grid-cols-[84px_minmax(0,1fr)] print:gap-x-4 print:py-1.5">
 							<p className="text-sm text-gray-500 dark:text-gray-400 print:!text-gray-500">{group.label}</p>
 							<ul className="flex flex-wrap items-baseline text-sm font-bold leading-6 text-gray-950 dark:text-gray-50 print:!text-gray-950">
 								{group.skills.map(skill => (
@@ -30,9 +30,6 @@ export default function Skills() {
 									</li>
 								))}
 							</ul>
-							<p className="break-keep text-pretty text-sm leading-6 text-gray-600 dark:text-gray-300 print:!text-gray-700">
-								{group.usage}
-							</p>
 						</div>
 					))}
 				</div>
