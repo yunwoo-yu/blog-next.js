@@ -6,20 +6,20 @@ interface SectionContainerProps {
 	children: React.ReactNode;
 }
 
-/** 경력기술서 섹션. 제목 뒤로 가는 선을 그어 섹션의 시작을 표시한다. */
+/** 경력기술서 섹션. 이력서(ResumeContainer)와 같은 제목 크기·구분선·간격을 쓰고, 제목 뒤 선 오른쪽에 보조 정보를 둔다. */
 export default function SectionContainer({ title, titleClassName = '', aside, children }: SectionContainerProps) {
 	return (
 		<section className="[&_strong]:font-bold">
 			{title && (
 				<div
-					className={`mb-6 mt-12 flex items-center gap-3 after:order-1 after:h-px after:flex-1 after:bg-violet-200 dark:after:bg-violet-300/35 print:mb-4 print:mt-7 print:after:!bg-violet-200 ${titleClassName}`}>
-					<h3 className="text-2xl font-bold text-gray-950 dark:text-gray-50 print:text-xl print:!text-gray-950">
+					className={`mb-5 mt-14 flex items-center gap-3 after:order-1 after:h-px after:flex-1 after:bg-gray-300 dark:after:bg-gray-600 print:mb-3 print:mt-8 print:after:!bg-gray-300 ${titleClassName}`}>
+					<h3 className="text-xl font-bold text-gray-950 dark:text-gray-50 print:text-lg print:!text-gray-950">
 						{title}
 					</h3>
 					{aside && (
 						<p
 							data-testid="section-aside"
-							className="order-2 text-sm text-gray-500 dark:text-gray-400 print:!text-gray-500">
+							className="order-2 whitespace-nowrap text-sm tabular-nums text-gray-500 dark:text-gray-400 print:!text-gray-500">
 							{aside}
 						</p>
 					)}

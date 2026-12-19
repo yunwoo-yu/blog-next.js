@@ -31,10 +31,10 @@ export default function CareerDescriptionPage() {
 					포트폴리오
 				</Link>
 			</nav>
-			<ResumeSheet className="print:!bg-white">
+			<ResumeSheet>
 				<ResumeHeader documentTitle="프론트엔드 개발자 경력기술서" label="경력기술서" />
 				<Careers careers={getCareerDescriptionCareers()} totalCareer={getTotalCareer()} />
-				<div className="mt-16 print:mt-4">
+				<div className="mt-16 print:mt-0">
 					<Activities activities={getCareerDescriptionActivities()} />
 				</div>
 			</ResumeSheet>

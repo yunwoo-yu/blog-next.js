@@ -41,7 +41,12 @@ describe('포트폴리오 케이스 데이터', () => {
 
 	it('앞세우는 사례 두 건이 먼저 오고, 나머지는 경력 순서대로 최신순이다', () => {
 		const priorityTitles = CASE_PRIORITY.map(slug => getPortfolioCase(slug)!.resumeRef.project);
-		const careerOrder = CAREER_DETAIL.flatMap(career => getCareerProjects(career).map(({ project }) => project.title));
+		const caseTitles = new Set(
+			RESUME.projects.flatMap(project => project.items.filter(item => item.caseSlug).map(item => item.title)),
+		);
+		const careerOrder = CAREER_DETAIL.flatMap(career =>
+			getCareerProjects(career).map(({ project }) => project.title),
+		).filter(title => caseTitles.has(title));
 		const expected = [...priorityTitles, ...careerOrder.filter(title => !priorityTitles.includes(title))];
 
 		expect(PORTFOLIO_CASES.map(({ resumeRef }) => resumeRef.project)).toEqual(expected);

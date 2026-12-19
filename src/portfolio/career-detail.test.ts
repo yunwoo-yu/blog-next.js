@@ -9,10 +9,13 @@ const detailProjects = CAREER_DETAIL.flatMap(career =>
 	),
 );
 
-/** 포트폴리오 사례가 있는 이력서 항목만(이력서에만 싣는 항목은 상세 원문이 없다). */
+/** 이력서의 모든 프로젝트 항목. 포트폴리오 사례(caseSlug) 유무와 상관없이 경력기술서 상세 원문이 있다. */
 const resumeItems = RESUME.projects.flatMap(({ organization, service, items }) =>
-	items.filter(item => item.caseSlug).map(item => ({ organization, service, item })),
+	items.map(item => ({ organization, service, item })),
 );
+
+/** 그중 포트폴리오 사례가 있는 항목만. */
+const caseItems = resumeItems.filter(({ item }) => item.caseSlug);
 
 describe('getCareerProjects', () => {
 	const project = (title: string, date?: string) => ({ title, date, details: [] });
@@ -104,7 +107,7 @@ describe('포트폴리오 상세 원문과 이력서의 일치', () => {
 	});
 
 	it('이력서 항목의 caseSlug 는 같은 프로젝트의 포트폴리오 사례를 가리킨다', () => {
-		for (const { item } of resumeItems) {
+		for (const { item } of caseItems) {
 			const found = PORTFOLIO_CASES.find(entry => entry.slug === item.caseSlug);
 
 			expect(found, item.title).toBeDefined();
