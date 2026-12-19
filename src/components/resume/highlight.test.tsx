@@ -62,4 +62,47 @@ describe('renderRichText', () => {
 		expect(container.querySelector('strong')?.textContent).toBe('20% 증가');
 		expect(screen.getByRole('link', { name: '자세히' })).toBeInTheDocument();
 	});
+
+	describe('줄바꿈 묶음', () => {
+		const nowrapTexts = (container: HTMLElement) =>
+			Array.from(container.querySelectorAll('.whitespace-nowrap'), node => node.textContent);
+
+		it('짧은 괄호 설명은 중간에서 줄이 바뀌지 않게 묶는다', () => {
+			const { container } = render(<p>{renderRichText('3D 오피스를 연동했습니다(Unity 개발은 담당하지 않음).')}</p>);
+
+			expect(nowrapTexts(container)).toEqual(['(Unity 개발은 담당하지 않음)']);
+			expect(container.textContent).toBe('3D 오피스를 연동했습니다(Unity 개발은 담당하지 않음).');
+		});
+
+		it('가운뎃점으로 이은 짧은 묶음은 가운뎃점이 줄 맨 앞에 오지 않게 묶는다', () => {
+			const { container } = render(<p>{renderRichText('3D 모델·텍스처 로딩 완료 시간')}</p>);
+
+			expect(nowrapTexts(container)).toEqual(['모델·텍스처']);
+		});
+
+		it('긴 괄호와 긴 가운뎃점 묶음은 좁은 화면에서 넘치지 않게 묶지 않는다', () => {
+			const { container } = render(
+				<p>
+					{renderRichText(
+						'정책·정책정보·동네소식·답례품·기부사업·웰마켙 콘텐츠(개편 전체 기준으로 GA4 전후 2주를 단순 비교한 값)',
+					)}
+				</p>,
+			);
+
+			expect(nowrapTexts(container)).toEqual([]);
+		});
+
+		it('따로 떨어지면 읽기 어려운 구절(공식 codemod)은 한 줄에 두고, 가운뎃점 묶음과 섞지 않는다', () => {
+			const { container } = render(<p>{renderRichText('공식 codemod로 상태·codemod 결과를 정리했습니다.')}</p>);
+
+			expect(nowrapTexts(container)).toEqual(['공식 codemod', '상태·codemod']);
+			expect(container.textContent).toBe('공식 codemod로 상태·codemod 결과를 정리했습니다.');
+		});
+
+		it('강조 문구 안에서도 묶음을 적용한다', () => {
+			const { container } = render(<p>{renderRichText('배송조회·취소·반품까지 출시', ['배송조회·취소·반품'])}</p>);
+
+			expect(container.querySelector('strong .whitespace-nowrap')?.textContent).toBe('배송조회·취소·반품');
+		});
+	});
 });

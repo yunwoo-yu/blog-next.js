@@ -16,7 +16,7 @@ export default function ResumeContainer({
 		<section className={`[&_strong]:font-bold ${className}`}>
 			{title && (
 				<h3
-					className={`mb-5 mt-14 text-xl font-bold text-gray-950 dark:text-gray-50 print:mb-2 print:mt-3 print:text-lg print:!text-gray-950 ${titleClassName}`}>
+					className={`mb-5 mt-14 flex items-center gap-3 text-xl font-bold after:h-px after:flex-1 after:bg-gray-300 dark:after:bg-gray-600 print:after:!bg-gray-300 text-gray-950 dark:text-gray-50 print:mb-3 print:mt-8 print:text-lg print:!text-gray-950 ${titleClassName}`}>
 					<span>{title}</span>
 				</h3>
 			)}

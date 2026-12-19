@@ -158,6 +158,39 @@ export const getSkills = (careers: Pick<Careers, 'techStack'>[]) => {
 		});
 };
 
+export type SkillGroup = {
+	/** 분야 이름. */
+	label: string;
+	/** 버전 없는 기술 이름. 모든 묶음을 합치면 getSkills(RESUME.careers)와 같아야 한다(Skills.test.tsx 가 검사). */
+	skills: string[];
+	/** 이 기술로 실제로 한 일. 이력서 프로젝트(PROJECTS)에 있는 사실만 줄여 쓴다. 한 줄에 들어가게 짧게 쓴다. */
+	usage: string;
+};
+
+/** 기술 스택: 나열 대신 분야별로 묶고, 그 기술을 어디에 썼는지 함께 적는다. */
+export const SKILL_GROUPS: SkillGroup[] = [
+	{
+		label: '프레임워크',
+		skills: ['React', 'Next.js', 'TypeScript', 'NestJS'],
+		usage: 'SSR 메타데이터, React 19·Next.js 16 업그레이드',
+	},
+	{
+		label: '데이터·검증',
+		skills: ['TanStack Query', 'OpenAPI', 'Zod'],
+		usage: 'OpenAPI 클라이언트 토큰 갱신, Zod 검증 전환',
+	},
+	{
+		label: '상태·UI',
+		skills: ['Zustand', 'Tailwind CSS', 'Emotion'],
+		usage: 'Chakra UI를 공통 디자인 시스템으로 통합',
+	},
+	{
+		label: '빌드·도구',
+		skills: ['Vite', 'Webpack', 'Storybook'],
+		usage: 'Webpack 5·Vite 보일러플레이트 구축',
+	},
+];
+
 export type Education = {
 	title: string;
 	period: string;

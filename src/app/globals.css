@@ -91,8 +91,14 @@
 }
 
 @media print {
-  html:has([data-resume-archive], [data-resume-sheet]) {
+  html:has([data-career-description], [data-resume-sheet]) {
     color-scheme: light !important;
+  }
+
+  /* 이력서·경력기술서 전용 쪽. 공통 @page(8mm 11mm)보다 여백을 넉넉히 두어 쪽 끝까지 글이 붙지 않게 한다.
+     포트폴리오(pf-print)처럼 이름 붙은 쪽이라 다른 화면의 인쇄 여백은 그대로다. */
+  [data-resume-sheet] {
+    page: resume-doc;
   }
 
   :root,
@@ -124,6 +130,11 @@
   @page {
     size: A4;
     margin: 8mm 11mm;
+  }
+
+  @page resume-doc {
+    size: A4;
+    margin: 14mm 12mm;
   }
 
   /* 제목이 페이지 하단에 혼자 남는 것 방지 */

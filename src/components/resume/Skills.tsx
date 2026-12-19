@@ -1,22 +1,42 @@
-import RESUME, { getSkills } from '@/constant/resume';
+import { SKILL_GROUPS } from '@/constant/resume';
 
 import ResumeContainer from './ResumeContainer';
 
-/** 기술 스택: 경력마다 반복해 적지 않고, 쓰는 기술만 한 번씩 배지로 모아 보여 준다. */
+/**
+ * 기술 스택: 분야 | 기술 | 실제로 쓴 곳 을 한 줄씩 적는다.
+ * 기술 열의 폭을 고정해 '쓴 곳'이 세로로 맞춰지게 하고, 좁은 화면에서는 세 칸을 아래로 쌓는다.
+ */
 export default function Skills() {
-	const skills = getSkills(RESUME.careers);
-
 	return (
-		<ResumeContainer className="mt-10 print:mt-4">
-			<ul className="flex flex-wrap gap-2 print:gap-1.5">
-				{skills.map(skill => (
-					<li
-						key={skill}
-						className="rounded-md bg-slate-200 px-2.5 py-1 print:py-0.5 text-xs font-medium text-slate-800 dark:bg-slate-700/80 dark:text-slate-100 print:!bg-slate-200 print:!text-slate-800">
-						{skill}
-					</li>
-				))}
-			</ul>
+		<ResumeContainer className="mt-8 print:mt-6">
+			<section aria-labelledby="skill-stack">
+				<h3 id="skill-stack" className="text-sm font-bold text-violet-700 dark:text-violet-300 print:!text-violet-700">
+					기술 스택
+				</h3>
+				<div className="mt-3 divide-y divide-gray-300/70 dark:divide-slate-700 print:mt-2 print:!divide-gray-200">
+					{SKILL_GROUPS.map(group => (
+						<div
+							key={group.label}
+							data-testid="skill-group"
+							className="grid gap-y-1 py-2 first:pt-0 last:pb-0 sm:grid-cols-[88px_260px_minmax(0,1fr)] sm:items-baseline sm:gap-x-4 print:grid-cols-[72px_260px_minmax(0,1fr)] print:gap-x-4 print:py-1.5">
+							<p className="text-sm text-gray-500 dark:text-gray-400 print:!text-gray-500">{group.label}</p>
+							<ul className="flex flex-wrap items-baseline text-sm font-bold leading-6 text-gray-950 dark:text-gray-50 print:!text-gray-950">
+								{group.skills.map(skill => (
+									// 구분점은 글자가 아니라 의사 요소로 그려 복사·읽기에 섞이지 않게 한다.
+									<li
+										key={skill}
+										className="whitespace-nowrap before:px-1.5 before:font-normal before:text-gray-400 before:content-['·'] first:before:content-none">
+										{skill}
+									</li>
+								))}
+							</ul>
+							<p className="break-keep text-pretty text-sm leading-6 text-gray-600 dark:text-gray-300 print:!text-gray-700">
+								{group.usage}
+							</p>
+						</div>
+					))}
+				</div>
+			</section>
 		</ResumeContainer>
 	);
 }

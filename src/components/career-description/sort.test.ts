@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { type ArchiveService, sortServiceGroups } from './archive-data';
+import type { ServiceGroup } from '@/portfolio/career-detail';
 
-const group = (service: string, dates: (string | undefined)[]): ArchiveService => ({
+import { sortServiceGroups } from './sort';
+
+const group = (service: string, dates: (string | undefined)[]): ServiceGroup => ({
 	service,
 	serviceDescription: '',
 	projects: dates.map((date, index) => ({ title: `${service}-${index}`, date, details: [] })),
 });
 
-describe('10월 이력서 정렬', () => {
+describe('경력기술서 정렬', () => {
 	it('서비스 안의 프로젝트를 종료일 → 시작일 순으로 최신부터 정렬한다', () => {
 		const [sorted] = sortServiceGroups([group('A', ['2025.12 ~ 2026.01', '2026.04', '2026.02 ~ 2026.05', undefined])]);
 

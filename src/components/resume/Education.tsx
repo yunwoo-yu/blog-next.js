@@ -6,7 +6,7 @@ export default function Education() {
 	if (RESUME.education.length === 0) return null;
 
 	return (
-		<ResumeContainer title="학력" titleClassName="print:mb-2 print:mt-3">
+		<ResumeContainer title="학력">
 			<ul className="ml-5 list-disc">
 				{RESUME.education.map(edu => (
 					<li

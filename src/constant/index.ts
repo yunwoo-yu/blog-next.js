@@ -9,7 +9,9 @@ export const WWW_BASE_URL = 'https://www.ycow-dev.com';
 export const BLOG_POSTS_PATH = '/blog/posts';
 /** 최신 이력서. 공개 페이지다. */
 export const RESUME_PATH = '/resume';
-/** 이전에 공개하던 2026-10-15 이력서. 로컬 개발 서버에서만 열린다(src/utils/local-preview.ts). */
+/** 경력기술서. 이력서의 프로젝트를 문제·기여·결과로 풀어 쓴 공개 페이지다(검색 노출은 막는다). */
+export const CAREER_DESCRIPTION_PATH = `${RESUME_PATH}/career`;
+/** 2026-10-15 이력서가 있던 옛 주소. 경력기술서로 넘긴다. */
 export const RESUME_ARCHIVE_PATH = `${RESUME_PATH}/archive`;
 export const CAREER_PATH = '/career';
 export const PORTFOLIO_PATH = '/portfolio';

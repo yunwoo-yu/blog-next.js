@@ -12,8 +12,8 @@ const body = 'text-gray-800 dark:text-gray-100 print:!text-gray-900';
  */
 export default function Careers() {
 	return (
-		<ResumeContainer title="경력" titleClassName="print:mb-2 print:mt-3">
-			<div className="flex flex-col gap-8 border-l border-gray-300 pl-6 dark:border-gray-600 print:gap-3 print:border-gray-300">
+		<ResumeContainer title="경력">
+			<div className="flex flex-col gap-8 border-l border-gray-300 pl-6 dark:border-gray-600 print:ml-2 print:gap-6 print:border-gray-300">
 				{RESUME.careers.map(career => {
 					const { text, duration, isOngoing } = getCareerPeriod(career);
 					const { projects, services } = getOrganizationSummary(RESUME.projects, career.organization);
@@ -26,17 +26,20 @@ export default function Careers() {
 								aria-hidden="true"
 								className="absolute -left-[30px] top-2 h-[11px] w-[11px] rounded-full border-2 border-gray-700 bg-white dark:border-gray-300 dark:bg-gray-950 print:!border-gray-700 print:!bg-white"
 							/>
-							<h4 className="text-xl font-bold text-gray-950 dark:text-gray-50 print:text-lg print:!text-gray-950">
-								{career.organization}
-							</h4>
-							<div className="print:flex print:flex-wrap print:items-baseline print:gap-x-3">
-								<p className={`mt-1 text-sm ${body}`}>{career.position}</p>
-								<p className={`mt-1 text-sm ${muted}`}>
+							{/* 머리줄: 왼쪽에 회사·직무, 오른쪽에 기간·퇴사 사유. 좁은 화면에서는 아래로 쌓는다. */}
+							<header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+								<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+									<h4 className="text-xl font-bold text-gray-950 dark:text-gray-50 print:text-lg print:!text-gray-950">
+										{career.organization}
+									</h4>
+									<p className={`text-sm ${body}`}>{career.position}</p>
+								</div>
+								<p className={`text-sm tabular-nums ${muted}`}>
 									{text} {duration && <span className={isOngoing ? 'print:hidden' : ''}>({duration})</span>}
 									{career.exitReason && <span data-testid="exit-reason"> · {career.exitReason}</span>}
 								</p>
-							</div>
-							<p className={`mt-3 break-keep text-sm leading-7 print:mt-1 print:leading-6 ${body}`}>
+							</header>
+							<p className={`mt-3 break-keep text-pretty text-sm leading-7 print:mt-2 print:leading-6 ${body}`}>
 								{career.description}
 							</p>
 							<p data-testid="career-tech-stack" className={`mt-1 text-xs ${muted}`}>
@@ -49,7 +52,7 @@ export default function Careers() {
 								))}
 							</p>
 							{/* 같은 서비스 목록이 바로 아래 프로젝트 섹션에 있으므로 인쇄에서는 줄여 2쪽에 맞춘다. */}
-							<p data-testid="project-summary" className={`mt-2 text-sm font-medium print:hidden ${body}`}>
+							<p data-testid="project-summary" className={`mt-2 text-sm font-bold print:hidden ${body}`}>
 								프로젝트 {projects}개
 								<span className={`font-normal ${muted}`}>
 									{' · '}
