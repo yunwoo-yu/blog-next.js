@@ -17,9 +17,8 @@ const company =
  * 한 줄 불릿(결과는 문장 안에)으로 모아 적는다. 회사는 서비스 제목 줄에 표식으로 붙인다.
  */
 export default function Projects() {
-	// 인쇄에서는 1쪽을 요약(소개·일하는 방식·기술·경력)으로 끝내고 프로젝트를 2쪽부터 시작한다.
 	return (
-		<ResumeContainer title="프로젝트" className="print:break-before-page">
+		<ResumeContainer title="프로젝트">
 			<div className="flex flex-col gap-7 print:gap-5">
 				{RESUME.careers.flatMap(career =>
 					RESUME.projects

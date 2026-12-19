@@ -165,7 +165,7 @@ export type SkillGroup = {
 	skills: string[];
 };
 
-/** 기술 스택: 나열 대신 분야별로 묶는다. 실무 경력 기술에 더해 AI·테스트·CI 도구를 함께 싣는다. */
+/** 기술 스택: 나열 대신 분야별로 묶는다. 실무 경력 기술에 더해 사용자가 쓸 줄 안다고 확인한 폼·테스트·인프라·AI 도구를 함께 싣는다. */
 export const SKILL_GROUPS: SkillGroup[] = [
 	{
 		label: '프레임워크',
@@ -173,19 +173,23 @@ export const SKILL_GROUPS: SkillGroup[] = [
 	},
 	{
 		label: '데이터·상태',
-		skills: ['TanStack Query', 'OpenAPI', 'Zod', 'Zustand'],
+		skills: ['TanStack Query', 'Axios', 'OpenAPI', 'React Hook Form', 'Zod', 'Zustand'],
 	},
 	{
 		label: '스타일·UI',
-		skills: ['Tailwind CSS', 'Emotion', 'Storybook'],
+		skills: ['Tailwind CSS', 'Emotion', 'styled-components', 'Storybook'],
 	},
 	{
-		label: '빌드',
-		skills: ['Vite', 'Webpack'],
+		label: '테스트',
+		skills: ['Vitest', 'React Testing Library', 'MSW', 'Cypress'],
 	},
 	{
-		label: 'AI·도구',
-		skills: ['Claude Code', 'Codex', 'Vitest', 'GitHub Actions'],
+		label: '빌드·배포',
+		skills: ['Vite', 'Webpack', 'GitHub Actions', 'Vercel', 'AWS S3', 'CloudFront'],
+	},
+	{
+		label: 'AI',
+		skills: ['Claude Code', 'Codex'],
 	},
 ];
 

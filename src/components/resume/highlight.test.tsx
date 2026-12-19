@@ -99,6 +99,12 @@ describe('renderRichText', () => {
 			expect(container.textContent).toBe('공식 codemod로 상태·codemod 결과를 정리했습니다.');
 		});
 
+		it('도구 이름(git worktree)도 한 줄에 둔다', () => {
+			const { container } = render(<p>{renderRichText('git worktree마다 에이전트를 띄웁니다.')}</p>);
+
+			expect(nowrapTexts(container)).toEqual(['git worktree']);
+		});
+
 		it('강조 문구 안에서도 묶음을 적용한다', () => {
 			const { container } = render(<p>{renderRichText('배송조회·취소·반품까지 출시', ['배송조회·취소·반품'])}</p>);
 

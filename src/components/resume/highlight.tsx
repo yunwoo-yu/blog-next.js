@@ -16,7 +16,7 @@ const MAX_DOT_CHAIN_LENGTH = 16;
  * 띄어쓰기가 있어도 떨어지면 읽기 어려운 구절. 문장 데이터는 그대로 두고 그릴 때만 한 줄에 묶는다.
  * 묶은 만큼 줄이 늘 수 있으므로 이력서 인쇄가 2쪽에 들어가는지 확인하고 더한다('Open Graph'는 한 줄이 늘어 뺐다).
  */
-const KEEP_PHRASES = ['공식 codemod'];
+const KEEP_PHRASES = ['공식 codemod', 'git worktree'];
 const PHRASES = new RegExp(`(${KEEP_PHRASES.map(escapeRegExp).join('|')})`, 'g');
 const PAREN_OR_DOT_CHAIN = /(\([^()]+\)|[^\s()·]+(?:·[^\s()·]+)+)/g;
 

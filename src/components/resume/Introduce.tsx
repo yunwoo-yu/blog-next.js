@@ -1,35 +1,35 @@
+import { renderRichText } from './highlight';
 import ResumeContainer from './ResumeContainer';
 
 /**
- * 자기소개: 소개 문단(맡아 온 영역과 일하는 환경) 뒤에 실제로 일하는 방식을 적는다.
- * 방식은 구호가 아니라 행동(언제 무엇을 하고, 무엇으로 확인하는지)으로 쓴다. 근거:
- * - 완료 기준·지시서, 구현/평가 분리, diff 확인: portfolio/method.ts, 저장소 작업 지침
- * - 테스트 먼저: AGENTS.md 의 TDD 파이프라인과 push 전 게이트(yarn prepush)
- * - 검증 도구: 웰마켙 개발 환경 전용 주문 상태 어드민(constant/resume.ts)
- * - 수치 출처: 이력서 결과 문장의 (GA4 …)·(Lighthouse 측정)·(CS 담당자 전언)
+ * 자기소개: 기존 자기소개(맡아 온 영역·좋아하는 환경)를 줄인 소개 문단 뒤에 실제로 일하는 방식을 적는다.
+ * 방식은 구호가 아니라 행동(무엇을 하고, 무엇으로 확인하는지)으로 쓴다. 근거:
+ * - 목표 문서: 저장소의 AGENTS.md·CLAUDE.md 처럼 사람과 AI 가 함께 보는 작업 지침, 작업마다 쓰는 지시서
+ * - 병렬 작업: 작업 지침의 오케스트레이션 설정(워크트리별 구현 워커, 구현 보고를 넘기지 않고 다른 모델로 띄우는 평가 워커), portfolio/method.ts
+ * - 데이터: 통합검색 GA4 전후 비교, 아바타 Lighthouse 측정·3D 뷰 lazy 로딩, 200KB대 라이브러리 교체 등 번들 감축(portfolio/career-detail.ts)
  * 근거가 없는 방식은 넣지 않는다.
  */
 export const INTRO_PARAGRAPH =
-	"B2C 플랫폼, B2B SaaS, CMS, 운영 어드민까지 맡아 왔고, '팀의 일'을 함께 풀며 결과를 지표로 확인합니다.";
+	"스타트업 환경에서 B2C 플랫폼, B2B SaaS, CMS, 운영 어드민까지 프론트엔드를 넓게 맡으며 빠르게 변하는 상황에 주도적으로 대응해 왔습니다. '내 일'과 '팀의 일' 사이에 선을 긋기보다 함께 고민하는 환경을 좋아하고, 맡은 기능이 실제 서비스에 반영돼 지표로 성과를 확인할 때 가장 큰 성취감을 느낍니다.";
 
 export const WORK_PRINCIPLE_TITLE = '일하는 방식';
 
 export const WORK_PRINCIPLES: { heading: string; text: string }[] = [
 	{
-		heading: '시작 전에 완료 기준을 명령으로 적습니다',
-		text: '목표·범위·완료 조건을 지시서로 먼저 쓰고, 완료는 테스트·타입 검사 같은 명령으로 정합니다.',
+		heading: '목표를 문서로 먼저 맞춥니다',
+		text: '작업 목표·범위·완료 조건을 md 문서로 먼저 쓰고, AI 에이전트도 같은 문서를 보고 작업하게 합니다. 완료는 테스트·타입 검사 통과로 판단합니다.',
 	},
 	{
-		heading: '재현하기 어려운 상태는 도구부터 만듭니다',
-		text: '기다려야 나오는 주문 상태는 백엔드와 개발 환경 전용 어드민을 만들어 반복 검증했습니다.',
+		heading: '오케스트레이션으로 병렬 작업합니다',
+		text: '독립된 작업은 git worktree로 나눠 여러 AI 에이전트가 동시에 진행하게 합니다.',
 	},
 	{
-		heading: 'AI에는 구현을, 검증은 다른 세션에 맡깁니다',
-		text: '구현과 평가 세션을 나눠 평가는 diff와 실행 결과로만 하고, 머지 전 diff는 직접 읽습니다.',
+		heading: '검토는 맥락 없이 다른 모델에 맡깁니다',
+		text: '구현 맥락이 넘어가지 않게 다른 모델에 diff와 실행 결과만 주고 검토시키며, 머지 전 diff는 직접 읽습니다.',
 	},
 	{
-		heading: '수치는 측정 방법과 함께 씁니다',
-		text: 'GA4·Lighthouse·CS 전언처럼 근거가 다른 값은 출처를 밝히고, 확인 못 한 효과는 쓰지 않습니다.',
+		heading: '데이터로 확인하며 일합니다',
+		text: '화면 개편은 GA4로 전후를 비교하고, 성능은 Lighthouse와 번들 크기로 측정해 무거운 부분부터 줄입니다.',
 	},
 ];
 
@@ -71,7 +71,7 @@ export default function Introduce() {
 									{item.heading}
 								</p>
 								<p className="mt-1 break-keep text-pretty text-sm leading-6 text-gray-600 dark:text-gray-300 print:!text-gray-700">
-									{item.text}
+									{renderRichText(item.text)}
 								</p>
 							</div>
 						</li>
