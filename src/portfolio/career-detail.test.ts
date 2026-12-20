@@ -15,8 +15,8 @@ const resumeItems = RESUME.projects.flatMap(({ organization, service, items }) =
 );
 
 /**
- * 이력서에는 실리지만 경력기술서 본문에서는 빼는 항목. 경력기술서를 A4 4쪽으로 맞추려고
- * 비교적 짧은 4건을 뺐고, 이력서 요약에는 그대로 남는다.
+ * 이력서에는 실리지만 포트폴리오 상세 원문(CAREER_DETAIL)에서는 빼는 항목. 포트폴리오를
+ * A4 4쪽으로 맞추려고 비교적 짧은 4건을 뺐고, 이력서 요약에는 그대로 남는다.
  */
 const RESUME_ONLY_TITLES = new Set([
 	'React 19·Next.js 16 메이저 업그레이드',
@@ -25,7 +25,7 @@ const RESUME_ONLY_TITLES = new Set([
 	'관리자 페이지 ISMS-P 인증 심사 결함 조치',
 ]);
 
-/** 경력기술서 상세 원문에 있어야 하는 이력서 프로젝트 항목. */
+/** 포트폴리오 상세 원문에 있어야 하는 이력서 프로젝트 항목. */
 const detailResumeItems = resumeItems.filter(({ item }) => !RESUME_ONLY_TITLES.has(item.title));
 
 /** 그중 포트폴리오 사례가 있는 항목만. */
@@ -97,7 +97,7 @@ describe('포트폴리오 상세 원문과 이력서의 일치', () => {
 		expect(CAREER_DETAIL.map(pick)).toEqual(RESUME.careers.map(pick));
 	});
 
-	it('이력서의 프로젝트 항목 중 경력기술서에 싣는 9건이 같은 서비스·제목·기간으로 상세 원문에 있다', () => {
+	it('이력서의 프로젝트 항목 중 포트폴리오 상세에 싣는 9건이 같은 서비스·제목·기간으로 원문에 있다', () => {
 		for (const { organization, service, item } of detailResumeItems) {
 			const found = detailProjects.find(
 				entry => entry.organization === organization && entry.service === service && entry.project.title === item.title,
@@ -110,7 +110,7 @@ describe('포트폴리오 상세 원문과 이력서의 일치', () => {
 		expect(detailProjects).toHaveLength(9);
 	});
 
-	it('경력기술서에서 뺀 4건은 이력서에만 남고 포트폴리오 사례가 없다', () => {
+	it('포트폴리오 상세에서 뺀 4건은 이력서에만 남고 포트폴리오 사례가 없다', () => {
 		for (const title of RESUME_ONLY_TITLES) {
 			const found = resumeItems.filter(({ item }) => item.title === title);
 

@@ -46,6 +46,11 @@ describe('renderRichText', () => {
 		expect(container.textContent).toBe('PR 3개를 머지했습니다. (#1, #2)');
 		expect(screen.getAllByRole('link')).toHaveLength(2);
 		expect(container.textContent).not.toMatch(/[[\]]/);
+		// 괄호와 쉼표가 줄 맨 앞으로 떨어지지 않게 링크 표시와 함께 묶는다.
+		expect(Array.from(container.querySelectorAll('.whitespace-nowrap'), node => node.textContent)).toEqual([
+			'(#1,',
+			'#2)',
+		]);
 	});
 
 	it('강조와 링크를 함께 쓸 수 있다', () => {

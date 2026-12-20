@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 	robots: { index: false, follow: false },
 };
 
-/** 경력기술서: 이력서의 프로젝트를 문제·기여·결과로 풀어 쓴다. 본문은 포트폴리오 원문과 같은 데이터다. */
+/** 경력기술서: 이력서의 프로젝트를 문제·기여·결과로 풀어 쓴다. 본문은 10월 이력서의 간결한 원문(career-content.ts)을 쓴다. */
 export default function CareerDescriptionPage() {
 	return (
 		<div

@@ -90,16 +90,20 @@ export const renderRichText = (
 			{body}
 			{trailing.length > 0 && (
 				<>
-					{' ('}
+					{' '}
 					{trailing.map((link, index) => (
 						<span key={link.url}>
-							{index > 0 && ', '}
-							<a href={link.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
-								{link.title}
-							</a>
+							{index > 0 && ' '}
+							{/* 괄호·쉼표가 줄 맨 앞으로 떨어지지 않게 링크 옆 표시까지 한 덩어리로 묶는다. */}
+							<span className="whitespace-nowrap print:!inline">
+								{index === 0 && '('}
+								<a href={link.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+									{link.title}
+								</a>
+								{index < trailing.length - 1 ? ',' : ')'}
+							</span>
 						</span>
 					))}
-					{')'}
 				</>
 			)}
 		</>

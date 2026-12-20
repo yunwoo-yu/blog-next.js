@@ -2,9 +2,9 @@
 
 import { render, screen, within } from '@testing-library/react';
 
+import { getCareerDescriptionCareers } from '@/components/career-description/data';
 import { INTRO_PARAGRAPH, WORK_PRINCIPLE_TITLE, WORK_PRINCIPLES } from '@/components/resume/Introduce';
 import { CAREER_DESCRIPTION_PATH, PORTFOLIO_PATH, RESUME_PATH } from '@/constant';
-import { CAREER_DETAIL } from '@/portfolio/career-detail';
 
 import CareerPage from '../career/page';
 import ArchiveResumePage from './archive/page';
@@ -39,12 +39,12 @@ it('/resume 자기소개는 소개 문단 뒤에 일하는 방식을 행동 제�
 	});
 });
 
-it('/resume/career 는 포트폴리오 원문의 모든 프로젝트를 문제·기여·결과로 렌더한다', () => {
+it('/resume/career 는 10월 경력기술서 원문의 모든 프로젝트를 문제·기여·결과로 렌더한다', () => {
 	const { container } = render(<CareerDescriptionPage />);
 
 	expect(screen.getByTestId('document-label')).toHaveTextContent('경력기술서');
 	expect(screen.getByTestId('section-aside')).toHaveTextContent(/^총 \d+년( \d+개월)?$/);
-	for (const career of CAREER_DETAIL) {
+	for (const career of getCareerDescriptionCareers()) {
 		const article = screen.getByRole('heading', { level: 4, name: career.organization }).closest('article')!;
 		expect(within(article).getByTestId('exit-reason')).toBeInTheDocument();
 		for (const group of career.serviceGroups) {
