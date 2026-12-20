@@ -9,26 +9,26 @@ import Projects from './Projects';
 type Project = (typeof RESUME.projects)[number];
 
 const getSection = (project: Project) =>
-	screen
-		.getAllByRole('heading', { level: 5 })
-		.find(
-			heading =>
-				heading.textContent === project.service &&
-				heading.closest('[data-org]')?.getAttribute('data-org') === project.organization,
-		)!
+	within(screen.getByRole('region', { name: project.organization }))
+		.getByRole('heading', { level: 5, name: project.service })
 		.closest('section')!;
 
 describe('프로젝트', () => {
-	it('회사별 그룹 제목 없이 서비스 제목 줄에 회사를 표기한다', () => {
+	it('회사명을 소제목으로 한 번씩 표시하고 소속 서비스를 그 아래에 묶는다', () => {
 		render(<Projects />);
 
-		expect(screen.queryAllByRole('heading', { level: 4 })).toHaveLength(0);
-
-		for (const project of RESUME.projects) {
-			const badge = within(getSection(project)).getByTestId('project-company');
-
-			expect(badge.textContent, project.service).toBe(project.organization);
+		const companies = screen.getAllByRole('heading', { level: 4 });
+		expect(companies.map(heading => heading.textContent)).toEqual(RESUME.careers.map(career => career.organization));
+		for (const career of RESUME.careers) {
+			const group = screen.getByRole('region', { name: career.organization });
+			const services = RESUME.projects.filter(project => project.organization === career.organization);
+			expect(
+				within(group)
+					.getAllByRole('heading', { level: 5 })
+					.map(heading => heading.textContent),
+			).toEqual(services.map(project => project.service));
 		}
+		expect(screen.queryAllByTestId('project-company')).toHaveLength(0);
 	});
 
 	it('회사 순서대로 서비스 이름을 제목으로 나열한다', () => {
@@ -72,7 +72,7 @@ describe('프로젝트', () => {
 		}
 	});
 
-	it('서비스 설명을 보여 주고 기술 키워드는 경력에서만 보여 준다', () => {
+	it('서비스 설명을 보여 주고 별도의 기술 목록은 표시하지 않는다', () => {
 		render(<Projects />);
 
 		for (const project of RESUME.projects) {

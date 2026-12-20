@@ -18,7 +18,7 @@ describe('경력', () => {
 
 			expect(within(article).getByText(career.position)).toBeInTheDocument();
 			expect(within(article).getByText(career.description)).toBeInTheDocument();
-			expect(article.textContent).not.toContain(career.techStack.join(', '));
+			expect(within(article).queryByTestId('career-tech-stack')).not.toBeInTheDocument();
 		}
 	});
 
