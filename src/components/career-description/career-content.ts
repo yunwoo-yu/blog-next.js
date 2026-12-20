@@ -107,7 +107,6 @@ export const CAREER_DESCRIPTION_CAREERS: DetailCareer[] = [
 			},
 			{
 				service: 'Wello·Wello-biz Admin',
-				serviceDescription: '통합 운영 어드민',
 				projects: [
 					{
 						title: 'Next.js·Vue 통합 어드민 토큰 자동 갱신',
@@ -140,7 +139,7 @@ export const CAREER_DESCRIPTION_CAREERS: DetailCareer[] = [
 				serviceDescription: 'B2B SaaS 비즈니스 플랫폼',
 				projects: [
 					{
-						title: 'Wello-biz 레거시 UI 스택 정리 (Chakra UI·yup 제거)',
+						title: '레거시 UI 스택 정리 (Chakra UI·yup 제거)',
 						date: '2026.01',
 						details: [
 							{

@@ -61,6 +61,7 @@ describe('경력기술서 10월 원문', () => {
 		// 경력기술서에서는 PC·600px 문구와 함께 제목을 줄여, 포트폴리오 상세 제목과 이어서 찾는다.
 		const portfolioTitleAlias: Record<string, string> = {
 			'6개 분야 통합검색 구축': 'Wello PC 웹 개편: 6개 분야 통합검색 구축',
+			'레거시 UI 스택 정리 (Chakra UI·yup 제거)': 'Wello-biz 레거시 UI 스택 정리 (Chakra UI·yup 제거)',
 		};
 
 		for (const { project } of projects) {
