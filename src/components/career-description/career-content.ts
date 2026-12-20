@@ -203,12 +203,6 @@ export const CAREER_DESCRIPTION_CAREERS: DetailCareer[] = [
 								title:
 									'AI 설문 MVP에서 검증한 스트림 처리·응답 상태 관리 패턴을 적용해 OpenAI Assistants의 답변을 대화 화면에 순차 반영했습니다. 이전 대화를 불러올 때는 추가된 높이만큼 스크롤 위치를 보정해 사용자가 읽던 지점을 유지했습니다. CMS에는 파일·벡터 스토어, 프롬프트·모델 설정, 콘텐츠 생성, 방문·대화·비용 통계를 구현했습니다.',
 								highlights: ['OpenAI Assistants의 답변을 대화 화면에 순차 반영', '사용자가 읽던 지점을 유지'],
-								links: [
-									{
-										title: '관련글',
-										url: 'https://www.ycow-dev.com/blog/posts/next/reverse_infinite_scroll',
-									},
-								],
 							},
 							{
 								title:
