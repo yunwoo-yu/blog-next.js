@@ -3,7 +3,7 @@ import Image from 'next/image';
 import salinLogo from '@/assets/images/resume-salin.jpg';
 import welloLogo from '@/assets/images/resume-wello.png';
 import { ORGANIZATIONS } from '@/constant/organizations';
-import RESUME, { getCareerPeriod, getOrganizationSummary } from '@/constant/resume';
+import RESUME, { formatMonths, getCareerMonths, getCareerPeriod, getOrganizationSummary } from '@/constant/resume';
 
 import { ProjectServices } from './Projects';
 import ResumeContainer from './ResumeContainer';
@@ -22,7 +22,13 @@ const logos = new Map([
  */
 export default function Careers({ integrated = false }: { integrated?: boolean }) {
 	return (
-		<ResumeContainer title="경력">
+		<ResumeContainer
+			title="경력"
+			titleAside={
+				<span data-testid="total-career" className={`-ml-1 text-sm font-normal tabular-nums ${muted}`}>
+					총 {formatMonths(RESUME.careers.reduce((sum, career) => sum + getCareerMonths(career), 0))}
+				</span>
+			}>
 			<div
 				className={
 					integrated
@@ -50,8 +56,20 @@ export default function Careers({ integrated = false }: { integrated?: boolean }
 							<header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 print:break-after-avoid">
 								<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
 									<h4 className="inline-flex items-center gap-2 text-xl font-bold text-gray-950 dark:text-gray-50 print:text-lg print:!text-gray-950">
-										{logo && <Image src={logo} alt="" width={24} height={24} className="rounded-sm" />}
-										{career.organization}
+										{/* 원본(200~240px)을 그대로 써 인쇄에서도 선명하게 한다. 최적화하면 화면 1배 기준 32px 축소본이 PDF에 들어가 뭉개진다. */}
+										{logo && <Image src={logo} alt="" width={24} height={24} unoptimized className="rounded-sm" />}
+										{/* 회사명은 밑줄로 링크임을 드러내 회사 사이트로 연결한다. */}
+										{career.url ? (
+											<a
+												href={career.url}
+												target="_blank"
+												rel="noreferrer"
+												className="underline decoration-gray-400 decoration-1 underline-offset-4 hover:decoration-current print:decoration-gray-400">
+												{career.organization}
+											</a>
+										) : (
+											career.organization
+										)}
 									</h4>
 									<p className={`text-sm ${body}`}>{career.position}</p>
 								</div>

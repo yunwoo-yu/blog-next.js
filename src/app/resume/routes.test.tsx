@@ -18,7 +18,7 @@ it('/resume 은 최신 이력서를 렌더하고 포트폴리오·경력기술�
 	// 자기소개는 제목 없이 시작하고, 일하는 방식·기술 스택은 작은 소제목, 경력·프로젝트·학력·대외활동은 섹션 제목을 둔다.
 	expect(screen.queryByRole('heading', { name: '자기소개' })).toBeNull();
 	expect(screen.getByRole('heading', { name: '기술 스택' })).toBeInTheDocument();
-	expect(screen.getByRole('heading', { name: '경력' })).toBeInTheDocument();
+	expect(screen.getByRole('heading', { name: /^경력/ })).toBeInTheDocument();
 	expect(screen.getByRole('heading', { name: '프로젝트' })).toBeInTheDocument();
 	expect(screen.getByRole('heading', { name: '학력' })).toBeInTheDocument();
 	expect(screen.getByRole('heading', { name: '대외활동' })).toBeInTheDocument();

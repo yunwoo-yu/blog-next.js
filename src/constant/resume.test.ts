@@ -246,30 +246,59 @@ describe('이력서 프로젝트 데이터', () => {
 		}
 		expect(new Set(items.map(item => item.heading)).size, '소제목은 항목을 가른다').toBe(items.length);
 	});
+
+	it('요약은 쉼표로 이어 붙이지 않고 짧은 문장으로 끊는다(괄호 안 출처 표기는 예외)', () => {
+		for (const item of items) {
+			expect(item.summary.replace(/\([^)]*\)/g, ''), item.title).not.toContain(',');
+		}
+	});
+
+	it('담당하지 않은 일은 괄호 면책 문구로 덧붙이지 않고 문장 안에서 역할을 드러낸다', () => {
+		for (const item of items) {
+			expect(item.summary, item.title).not.toMatch(/담당하지 않|하지 않았음|제외\)/);
+		}
+	});
+
+	it('소제목은 무엇을 했는지 동작(구축·구현·개선 등)으로 끝나 역할이 드러난다', () => {
+		for (const item of items) {
+			expect(item.heading, item.title).toMatch(/(구축|구현|개선|수정|조치|감축|전환|개발|업그레이드)$/);
+		}
+	});
 });
 
-describe('AI Talker 통합 항목', () => {
-	it('한 항목에 채팅·CMS·서버 메타데이터를 담고 요약·강조 상한을 지킨다', () => {
+describe('AI Talker 항목', () => {
+	it('대화 화면·운영 CMS·고객사별 SSR 메타데이터를 항목으로 나누고, 첫 항목만 포트폴리오 사례를 가진다', () => {
 		const project = RESUME.projects.find(project => project.service === 'AI Talker')!;
 
-		expect(project.items).toHaveLength(1);
-		const [item] = project.items;
-		expect(item.caseSlug).toBe('ai-chatbot-cms');
-		expect(item.date).toBe('2025.01 ~ 2025.08');
-		expect(item.summary.length).toBeLessThanOrEqual(200);
-		for (const fact of [
-			'스트림',
-			'읽던 위치 유지',
-			'지식 파일',
-			'고객사 코드',
-			'서버에서 메타데이터·Open Graph',
-			'CMS에서 값을 바꾸면 프론트엔드 재배포 없이 반영',
-		]) {
-			expect(item.summary, fact).toContain(fact);
+		expect(project.items.map(item => item.heading)).toEqual([
+			'챗봇 스트림 대화 화면 구현',
+			'지식 관리 CMS 구현',
+			'고객사별 SSR 메타데이터 구축',
+		]);
+		expect(project.items.map(item => item.caseSlug)).toEqual(['ai-chatbot-cms', undefined, undefined]);
+		for (const item of project.items) expect(item.date, item.heading).toBe('2025.01 ~ 2025.08');
+
+		const [chat, cms, ssr] = project.items;
+		for (const fact of ['스트림', '읽던 위치를 유지', '역방향 무한스크롤']) expect(chat.summary, fact).toContain(fact);
+		for (const fact of ['지식 파일', '방문자·대화 통계']) expect(cms.summary, fact).toContain(fact);
+		// 본인 몫이 작거나 근거 없는 영역은 쓰지 않는다(portfolio/content-rules.test.ts 와 같은 결정).
+		expect(cms.summary).not.toMatch(/프롬프트|모델 설정|비용 통계|광고/);
+		for (const fact of ['고객사 코드', '서버에서 메타데이터·Open Graph', '프론트엔드 재배포 없이 반영']) {
+			expect(ssr.summary, fact).toContain(fact);
 		}
-		expect(item.summary).not.toMatch(/→|\d/);
-		expect(item.highlights.length).toBeGreaterThanOrEqual(1);
-		expect(item.highlights.length).toBeLessThanOrEqual(2);
-		for (const highlight of item.highlights) expect(item.summary).toContain(highlight);
+		// SSR 전환을 직접 했는지는 원문끼리 엇갈려 확인 전까지 '전환'으로 쓰지 않는다.
+		expect(ssr.summary).not.toContain('전환');
+	});
+});
+
+describe('Swing 항목', () => {
+	it('서비스 웹 단독 개발에 더해 공통 보일러플레이트·CMS UI 패키지 구축을 따로 적는다', () => {
+		const project = RESUME.projects.find(project => project.service === 'Swing')!;
+
+		expect(project.items.map(item => item.heading)).toEqual(['서비스 웹 단독 개발', '보일러플레이트·UI 패키지 구축']);
+		const [, boilerplate] = project.items;
+		expect(boilerplate.caseSlug).toBeUndefined();
+		expect(boilerplate.date).toBe('2024.01 ~ 2024.07');
+		for (const fact of ['Webpack 5', 'Vite', 'CMS UI 패키지']) expect(boilerplate.summary, fact).toContain(fact);
 	});
 });

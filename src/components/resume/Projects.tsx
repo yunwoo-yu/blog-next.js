@@ -50,29 +50,38 @@ export function ProjectServices({
 			{projects.map(project => (
 				<section
 					key={project.service}
-					className={integrated ? 'py-4 first:pt-0 last:pb-0 print:py-2' : 'py-4 sm:py-5 print:py-2'}>
-					<header className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 break-keep print:break-after-avoid">
-						<h5
-							className={
-								integrated
-									? 'text-sm font-medium text-violet-700 dark:text-violet-300 print:!text-violet-700'
-									: `text-base ${heading}`
-							}>
-							{project.service}
-						</h5>
-						{project.serviceDescription && (
-							<p className={`${integrated ? 'text-xs leading-5' : 'text-sm leading-6'} ${muted}`}>
-								{!integrated && '· '}
-								{project.serviceDescription}
-							</p>
-						)}
-					</header>
+					// 항목이 적은 서비스는 인쇄에서 쪽 중간에 갈리지 않게 해, 다음 쪽이 서비스 제목 없이 시작하지 않게 한다.
+					className={
+						integrated
+							? `py-4 first:pt-0 last:pb-0 print:py-2 ${project.items.length <= 2 ? 'print:break-inside-avoid' : ''}`
+							: 'py-4 sm:py-5 print:py-2'
+					}>
+					{integrated ? (
+						<ServiceTitle project={project} />
+					) : (
+						<header className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 break-keep print:break-after-avoid">
+							<h5
+								className={
+									integrated
+										? 'text-sm font-medium text-violet-700 dark:text-violet-300 print:!text-violet-700'
+										: `text-base ${heading}`
+								}>
+								{project.service}
+							</h5>
+							{project.serviceDescription && (
+								<p className={`${integrated ? 'text-xs leading-5' : 'text-sm leading-6'} ${muted}`}>
+									{!integrated && '· '}
+									{project.serviceDescription}
+								</p>
+							)}
+						</header>
+					)}
 
 					<ul
 						role={integrated ? 'list' : undefined}
 						className={
 							integrated
-								? 'mt-2 space-y-2.5 print:mt-1 print:space-y-1.5'
+								? 'mt-2 space-y-3 print:mt-1 print:space-y-1.5'
 								: 'mt-3 list-disc space-y-3 pl-5 marker:text-gray-400 print:mt-2 print:space-y-2.5'
 						}>
 						{project.items.map(item => (
@@ -80,16 +89,40 @@ export function ProjectServices({
 								key={item.title}
 								data-testid="work-item"
 								className={`break-keep text-sm leading-7 print:break-inside-avoid print:leading-6 ${body}`}>
-								<strong className={integrated ? heading : `block ${heading}`}>{item.heading}</strong>
-								{integrated && <span className={muted}>{'\u00a0· '}</span>}
-								<span className={integrated ? 'print:!inline' : 'block text-pretty'}>
-									{renderRichText(item.summary, item.highlights, item.links)}
-								</span>
+								{/* 소제목을 본문 위 한 줄에 따로 세워, 본문의 굵은 성과 구절과 섞이지 않고 항목 시작점이 보이게 한다. */}
+								<strong className={`block ${heading}`}>{item.heading}</strong>
+								<span className="block text-pretty">{renderRichText(item.summary, item.highlights, item.links)}</span>
 							</li>
 						))}
 					</ul>
 				</section>
 			))}
 		</div>
+	);
+}
+
+/**
+ * 통합 레이아웃의 서비스 제목: 무슨 서비스인지(설명)를 먼저 굵게 쓰고 서비스 이름을 뒤에 붙인다.
+ * 회사명(웰로) 바로 다음에 서비스 이름(Wello)이 와서 반복처럼 읽히지 않게 하려는 순서다.
+ * 사이트가 있는 서비스는 이름을 사이트 링크로 건다.
+ */
+function ServiceTitle({ project }: { project: ServiceProject }) {
+	const name = 'font-bold text-violet-700 dark:text-violet-300 print:!text-violet-700';
+
+	return (
+		<h5 className="break-keep text-base font-bold leading-7 text-gray-950 dark:text-gray-50 print:break-after-avoid print:!text-gray-950">
+			{project.serviceDescription && <>{project.serviceDescription} </>}
+			{project.serviceUrl ? (
+				<a
+					href={project.serviceUrl}
+					target="_blank"
+					rel="noreferrer"
+					className={`${name} underline-offset-2 hover:underline`}>
+					{project.service}
+				</a>
+			) : (
+				<span className={name}>{project.service}</span>
+			)}
+		</h5>
 	);
 }

@@ -2,7 +2,7 @@
 
 import { render, screen, within } from '@testing-library/react';
 
-import RESUME, { getOrganizationSummary } from '@/constant/resume';
+import RESUME, { formatMonths, getCareerMonths, getOrganizationSummary } from '@/constant/resume';
 
 import Careers from './Careers';
 
@@ -22,10 +22,13 @@ describe('경력', () => {
 		}
 	});
 
-	it('경력 곳수·합산 기간 같은 요약 줄은 싣지 않는다', () => {
+	it('경력 제목 옆에 총 경력을 보여 주고, 곳수 요약은 싣지 않는다', () => {
 		render(<Careers />);
 
-		expect(document.body.textContent).not.toMatch(/경력 \d+곳|총 \d+년/);
+		const months = RESUME.careers.reduce((sum, career) => sum + getCareerMonths(career), 0);
+		const title = screen.getByRole('heading', { level: 3, name: /^경력/ });
+		expect(within(title).getByTestId('total-career')).toHaveTextContent(`총 ${formatMonths(months)}`);
+		expect(document.body.textContent).not.toMatch(/경력 \d+곳/);
 	});
 
 	it('각 회사에 프로젝트가 몇 개이고 어떤 프로젝트인지 이름으로 보여 준다', () => {

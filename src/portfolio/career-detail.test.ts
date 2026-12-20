@@ -17,12 +17,18 @@ const resumeItems = RESUME.projects.flatMap(({ organization, service, items }) =
 /**
  * 이력서에는 실리지만 포트폴리오 상세 원문(CAREER_DETAIL)에서는 빼는 항목. 포트폴리오를
  * A4 4쪽으로 맞추려고 비교적 짧은 4건을 뺐고, 이력서 요약에는 그대로 남는다.
+ * AI Talker 의 나눈 두 항목도 원문에서는 한 사례에 함께 있어 여기 둔다.
  */
 const RESUME_ONLY_TITLES = new Set([
 	'React 19·Next.js 16 메이저 업그레이드',
 	'번들 크기 줄이기: 라이브러리 교체와 tree shaking 정리',
 	'SSR 환경의 로그인 세션·개인화 데이터 오류 수정',
 	'관리자 페이지 ISMS-P 인증 심사 결함 조치',
+	// AI Talker 를 이력서에서 세 항목으로 나눈 뒤의 두 항목. 원문은 첫 항목(AI 챗봇 사용자 서비스·운영 CMS 구축) 한 사례에 함께 있다.
+	'AI 챗봇 운영 CMS 기능 구현',
+	'고객사별 메타데이터·Open Graph 서버 렌더링',
+	// Swing 의 공통 기반 작업. 원문에서는 서비스 웹·CMS 단독 개발 사례에 함께 있다.
+	'Swing 공통 보일러플레이트·CMS UI 패키지 구축',
 ]);
 
 /** 포트폴리오 상세 원문에 있어야 하는 이력서 프로젝트 항목. */
