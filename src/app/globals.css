@@ -101,7 +101,7 @@
     page: resume-doc;
   }
 
-  /* 경력기술서는 10월 이력서의 간결한 본문을 A4 4쪽에 넉넉한 간격으로 맞추려고 위아래 여백을 12mm로 조금 줄인다.
+  /* 경력기술서는 회사 경력 아홉 프로젝트를 A4 3쪽에 맞추려고 위아래 여백을 12mm로 조금 줄인다.
      이력서(resume-doc)의 여백은 그대로 둔다. */
   [data-career-description] [data-resume-sheet] {
     page: career-doc;

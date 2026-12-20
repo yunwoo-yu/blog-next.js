@@ -1,7 +1,7 @@
 import RESUME from '@/constant/resume';
 import { CAREER_DETAIL } from '@/portfolio/career-detail';
 
-import { getCareerDescriptionActivities, getCareerDescriptionCareers, getTotalCareer } from './data';
+import { getCareerDescriptionCareers, getTotalCareer } from './data';
 
 const careers = getCareerDescriptionCareers();
 const projects = careers.flatMap(career =>
@@ -58,22 +58,16 @@ describe('경력기술서 10월 원문', () => {
 		);
 		const lengthOf = (details: { title: string }[]) => details.reduce((sum, detail) => sum + detail.title.length, 0);
 
+		// 경력기술서에서는 PC·600px 문구와 함께 제목을 줄여, 포트폴리오 상세 제목과 이어서 찾는다.
+		const portfolioTitleAlias: Record<string, string> = {
+			'6개 분야 통합검색 구축': 'Wello PC 웹 개편: 6개 분야 통합검색 구축',
+		};
+
 		for (const { project } of projects) {
-			const portfolio = portfolioByTitle.get(project.title);
+			const portfolio = portfolioByTitle.get(portfolioTitleAlias[project.title] ?? project.title);
 
 			if (portfolio) expect(lengthOf(project.details), project.title).toBeLessThan(lengthOf(portfolio.details));
 		}
-	});
-
-	it('대외활동은 10월 이력서의 활동 내용 3건을 싣는다', () => {
-		const activities = getCareerDescriptionActivities();
-
-		expect(activities.map(activity => activity.title)).toEqual([
-			'항해플러스 프론트엔드 6기',
-			'오픈소스 컨트리뷰션 아카데미',
-			'멋쟁이사자처럼 프론트엔드 스쿨 3기',
-		]);
-		for (const activity of activities) expect(activity.items.length, activity.title).toBeGreaterThan(0);
 	});
 
 	it('총 경력은 이력서 경력의 개월 수 합이다', () => {

@@ -1,8 +1,7 @@
-import type { Activity } from '@/constant/resume';
 import type { DetailCareer } from '@/portfolio/career-detail';
 
 /**
- * 경력기술서(/resume/career)의 경력·대외활동 원문.
+ * 경력기술서(/resume/career)의 경력 원문.
  * 커밋 1423997 이전 10월 이력서(data/resume-2026-10-15.json)의 간결한 문제·기여·결과 구조를 그대로 옮겼다.
  * 포트폴리오가 쓰는 CAREER_DETAIL(src/portfolio/career-detail.ts)은 두 문단짜리 상세 원문이라 여기서는 쓰지 않는다.
  * 퇴사 사유는 이력서(RESUME.careers)에서 붙인다(data.ts).
@@ -54,13 +53,13 @@ export const CAREER_DESCRIPTION_CAREERS: DetailCareer[] = [
 						],
 					},
 					{
-						title: 'Wello PC 웹 개편: 6개 분야 통합검색 구축',
+						title: '6개 분야 통합검색 구축',
 						date: '2026.04',
 						details: [
 							{
 								title:
-									'PC에서도 600px 고정폭 화면이 표시됐고, 정책·동네소식·답례품 등 콘텐츠가 여러 메뉴에 흩어져 원하는 정보를 찾기 어려웠습니다.',
-								highlights: ['600px 고정폭 화면', '여러 메뉴에 흩어져'],
+									'정책·동네소식·답례품 등 콘텐츠가 여러 메뉴에 흩어져 있어 원하는 정보를 한 번에 찾기 어려웠습니다.',
+								highlights: ['콘텐츠가 여러 메뉴에 흩어져 있어'],
 							},
 							{
 								title:
@@ -69,8 +68,11 @@ export const CAREER_DESCRIPTION_CAREERS: DetailCareer[] = [
 							},
 							{
 								title:
-									'개편 전체 기준으로 GA4 전후 2주를 단순 비교했을 때 데스크톱 평균 참여 시간이 약 20% 증가했습니다.',
-								highlights: ['데스크톱 평균 참여 시간이 약 20% 증가'],
+									'메뉴마다 따로 찾던 6개 분야 콘텐츠를 통합검색 한 화면으로 모았습니다. 개편 전체 기준 GA4 전후 2주 단순 비교에서 데스크톱 평균 참여 시간이 약 20% 증가했습니다.',
+								highlights: [
+									'6개 분야 콘텐츠를 통합검색 한 화면으로 모았습니다',
+									'데스크톱 평균 참여 시간이 약 20% 증가',
+								],
 							},
 						],
 					},
@@ -80,13 +82,20 @@ export const CAREER_DESCRIPTION_CAREERS: DetailCareer[] = [
 						details: [
 							{
 								title:
-									'외부 납부 후 확인 버튼을 누르지 않고 나가면 완료가 바로 반영되지 않았습니다. 기부됐는지 모른 채 다시 기부하는 일이 생겨, 중복 기부 관련 CS가 반복됐습니다.',
-								highlights: ['완료가 바로 반영되지 않았습니다', '중복 기부 관련 CS가 반복'],
+									'고향사랑기부는 신청 후 외부 지로 화면으로 이동해 납부를 마치는 구조였습니다. 결제 후 지로 화면의 확인 버튼을 누르지 않고 이탈하면 완료가 바로 반영되지 않아, 기부 여부를 모른 채 다시 기부하는 중복 기부 CS가 반복됐습니다.',
+								highlights: [
+									'외부 지로 화면으로 이동해 납부를 마치는 구조',
+									'완료가 바로 반영되지 않아',
+									'중복 기부 CS가 반복',
+								],
 							},
 							{
 								title:
-									'이동 전 저장한 납부 번호로 복귀 시 완료 여부를 조회했습니다. 재기부 시에는 미완료 기부의 처리 요청이 끝난 뒤 최신 완료 이력을 조회해, 지자체·금액·일시를 보여 주며 계속할지 고르게 했습니다.',
-								highlights: ['복귀 시 완료 여부를 조회', '미완료 기부의 처리 요청이 끝난 뒤 최신 완료 이력을 조회'],
+									'외부로 이동하기 직전 저장한 납부 번호로, 확인 버튼 없이 돌아와도 복귀 시점에 서버로 완료 여부를 조회했습니다. 재기부 시에는 미완료 기부의 처리 요청이 끝난 뒤 최신 완료 이력을 조회해, 지자체·금액·일시를 보여 주며 계속할지 고르게 했습니다.',
+								highlights: [
+									'확인 버튼 없이 돌아와도 복귀 시점에 서버로 완료 여부를 조회',
+									'미완료 기부의 처리 요청이 끝난 뒤 최신 완료 이력을 조회',
+								],
 							},
 							{
 								title: '중복 기부 관련 CS 재문의가 약 70% 줄었습니다(CS 담당자 전언).',
@@ -288,52 +297,6 @@ export const CAREER_DESCRIPTION_CAREERS: DetailCareer[] = [
 					},
 				],
 			},
-		],
-	},
-];
-
-/** 10월 이력서의 대외활동 항목. 활동 내용과 링크를 그대로 싣는다. */
-export const CAREER_DESCRIPTION_ACTIVITIES: Activity[] = [
-	{
-		title: '항해플러스 프론트엔드 6기',
-		organization: '',
-		period: '2025.07 ~ 2025.09',
-		items: [
-			'바닐라 JS로 Virtual DOM(JSX 파싱·diff)과 React 훅·메모이제이션을 직접 구현하고, Express 기반 SSR/SSG를 구현하며 프레임워크 내부 동작을 학습했습니다.',
-			'TDD 기반 단위·통합 테스트(Vitest + RTL + MSW)와 성능 프로파일링을 반복해 훈련했고, 최종 주차 성능 최적화 과제에서 BP(Best Practice)로 선정됐습니다.',
-		],
-	},
-	{
-		title: '오픈소스 컨트리뷰션 아카데미',
-		organization: '과학기술정보통신부',
-		period: '2023.07 ~ 2024.01',
-		items: [
-			{
-				text: '드롭다운 컴포넌트 함수형 전환, 워크플로우 목록 툴바 UI 개선, Cron Workflow 실행 이력 노출 등 3개 PR을 머지했습니다.',
-				links: [
-					{
-						title: '#11901',
-						url: 'https://github.com/argoproj/argo-workflows/pull/11901',
-					},
-					{
-						title: '#11444',
-						url: 'https://github.com/argoproj/argo-workflows/pull/11444',
-					},
-					{
-						title: '#11811',
-						url: 'https://github.com/argoproj/argo-workflows/pull/11811',
-					},
-				],
-			},
-			'멘티 활동 결과로 과학기술정보통신부 장관상 대상을 수상했습니다.',
-		],
-	},
-	{
-		title: '멋쟁이사자처럼 프론트엔드 스쿨 3기',
-		organization: '멋쟁이사자처럼',
-		period: '2022.08 ~ 2023.01',
-		items: [
-			'Dawn With Me 4인 팀을 이끌며 프로젝트 구조를 설계하고 게시판 CRUD·프로필·인증 라우팅을 구현했습니다. 별도 회고조의 조장을 맡아 매주 회고 모임을 운영했습니다.',
 		],
 	},
 ];

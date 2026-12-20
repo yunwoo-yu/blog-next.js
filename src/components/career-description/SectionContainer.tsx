@@ -12,7 +12,7 @@ export default function SectionContainer({ title, titleClassName = '', aside, ch
 		<section className="[&_strong]:font-bold">
 			{title && (
 				<div
-					className={`mb-6 mt-16 flex items-center gap-3 after:order-1 after:h-px after:flex-1 after:bg-gray-300 dark:after:bg-gray-600 print:mb-4 print:mt-8 print:after:!bg-gray-300 ${titleClassName}`}>
+					className={`mb-6 mt-16 flex items-center gap-3 after:order-1 after:h-px after:flex-1 after:bg-gray-300 dark:after:bg-gray-600 print:mb-3 print:mt-6 print:after:!bg-gray-300 ${titleClassName}`}>
 					<h3 className="text-xl font-bold text-gray-950 dark:text-gray-50 print:text-lg print:!text-gray-950">
 						{title}
 					</h3>

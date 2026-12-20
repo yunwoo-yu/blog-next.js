@@ -39,7 +39,7 @@ it('/resume 자기소개는 소개 문단 뒤에 일하는 방식을 행동 제�
 	});
 });
 
-it('/resume/career 는 10월 경력기술서 원문의 모든 프로젝트를 문제·기여·결과로 렌더한다', () => {
+it('/resume/career 는 10월 경력기술서 원문의 회사 프로젝트를 문제·기여·결과로 렌더한다', () => {
 	const { container } = render(<CareerDescriptionPage />);
 
 	expect(screen.getByTestId('document-label')).toHaveTextContent('경력기술서');
@@ -60,6 +60,8 @@ it('/resume/career 는 10월 경력기술서 원문의 모든 프로젝트를 �
 			}
 		}
 	}
+	// 경력기술서는 회사 경력만 싣고, 이력서에 있는 대외활동은 넣지 않는다.
+	expect(screen.queryByRole('heading', { name: '대외활동' })).toBeNull();
 	// 원문의 빈 줄은 문단으로 나뉘어 그대로 노출되지 않는다.
 	expect(container.textContent).not.toContain('\n\n');
 	expect(screen.getByRole('link', { name: '이력서' })).toHaveAttribute('href', RESUME_PATH);

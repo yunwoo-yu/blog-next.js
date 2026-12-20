@@ -1,13 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import Activities from '@/components/career-description/Activities';
 import Careers from '@/components/career-description/Careers';
-import {
-	getCareerDescriptionActivities,
-	getCareerDescriptionCareers,
-	getTotalCareer,
-} from '@/components/career-description/data';
+import { getCareerDescriptionCareers, getTotalCareer } from '@/components/career-description/data';
 import ResumeHeader from '@/components/resume/ResumeHeader';
 import ResumeSheet from '@/components/resume/ResumeSheet';
 import { META_AUTHOR_NAME, PORTFOLIO_PATH, RESUME_PATH } from '@/constant';
@@ -17,7 +12,7 @@ export const metadata: Metadata = {
 	robots: { index: false, follow: false },
 };
 
-/** 경력기술서: 이력서의 프로젝트를 문제·기여·결과로 풀어 쓴다. 본문은 10월 이력서의 간결한 원문(career-content.ts)을 쓴다. */
+/** 경력기술서: 이력서의 회사 프로젝트를 문제·기여·결과로 풀어 쓴다. 본문은 10월 이력서의 간결한 원문(career-content.ts)을 쓴다. */
 export default function CareerDescriptionPage() {
 	return (
 		<div
@@ -34,9 +29,6 @@ export default function CareerDescriptionPage() {
 			<ResumeSheet>
 				<ResumeHeader documentTitle="프론트엔드 개발자 경력기술서" label="경력기술서" />
 				<Careers careers={getCareerDescriptionCareers()} totalCareer={getTotalCareer()} />
-				<div className="mt-16 print:mt-0">
-					<Activities activities={getCareerDescriptionActivities()} />
-				</div>
 			</ResumeSheet>
 		</div>
 	);
