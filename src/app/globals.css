@@ -101,6 +101,12 @@
     page: resume-doc;
   }
 
+  /* 경력기술서는 9개 핵심 프로젝트로 줄인 본문을 A4 4쪽에 맞춰야 해서 위아래 여백을 12mm로 조금 줄인다.
+     이력서(resume-doc)의 여백은 그대로 둔다. */
+  [data-career-description] [data-resume-sheet] {
+    page: career-doc;
+  }
+
   :root,
   .dark {
     --background: 0 0% 100%;
@@ -135,6 +141,11 @@
   @page resume-doc {
     size: A4;
     margin: 14mm 12mm;
+  }
+
+  @page career-doc {
+    size: A4;
+    margin: 12mm;
   }
 
   /* 제목이 페이지 하단에 혼자 남는 것 방지 */

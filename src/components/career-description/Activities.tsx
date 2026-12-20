@@ -7,7 +7,7 @@ import SectionContainer from './SectionContainer';
 export default function Activities({ activities }: { activities: Activity[] }) {
 	return (
 		<SectionContainer title="대외활동">
-			<div className="flex flex-col gap-9 print:gap-6">
+			<div className="flex flex-col gap-9 print:gap-4">
 				{activities.map(activity => (
 					<article key={activity.title} className="print:break-inside-avoid">
 						<header className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 print:mb-0">
@@ -31,7 +31,7 @@ export default function Activities({ activities }: { activities: Activity[] }) {
 									return (
 										<li
 											key={index}
-											className="my-1.5 break-keep text-pretty text-sm leading-7 text-gray-700 dark:text-gray-200 print:my-1 print:leading-7 print:!text-gray-800">
+											className="my-1.5 break-keep text-pretty text-sm leading-7 text-gray-700 dark:text-gray-200 print:my-0.5 print:leading-[1.5625rem] print:!text-gray-800">
 											{renderRichText(text, [], links)}
 										</li>
 									);
