@@ -24,14 +24,14 @@ const body = 'text-gray-800 dark:text-gray-100 print:!text-gray-900';
  * 인쇄에서는 긴 문단이 쪽 사이에서 나뉘되 한 줄만 따로 남지 않게 한다(orphans·widows).
  */
 const paragraph =
-	'break-keep text-pretty print:[orphans:2] print:[widows:2] text-sm leading-7 text-gray-800 dark:text-gray-100 print:leading-6 print:!text-gray-800';
+	'break-keep text-pretty print:[orphans:2] print:[widows:2] text-sm leading-8 text-gray-800 dark:text-gray-100 print:leading-7 print:!text-gray-800';
 
 /** 원문의 빈 줄(\n\n)을 문단으로 나눈다. 링크는 마지막 문단 끝에만 붙인다. */
 function DetailText({ detail }: { detail: Project['details'][number] }) {
 	const paragraphs = detail.title.split(/\n{2,}/);
 
 	return (
-		<div className="space-y-2 print:space-y-1">
+		<div className="space-y-3 print:space-y-2">
 			{paragraphs.map((text, index) => (
 				<p key={text} className={paragraph}>
 					{renderRichText(text, detail.highlights, index === paragraphs.length - 1 ? detail.links : [])}
@@ -54,7 +54,7 @@ interface CareersProps {
 export default function Careers({ careers, totalCareer }: CareersProps) {
 	return (
 		<SectionContainer title="경력" aside={totalCareer && `총 ${totalCareer}`}>
-			<div className="flex flex-col gap-8 border-l border-gray-300 pl-6 dark:border-gray-600 print:ml-2 print:gap-6 print:border-gray-300">
+			<div className="flex flex-col gap-10 border-l border-gray-300 pl-6 dark:border-gray-600 print:ml-2 print:gap-8 print:border-gray-300">
 				{careers.map(career => {
 					const { text, duration, isOngoing } = getCareerPeriod(career);
 
@@ -78,11 +78,11 @@ export default function Careers({ careers, totalCareer }: CareersProps) {
 								</p>
 							</header>
 
-							<p className={`mt-3 break-keep text-pretty text-sm leading-7 print:mt-2 print:leading-6 ${body}`}>
+							<p className={`mt-4 break-keep text-pretty text-sm leading-8 print:mt-3 print:leading-7 ${body}`}>
 								{career.description}
 							</p>
 
-							<p data-testid="career-tech-stack" className={`mt-1 text-xs ${muted}`}>
+							<p data-testid="career-tech-stack" className={`mt-2 text-xs print:mt-1.5 ${muted}`}>
 								{career.techStack.map((stack, index) => (
 									<span key={stack}>
 										{index > 0 && ' ·\u00A0'}
@@ -91,10 +91,10 @@ export default function Careers({ careers, totalCareer }: CareersProps) {
 								))}
 							</p>
 
-							<div className="mt-6 flex flex-col gap-10 print:mt-2 print:gap-5">
+							<div className="mt-8 flex flex-col gap-12 print:mt-4 print:gap-8">
 								{sortServiceGroups(career.serviceGroups).map(group => (
 									<section key={group.service} className="print:break-inside-auto">
-										<header className="mb-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-b border-gray-300/70 pb-2 print:mb-2 print:break-after-avoid print:!border-gray-200 dark:border-slate-700">
+										<header className="mb-5 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-b border-gray-300/70 pb-2.5 print:mb-3 print:pb-2 print:break-after-avoid print:!border-gray-200 dark:border-slate-700">
 											<h5 className="text-base font-bold text-gray-950 dark:text-gray-50 print:!text-gray-950">
 												{group.service}
 											</h5>
@@ -116,8 +116,8 @@ export default function Careers({ careers, totalCareer }: CareersProps) {
 											{group.projects.map(project => (
 												<article
 													key={project.title}
-													className="py-6 first:pt-0 last:pb-0 print:break-inside-auto print:py-2">
-													<header className="mb-3 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 print:mb-2 print:break-after-avoid">
+													className="py-8 first:pt-0 last:pb-0 print:break-inside-auto print:py-3">
+													<header className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 print:mb-3 print:break-after-avoid">
 														<h6 className="break-keep text-pretty text-base font-bold leading-7 text-gray-950 dark:text-gray-50 print:leading-6 print:!text-gray-950">
 															{project.title}
 														</h6>
@@ -126,12 +126,12 @@ export default function Careers({ careers, totalCareer }: CareersProps) {
 														)}
 													</header>
 
-													<dl className="space-y-3 print:space-y-1.5">
+													<dl className="space-y-4 print:space-y-2.5">
 														{project.details.map((detail, index) => (
 															<div
 																key={PROJECT_DETAIL_LABELS[index] ?? index}
 																className="grid grid-cols-[40px_1fr] gap-3 sm:grid-cols-[48px_1fr] sm:gap-4 print:grid-cols-[34px_1fr] print:gap-3">
-																<dt className="text-xs font-bold leading-7 text-violet-700 print:leading-6 print:!text-violet-700 dark:text-violet-300">
+																<dt className="text-xs font-bold leading-8 text-violet-700 print:leading-7 print:!text-violet-700 dark:text-violet-300">
 																	{PROJECT_DETAIL_LABELS[index] ?? '상세'}
 																</dt>
 																<dd>
