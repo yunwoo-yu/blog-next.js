@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 
 /** 최신 이력서. 프로젝트별 문제·기여·결과는 경력기술서(/resume/career)와 포트폴리오(/portfolio)에 있다. */
 export default function ResumePage() {
-	return <ResumeDocument integrated={process.env.NODE_ENV === 'development'} />;
+	return <ResumeDocument integrated />;
 }

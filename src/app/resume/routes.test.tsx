@@ -15,15 +15,25 @@ import ResumePage, { metadata as resumeMetadata } from './page';
 it('/resume 은 최신 이력서를 렌더하고 포트폴리오·경력기술서로 연결한다', () => {
 	const { container } = render(<ResumePage />);
 
-	// 자기소개는 제목 없이 시작하고, 일하는 방식·기술 스택은 작은 소제목, 경력·프로젝트·학력·대외활동은 섹션 제목을 둔다.
+	// 자기소개는 제목 없이 시작하고, 경력·기술 스택·학력·대외활동은 섹션 제목을 둔다. 프로젝트는 경력 안에 회사별로 붙어 따로 섹션이 없다.
 	expect(screen.queryByRole('heading', { name: '자기소개' })).toBeNull();
 	expect(screen.getByRole('heading', { name: '기술 스택' })).toBeInTheDocument();
 	expect(screen.getByRole('heading', { name: /^경력/ })).toBeInTheDocument();
-	expect(screen.getByRole('heading', { name: '프로젝트' })).toBeInTheDocument();
+	expect(screen.queryByRole('heading', { name: '프로젝트' })).toBeNull();
 	expect(screen.getByRole('heading', { name: '학력' })).toBeInTheDocument();
 	expect(screen.getByRole('heading', { name: '대외활동' })).toBeInTheDocument();
 	expect(container.querySelector(`a[href="${PORTFOLIO_PATH}"]`)).not.toBeNull();
 	expect(screen.getByRole('link', { name: '경력기술서' })).toHaveAttribute('href', CAREER_DESCRIPTION_PATH);
+});
+
+it('/resume 은 환경과 관계없이 통합 레이아웃(경력 → 기술 스택)으로 렌더한다', () => {
+	render(<ResumePage />);
+
+	const headings = screen.getAllByRole('heading').map(heading => heading.textContent ?? '');
+	const careerIndex = headings.findIndex(text => text.startsWith('경력'));
+	const skillIndex = headings.indexOf('기술 스택');
+	expect(careerIndex).toBeGreaterThan(-1);
+	expect(careerIndex).toBeLessThan(skillIndex);
 });
 
 it('/resume 자기소개는 소개 문단 뒤에 일하는 방식을 행동 제목과 설명으로 보여 준다', () => {
