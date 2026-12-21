@@ -7,7 +7,7 @@ import {
 	REVERSE_INFINITE_SCROLL_POST_URL,
 	WWW_BASE_URL,
 } from '@/constant';
-import RESUME, { formatMonths, getCareerMonths, getSkills } from '@/constant/resume';
+import RESUME, { getSkills, getTotalCareerDuration } from '@/constant/resume';
 import { PORTFOLIO_CASES, type PortfolioCase } from './cases';
 import { getPortfolioExperience } from './overview';
 import { getStory, getVisibleStory, type SequenceDiagram } from './stories';
@@ -106,9 +106,8 @@ export const getPrintFeatured = () => PRINT_FEATURED.map(entry => ({ ...entry, i
 
 export const getPrintOthers = () => PRINT_OTHERS.map(entry => ({ ...entry, item: findCase(entry.slug) }));
 
-/** 전체 경력 기간. 예: "2년 7개월". */
-export const getTotalCareerDuration = () =>
-	formatMonths(RESUME.careers.reduce((sum, career) => sum + getCareerMonths(career), 0));
+/** 전체 경력 기간. 예: "2년 7개월". 이력서 경력 전체의 합이다. */
+export { getTotalCareerDuration };
 
 /** 문장 단위로 나눈다. 마침표 뒤 공백에서 끊으므로 "2026.03" 같은 숫자 속 점은 끊지 않는다. */
 export const splitSentences = (text: string) =>

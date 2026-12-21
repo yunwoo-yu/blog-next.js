@@ -114,6 +114,14 @@ export const getCareerMonths = (career: CareerPeriodTarget) => {
 	return (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
 };
 
+/** 모든 경력의 개월 수를 더한 총 경력. 경력 사이의 공백은 세지 않는다. 기본값은 이력서 경력이다. */
+export const getTotalCareerMonths = (careers: CareerPeriodTarget[] = RESUME.careers) =>
+	careers.reduce((sum, career) => sum + getCareerMonths(career), 0);
+
+/** 모든 경력의 기간을 합친 총 경력 기간. 예: "2년 7개월". 기본값은 이력서 경력이다. */
+export const getTotalCareerDuration = (careers: CareerPeriodTarget[] = RESUME.careers) =>
+	formatMonths(getTotalCareerMonths(careers));
+
 /** 한 회사의 프로젝트(서비스) 수, 업무(프로젝트 안의 항목) 수, 서비스별 업무 수. 서비스는 projects 배열 순서(최신순)를 따른다. */
 export const getOrganizationSummary = (projects: ServiceProject[], organization: string) => {
 	const services = projects

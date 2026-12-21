@@ -1,6 +1,7 @@
 import RESUME, {
 	type Careers,
 	compareRecent,
+	formatMonths,
 	getCareerMonths,
 	getCareerPeriod,
 	getOrganizationItems,
@@ -8,6 +9,8 @@ import RESUME, {
 	getProjectRange,
 	getServicePeriod,
 	getSkills,
+	getTotalCareerDuration,
+	getTotalCareerMonths,
 } from './resume';
 
 const createCareer = (overrides: Partial<Careers> = {}): Careers => ({
@@ -128,6 +131,23 @@ describe('경력 요약 helper', () => {
 	it('기간이 없는 경력은 0개월로 센다', () => {
 		expect(getCareerMonths(createCareer())).toBe(0);
 		expect(getCareerMonths(createCareer({ period: '2023.01 ~ 2023.06' }))).toBe(0);
+	});
+
+	it('모든 경력의 개월 수를 더한 총 경력과 기간 문자열을 만든다', () => {
+		const careers = [
+			createCareer({ startDate: '2023.08', endDate: '2025.08' }),
+			createCareer({ startDate: '2025.11', endDate: '2026.06' }),
+		];
+
+		expect(getTotalCareerMonths(careers)).toBe(31);
+		expect(getTotalCareerDuration(careers)).toBe('2년 7개월');
+	});
+
+	it('경력을 넘기지 않으면 이력서 경력 전체의 합을 쓴다', () => {
+		const months = RESUME.careers.reduce((sum, career) => sum + getCareerMonths(career), 0);
+
+		expect(getTotalCareerMonths()).toBe(months);
+		expect(getTotalCareerDuration()).toBe(formatMonths(months));
 	});
 
 	it('회사별 프로젝트 수와 서비스별 개수를 센다', () => {

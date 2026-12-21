@@ -1,4 +1,4 @@
-import RESUME, { type ServiceProject } from '@/constant/resume';
+import RESUME, { type ProjectItem, type ServiceProject } from '@/constant/resume';
 
 import { renderRichText } from './highlight';
 import ResumeContainer from './ResumeContainer';
@@ -24,7 +24,7 @@ export default function Projects() {
 							<h4 className="rounded-t-[7px] border-b border-slate-300 bg-slate-100 px-4 py-2.5 text-sm font-bold text-slate-800 sm:px-5 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 print:rounded-none print:!border-slate-300 print:!bg-white print:px-0 print:py-1 print:!text-slate-950 print:break-after-avoid">
 								{career.organization}
 							</h4>
-							<ProjectServices projects={projects} />
+							<StandaloneServiceList projects={projects} />
 						</section>
 					);
 				})}
@@ -33,71 +33,62 @@ export default function Projects() {
 	);
 }
 
-export function ProjectServices({
-	projects,
-	integrated = false,
-}: {
-	projects: ServiceProject[];
-	integrated?: boolean;
-}) {
+/** 단독 프로젝트 섹션: 회사 카드 안에 서비스를 구분선으로 나열하고 불릿 목록으로 한 일을 적는다. */
+export function StandaloneServiceList({ projects }: { projects: ServiceProject[] }) {
 	return (
-		<div
-			className={
-				integrated
-					? 'mt-5 divide-y divide-gray-300 dark:divide-gray-600 print:mt-3 print:!divide-gray-300'
-					: 'divide-y divide-slate-200 px-4 sm:px-5 dark:divide-slate-700 print:divide-slate-200 print:px-0'
-			}>
+		<div className="divide-y divide-slate-200 px-4 sm:px-5 dark:divide-slate-700 print:divide-slate-200 print:px-0">
 			{projects.map(project => (
-				<section
-					key={project.service}
-					// 항목이 적은 서비스는 인쇄에서 쪽 중간에 갈리지 않게 해, 다음 쪽이 서비스 제목 없이 시작하지 않게 한다.
-					className={
-						integrated
-							? `py-4 first:pt-0 last:pb-0 print:py-2 ${project.items.length <= 2 ? 'print:break-inside-avoid' : ''}`
-							: 'py-4 sm:py-5 print:py-2'
-					}>
-					{integrated ? (
-						<ServiceTitle project={project} />
-					) : (
-						<header className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 break-keep print:break-after-avoid">
-							<h5
-								className={
-									integrated
-										? 'text-sm font-medium text-violet-700 dark:text-violet-300 print:!text-violet-700'
-										: `text-base ${heading}`
-								}>
-								{project.service}
-							</h5>
-							{project.serviceDescription && (
-								<p className={`${integrated ? 'text-xs leading-5' : 'text-sm leading-6'} ${muted}`}>
-									{!integrated && '· '}
-									{project.serviceDescription}
-								</p>
-							)}
-						</header>
-					)}
-
-					<ul
-						role={integrated ? 'list' : undefined}
-						className={
-							integrated
-								? 'mt-2 space-y-3 print:mt-1 print:space-y-1.5'
-								: 'mt-3 list-disc space-y-3 pl-5 marker:text-gray-400 print:mt-2 print:space-y-2.5'
-						}>
+				<section key={project.service} className="py-4 sm:py-5 print:py-2">
+					<header className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 break-keep print:break-after-avoid">
+						<h5 className={`text-base ${heading}`}>{project.service}</h5>
+						{project.serviceDescription && (
+							<p className={`text-sm leading-6 ${muted}`}>· {project.serviceDescription}</p>
+						)}
+					</header>
+					<ul className="mt-3 list-disc space-y-3 pl-5 marker:text-gray-400 print:mt-2 print:space-y-2.5">
 						{project.items.map(item => (
-							<li
-								key={item.title}
-								data-testid="work-item"
-								className={`break-keep text-sm leading-7 print:break-inside-avoid print:leading-6 ${body}`}>
-								{/* 소제목을 본문 위 한 줄에 따로 세워, 본문의 굵은 성과 구절과 섞이지 않고 항목 시작점이 보이게 한다. */}
-								<strong className={`block ${heading}`}>{item.heading}</strong>
-								<span className="block text-pretty">{renderRichText(item.summary, item.highlights, item.links)}</span>
-							</li>
+							<WorkItem key={item.title} item={item} />
 						))}
 					</ul>
 				</section>
 			))}
 		</div>
+	);
+}
+
+/** 통합 레이아웃의 서비스 목록: 경력 아래에 서비스 제목과 항목을 구분선으로 잇는다. */
+export function IntegratedServiceList({ projects }: { projects: ServiceProject[] }) {
+	return (
+		<div className="mt-5 divide-y divide-gray-300 dark:divide-gray-600 print:mt-3 print:!divide-gray-300">
+			{projects.map(project => (
+				<section
+					key={project.service}
+					// 항목이 적은 서비스는 인쇄에서 쪽 중간에 갈리지 않게 해, 다음 쪽이 서비스 제목 없이 시작하지 않게 한다.
+					className={`py-4 first:pt-0 last:pb-0 print:py-2 ${project.items.length <= 2 ? 'print:break-inside-avoid' : ''}`}>
+					<ServiceTitle project={project} />
+					{/* Safari VoiceOver는 목록 장식이 없으면 목록 의미를 잃어 통합 레이아웃에는 role을 명시한다. */}
+					{/* biome-ignore lint/a11y/noRedundantRoles: 기존 접근성 속성 유지 */}
+					<ul role="list" className="mt-2 space-y-3 print:mt-1 print:space-y-1.5">
+						{project.items.map(item => (
+							<WorkItem key={item.title} item={item} />
+						))}
+					</ul>
+				</section>
+			))}
+		</div>
+	);
+}
+
+/** 프로젝트 항목 한 건: 굵은 소제목 아래에 요약과 링크를 둔다. */
+function WorkItem({ item }: { item: ProjectItem }) {
+	return (
+		<li
+			data-testid="work-item"
+			className={`break-keep text-sm leading-7 print:break-inside-avoid print:leading-6 ${body}`}>
+			{/* 소제목을 본문 위 한 줄에 따로 세워, 본문의 굵은 성과 구절과 섞이지 않고 항목 시작점이 보이게 한다. */}
+			<strong className={`block ${heading}`}>{item.heading}</strong>
+			<span className="block text-pretty">{renderRichText(item.summary, item.highlights, item.links)}</span>
+		</li>
 	);
 }
 

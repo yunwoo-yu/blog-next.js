@@ -1,4 +1,4 @@
-import RESUME, { formatMonths, getCareerMonths } from '@/constant/resume';
+import RESUME, { getTotalCareerDuration } from '@/constant/resume';
 import type { DetailCareer } from '@/portfolio/career-detail';
 
 import { CAREER_DESCRIPTION_CAREERS } from './career-content';
@@ -14,5 +14,4 @@ export const getCareerDescriptionCareers = (): DetailCareer[] =>
 	}));
 
 /** 모든 경력의 개월 수를 더한 총 경력. 경력 사이의 공백은 세지 않는다. */
-export const getTotalCareer = () =>
-	formatMonths(RESUME.careers.reduce((sum, career) => sum + getCareerMonths(career), 0));
+export const getTotalCareer = () => getTotalCareerDuration(RESUME.careers);
