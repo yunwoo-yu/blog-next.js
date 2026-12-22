@@ -99,12 +99,6 @@ const PrintCover = () => {
 							</span>
 						</li>
 					))}
-					<li data-toc-item data-toc-others className={TOC_ITEM_CLASS}>
-						<span className={TOC_NUM_CLASS} aria-hidden="true" />
-						<span className="min-w-0 flex-1 text-[10.5pt] font-bold text-print-ink">
-							그 밖의 작업 {getPrintOthers().length}건
-						</span>
-					</li>
 					<li data-toc-item data-toc-project className={TOC_ITEM_CLASS}>
 						<span className={TOC_NUM_CLASS} aria-hidden="true" />
 						<span className="min-w-0 flex-1">
@@ -112,6 +106,12 @@ const PrintCover = () => {
 							<span className="block text-[9pt] text-print-ink-3">
 								{SPACECRAFT_CASE.organization} · {SPACECRAFT_CASE.service} · {SPACECRAFT_CASE.period} · 시스템 구조
 							</span>
+						</span>
+					</li>
+					<li data-toc-item data-toc-others className={TOC_ITEM_CLASS}>
+						<span className={TOC_NUM_CLASS} aria-hidden="true" />
+						<span className="min-w-0 flex-1 text-[10.5pt] font-bold text-print-ink">
+							그 밖의 작업 {getPrintOthers().length}건
 						</span>
 					</li>
 				</ol>

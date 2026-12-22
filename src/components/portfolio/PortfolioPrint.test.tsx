@@ -73,13 +73,13 @@ describe('/portfolio/print', () => {
 		expect(style.textContent).toContain(JSON.stringify(PRINT_FOOTER_LABEL));
 	});
 
-	it('표지·대표 사례·그 밖의 작업·개인 프로젝트·시스템 구조 순서로 인쇄한다', () => {
+	it('표지·대표 사례·개인 프로젝트·시스템 구조·마무리 순서로 인쇄한다', () => {
 		const { container } = render(<PortfolioPrintPage />);
 		const pages = Array.from(container.querySelectorAll<HTMLElement>('[data-print-page]')).map(
 			el => el.dataset.printPage,
 		);
 
-		expect(pages).toEqual(['cover', ...PRINT_FEATURED_SLUGS.map(() => 'case'), 'others', 'case', 'spacecraft-system']);
+		expect(pages).toEqual(['cover', ...PRINT_FEATURED_SLUGS.map(() => 'case'), 'case', 'spacecraft-system', 'others']);
 		expect(
 			Array.from(container.querySelectorAll<HTMLElement>('[data-print-case]')).map(el => el.dataset.printCase),
 		).toEqual([...PRINT_FEATURED_SLUGS, SPACECRAFT_CASE.slug]);
@@ -131,7 +131,7 @@ describe('/portfolio/print', () => {
 		}
 	});
 
-	it('표지 목차는 대표 사례 5개 + 그 밖의 작업 + 개인 프로젝트이고, 흐름에 따라 바뀌는 쪽 번호는 싣지 않는다', () => {
+	it('표지 목차는 대표 사례 5개 + 개인 프로젝트 + 그 밖의 작업이고, 흐름에 따라 바뀌는 쪽 번호는 싣지 않는다', () => {
 		const { container } = render(<PortfolioPrintPage />);
 		const toc = Array.from(pageOf(container, 'cover').querySelectorAll<HTMLElement>('[data-toc-item]'));
 		const featured = getPrintFeatured();
@@ -142,9 +142,9 @@ describe('/portfolio/print', () => {
 				`${index + 1}${entry.item.title}${entry.item.organization} · ${entry.item.period}`,
 			);
 		}
-		expect(toc[featured.length].textContent).toContain(`그 밖의 작업 ${getPrintOthers().length}건`);
-		expect(toc[featured.length + 1].textContent).toContain(SPACECRAFT_CASE.title);
-		expect(toc[featured.length + 1].textContent).toContain('개인 프로젝트');
+		expect(toc[featured.length].textContent).toContain(SPACECRAFT_CASE.title);
+		expect(toc[featured.length].textContent).toContain('개인 프로젝트');
+		expect(toc[featured.length + 1].textContent).toContain(`그 밖의 작업 ${getPrintOthers().length}건`);
 		expect(pageOf(container, 'cover').querySelector('[data-toc-page]')).toBeNull();
 		expect(pageOf(container, 'cover').textContent).toContain(PRINT_PORTFOLIO_URL);
 	});

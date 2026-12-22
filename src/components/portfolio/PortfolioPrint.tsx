@@ -27,7 +27,7 @@ const PRINT_ROOT_CLASS = cn(
 	'[&_p]:[line-height:inherit] [&_p]:[orphans:3] [&_p]:[widows:3]',
 );
 
-/** 한 번에 PDF 로 저장하는 인쇄용 문서: 표지 → 대표 사례(각각 새 쪽에서 시작) → 그 밖의 작업 → 개인 프로젝트(마지막 쪽). */
+/** 한 번에 PDF 로 저장하는 인쇄용 문서: 표지 → 대표 사례(각각 새 쪽에서 시작) → 개인 프로젝트 → 마무리(일하는 방식·그 밖의 작업·연락처). */
 const PortfolioPrint = () => {
 	const spacecraft = getPrintSpacecraft();
 
@@ -45,7 +45,6 @@ const PortfolioPrint = () => {
 			{getPrintFeatured().map(({ item, ...entry }, index) => (
 				<PrintCase key={item.slug} item={item} entry={entry} index={index} />
 			))}
-			<PrintOthers />
 			<PrintCase
 				item={spacecraft.item}
 				entry={spacecraft.entry}
@@ -69,6 +68,7 @@ const PortfolioPrint = () => {
 					<SpacecraftDiagrams />
 				</div>
 			</PrintSheet>
+			<PrintOthers />
 		</div>
 	);
 };
