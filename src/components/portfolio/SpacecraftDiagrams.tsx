@@ -1,162 +1,129 @@
-import type { ReactNode } from 'react';
+import { cn } from '@/utils/utils';
 
-type IconName = 'pages' | 'browser' | 'functions' | 'gemini' | 'oauth' | 'd1';
+import SpacecraftArchitecture, { ArchIcon, type ArchIconName } from './SpacecraftArchitecture';
 
-/** 인프라 노드 위에 얹는 인라인 SVG 아이콘. 외부 파일이나 네트워크 요청 없이 24격자 한 벌로 그린다. */
-const NODE_ICONS: Record<IconName, ReactNode> = {
-	pages: (
-		<>
-			<path d="M7 18h10a4 4 0 0 0 .8-7.92 5.5 5.5 0 0 0-10.6-1.2A4 4 0 0 0 7 18Z" />
-			<path d="M12 15.5v-4.2" />
-			<path d="m9.9 13.4 2.1-2.1 2.1 2.1" />
-		</>
-	),
-	browser: (
-		<>
-			<rect x="3" y="4.5" width="18" height="15" rx="2" />
-			<path d="M3 9h18" />
-			<path d="M6.2 6.8h.01" />
-			<path d="M8.7 6.8h.01" />
-		</>
-	),
-	functions: <path d="M13 2.5 5.2 13.2h5.6L10 21.5l8.8-11.6h-5.6L13 2.5Z" />,
-	gemini: (
-		<>
-			<path d="M11 2.5c.5 4.4 3 6.9 7.5 7.5-4.5.6-7 3.1-7.5 7.5-.5-4.4-3-6.9-7.5-7.5 4.5-.6 7-3.1 7.5-7.5Z" />
-			<path d="M18.8 15.5c.2 1.5 1 2.3 2.5 2.5-1.5.2-2.3 1-2.5 2.5-.2-1.5-1-2.3-2.5-2.5 1.5-.2 2.3-1 2.5-2.5Z" />
-		</>
-	),
-	oauth: (
-		<>
-			<rect x="5" y="10.5" width="14" height="10.5" rx="2" />
-			<path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7" />
-			<path d="M12 14.8v2.4" />
-		</>
-	),
-	d1: (
-		<>
-			<ellipse cx="12" cy="5.8" rx="7" ry="2.8" />
-			<path d="M5 5.8v6.2c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V5.8" />
-			<path d="M5 12v6.2c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V12" />
-		</>
-	),
-};
+/** 9쪽 맨 위, 처음 보는 사람이 이 쪽을 10초에 이해하도록 돕는 한 줄. */
+export const SPACECRAFT_DIAGRAM_LEAD = '한 줄 요청이 3D 배치와 견적서로 바뀌기까지의 사용자 흐름과 시스템 구조입니다.';
 
-const NodeIcon = ({ name }: { name: IconName }) => (
-	<span
-		aria-hidden="true"
-		className="inline-flex h-[24px] w-[24px] flex-none items-center justify-center rounded-[6px] bg-pf-blue-50 text-pf-blue-700 print:rounded-[1.5mm]">
-		<svg
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth={1.8}
-			strokeLinecap="round"
-			strokeLinejoin="round"
-			focusable="false"
-			className="h-[18px] w-[18px]">
-			{NODE_ICONS[name]}
-		</svg>
-	</span>
-);
+export const SPACECRAFT_FLOW_TITLE = '한 줄 입력이 견적서가 되기까지';
+export const SPACECRAFT_ARCHITECTURE_TITLE = '시스템 아키텍처';
 
-const CONNECTIONS: readonly { action: string; service: string; detail: string; icon: IconName }[] = [
-	{ action: '자연어 구조화 요청', service: 'Gemini API', detail: '치수·가구·예산을 구조화', icon: 'gemini' },
+interface FlowStep {
+	icon: ArchIconName;
+	title: string;
+	/** 처음 보는 사람이 바로 떠올릴 수 있는 입력 예시. */
+	example?: string;
+	detail: string;
+}
+
+/** 사용자가 화면에서 겪는 순서대로 적은 4단계. 개발 용어보다 눈앞의 장면을 먼저 쓴다. */
+export const SPACECRAFT_FLOW: readonly FlowStep[] = [
 	{
-		action: '소셜 로그인',
-		service: 'Google · 카카오 OAuth',
-		detail: '로그인에 필요한 사용자 정보 확인',
-		icon: 'oauth',
+		icon: 'chat',
+		title: '한 줄로 요청',
+		example: '“8m×6m 팝업, 쇼케이스 4개, 예산 500만”',
+		detail: 'AI가 크기·가구·예산을 읽고, 안 되면 기본 해석기로 바로 넘깁니다.',
 	},
-	{ action: '프로젝트 저장·조회', service: 'Cloudflare D1', detail: '계정별 공간과 배치 저장', icon: 'd1' },
+	{
+		icon: 'shield',
+		title: '자동 배치·안전 체크',
+		detail: '벽·가구 충돌과 문 여는 반경, 통로 폭(1.2m)을 먼저 검사해 막히면 경고와 대안을 띄웁니다.',
+	},
+	{
+		icon: 'move',
+		title: '3D로 직접 옮기기',
+		detail: '마우스로 가구를 끌거나 치수를 바꾸면 부딪힘 여부와 예상 비용이 실시간으로 바뀝니다.',
+	},
+	{
+		icon: 'share',
+		title: '견적서·링크 공유',
+		detail: '품목별 A4 가견적서 출력, 3D 화면 저장, URL 하나로 팀·시공업체와 바로 공유합니다.',
+	},
 ];
 
-const FLOW = [
-	{ title: '입력 해석', detail: '치수·가구·예산을 읽고, Gemini를 쓸 수 없으면 브라우저 파서로 해석합니다.' },
-	{ title: '배치 생성', detail: '가구를 놓을 후보를 만들고 경계·충돌·출입문 여유와 통로 폭을 검사합니다.' },
-	{ title: '3D 확인·편집', detail: '통로 폭이 부족하면 경고를 표시하고, 가구를 옮긴 뒤 배치를 다시 검사합니다.' },
-	{ title: '가견적·공유', detail: '품목과 면적으로 비용을 계산하고, 배치를 공유하거나 A4 가견적서로 출력합니다.' },
-] as const;
-
-const SERVICE_CLASS =
-	'w-full rounded-lg border border-pf-line bg-pf-gray-50 px-3 py-2.5 text-center print:rounded-[2mm] print:px-[3mm] print:py-[3.5mm]';
-
-const ServiceNode = ({ name, detail, icon }: { name: string; detail: string; icon: IconName }) => (
-	<div className={SERVICE_CLASS}>
-		<span className="flex items-center justify-center gap-1.5">
-			<NodeIcon name={icon} />
-			<strong className="font-bold text-pf-gray-900">{name}</strong>
-		</span>
-		<span className="mt-0.5 block text-[0.91em] text-pf-gray-700">{detail}</span>
-	</div>
+/** 카드 사이 화살표 배지. 작은 화면에서는 카드 아래(↓), 4열이 되는 화면·인쇄에서는 카드 오른쪽(→)에 둔다. */
+const STEP_LINK_CLASS = cn(
+	'absolute left-1/2 flex size-7 -translate-x-1/2 items-center justify-center rounded-full border border-pf-blue-100 bg-white text-pf-blue-700',
+	'-bottom-[1.375rem] rotate-90',
+	'sm:bottom-auto sm:left-auto sm:right-[-1.25rem] sm:top-1/2 sm:translate-x-0 sm:-translate-y-1/2 sm:rotate-0',
+	'print:bottom-auto print:left-auto print:right-[-3.95mm] print:top-1/2 print:size-[4.4mm] print:translate-x-0 print:-translate-y-1/2 print:rotate-0 print:border-[0.5pt]',
 );
 
-const DownArrow = ({ label }: { label: string }) => (
-	<div className="flex flex-col items-center py-1 text-center text-[0.85em] font-medium text-pf-gray-700 print:py-[3mm]">
-		<span aria-hidden="true" className="font-bold leading-tight text-pf-blue-700">
-			↓
-		</span>
-		<span>{label}</span>
-	</div>
-);
-
+/**
+ * SpaceCraft 사례의 두 도식. 처음 보는 독자가 읽기 쉬운 순서로
+ * ① 사용자가 겪는 4단계(쉬운 설명) → ② 이를 받쳐 주는 시스템 아키텍처(기술 구조) 를 싣는다.
+ */
 const SpacecraftDiagrams = () => (
-	<div className="space-y-10 text-[15px] leading-[1.5] print:space-y-[12mm] print:text-[10pt]">
-		<section aria-labelledby="spacecraft-infrastructure">
-			<h3 id="spacecraft-infrastructure" className="text-lg font-bold text-pf-gray-900 print:text-[12pt]">
-				인프라 구조
-			</h3>
-			<div className="mt-3 break-inside-avoid rounded-xl border border-pf-line p-3 print:rounded-none print:p-[5.5mm]">
-				<div className="mx-auto max-w-[360px]">
-					<ServiceNode name="Cloudflare Pages" detail="Vite로 빌드한 웹 앱 배포" icon="pages" />
-					<DownArrow label="정적 앱 제공" />
-					<ServiceNode name="브라우저" detail="React · Three.js · 배치와 검증·가견적 계산" icon="browser" />
-					<DownArrow label="AI 해석·인증·저장 API 요청" />
-					<ServiceNode
-						name="Cloudflare Pages Functions"
-						detail="외부 서비스 호출과 계정별 공간 관리"
-						icon="functions"
-					/>
-				</div>
-				<ul
-					aria-label="Pages Functions 연결 대상"
-					className="relative mt-3 grid gap-x-2 gap-y-3 before:absolute before:-top-3 before:left-1/2 before:hidden before:h-3 before:border-l before:border-pf-line after:absolute after:inset-x-[16.67%] after:top-0 after:hidden after:border-t after:border-pf-line sm:grid-cols-3 sm:before:block sm:after:block print:grid-cols-3 print:before:block print:after:block">
-					{CONNECTIONS.map(({ action, service, detail, icon }) => (
-						<li key={service} className="flex min-w-0 flex-col">
-							<DownArrow label={action} />
-							<div className="flex flex-1">
-								<ServiceNode name={service} detail={detail} icon={icon} />
-							</div>
-						</li>
-					))}
-				</ul>
-			</div>
-		</section>
+	<div className="space-y-10 text-[15px] leading-[1.5] text-pf-gray-800 print:space-y-[6mm] print:text-[10pt]">
+		<p data-print-lead className="max-w-[156mm] text-pf-gray-700 print:max-w-none print:text-[9.6pt]">
+			{SPACECRAFT_DIAGRAM_LEAD}
+		</p>
 
-		<section aria-labelledby="spacecraft-implementation">
-			<h3 id="spacecraft-implementation" className="text-lg font-bold text-pf-gray-900 print:text-[12pt]">
-				입력부터 배치·가견적까지
+		<section aria-labelledby="spacecraft-flow">
+			<h3 id="spacecraft-flow" className="text-lg font-bold text-pf-gray-900 print:text-[12pt]">
+				{SPACECRAFT_FLOW_TITLE}
 			</h3>
-			<ol className="mt-3 grid break-inside-avoid list-none gap-5 sm:grid-cols-4 print:grid-cols-4 print:gap-[5mm]">
-				{FLOW.map(({ title, detail }, index) => (
+			<ol className="mt-3 grid list-none gap-4 sm:grid-cols-4 sm:gap-3 print:mt-[3mm] print:grid-cols-4 print:gap-[3.5mm]">
+				{SPACECRAFT_FLOW.map(({ icon, title, example, detail }, index) => (
 					<li
 						key={title}
-						className="relative min-w-0 rounded-lg border border-pf-line bg-pf-gray-50 px-3 py-2.5 print:rounded-[2mm] print:px-[2.5mm] print:py-[2.5mm]">
-						<p className="font-bold text-pf-gray-900">
-							<span className="mr-1.5 tabular-nums text-pf-blue-700">{index + 1}.</span>
-							{title}
-						</p>
-						<p className="mt-1 text-[0.91em] text-pf-gray-700">{detail}</p>
-						{index < FLOW.length - 1 && (
+						data-flow-step={index + 1}
+						className="relative flex min-w-0 flex-col break-inside-avoid rounded-xl border border-pf-line bg-pf-gray-50 px-3.5 pb-3.5 pt-3 print:rounded-[2mm] print:px-[3mm] print:pb-[3mm] print:pt-[2.8mm]">
+						<div className="flex items-center gap-1.5">
 							<span
 								aria-hidden="true"
-								className="absolute -bottom-5 left-1/2 -translate-x-1/2 rotate-90 font-bold text-pf-blue-700 sm:-right-[1.05rem] sm:bottom-auto sm:left-auto sm:top-1/2 sm:translate-x-0 sm:-translate-y-1/2 sm:rotate-0 print:-right-[4.5mm] print:bottom-auto print:left-auto print:top-1/2 print:translate-x-0 print:-translate-y-1/2 print:rotate-0">
-								→
+								className="inline-flex size-[22px] flex-none items-center justify-center rounded-full bg-pf-blue-700 text-[12.5px] font-bold leading-none text-white print:size-[4.4mm] print:text-[8.2pt]">
+								{index + 1}
+							</span>
+							<h4 className="min-h-[2.6em] min-w-0 flex-1 break-keep text-[15.5px] font-bold leading-[1.3] tracking-[-0.01em] text-pf-gray-900 print:text-[9.6pt]">
+								{title}
+							</h4>
+							<ArchIcon
+								name={icon}
+								className="size-[18px] flex-none text-pf-blue-700 print:size-[4.6mm]"
+								strokeWidth={1.9}
+							/>
+						</div>
+						{example && (
+							<p className="mt-2.5 break-keep rounded-md border border-pf-blue-100 bg-white px-2 py-1.5 text-[12.5px] font-semibold leading-[1.45] text-pf-blue-800 print:mt-[2mm] print:rounded-[1.2mm] print:px-[1.8mm] print:py-[1.4mm] print:text-[8.4pt]">
+								{example}
+							</p>
+						)}
+						<p
+							className={cn(
+								'break-keep text-[13px] leading-[1.55] text-pf-gray-700 print:text-[8.4pt] print:leading-[1.5]',
+								example ? 'mt-2 print:mt-[1.6mm]' : 'mt-2.5 print:mt-[2.2mm]',
+							)}>
+							{detail}
+						</p>
+						{index < SPACECRAFT_FLOW.length - 1 && (
+							<span aria-hidden="true" className={STEP_LINK_CLASS}>
+								<ArchIcon name="chevron" className="size-4 print:size-[2.6mm]" strokeWidth={2.4} />
 							</span>
 						)}
 					</li>
 				))}
 			</ol>
+		</section>
+
+		<section aria-labelledby="spacecraft-architecture">
+			<h3 id="spacecraft-architecture" className="text-lg font-bold text-pf-gray-900 print:text-[12pt]">
+				{SPACECRAFT_ARCHITECTURE_TITLE}
+			</h3>
+			<figure className="mt-3 break-inside-avoid rounded-xl border border-pf-line p-3 print:mt-[2.5mm] print:rounded-none print:p-[4mm]">
+				<div className="overflow-x-auto print:overflow-visible">
+					<div className="min-w-[640px] print:min-w-0">
+						<SpacecraftArchitecture />
+					</div>
+				</div>
+				<p className="mt-1.5 text-[12.5px] text-pf-gray-600 sm:hidden print:hidden">
+					좌우로 밀어서 전체 구조를 볼 수 있습니다.
+				</p>
+				<figcaption className="mt-2 text-[12.5px] leading-[1.45] text-pf-gray-600 print:mt-[2mm] print:text-[8pt] print:text-print-ink-3">
+					점선 영역은 코드가 실행되는 곳(브라우저 · Cloudflare · 외부 서비스)이고, 화살표의 꼬리표는 실제 통신
+					방식입니다.
+				</figcaption>
+			</figure>
 		</section>
 	</div>
 );

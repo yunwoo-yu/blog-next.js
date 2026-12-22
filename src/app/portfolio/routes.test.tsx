@@ -3,9 +3,10 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { render, screen } from '@testing-library/react';
-
+import { SPACECRAFT_ARCHITECTURE_TITLE, SPACECRAFT_FLOW_TITLE } from '@/components/portfolio/SpacecraftDiagrams';
 import { PORTFOLIO_CASES } from '@/portfolio/cases';
 import { SPACECRAFT_CASE } from '@/portfolio/spacecraft';
+
 import robots from '../robots';
 import sitemap from '../sitemap';
 import CasePage, { dynamicParams, generateMetadata, generateStaticParams } from './[slug]/page';
@@ -105,8 +106,8 @@ describe('/portfolio/spacecraft', () => {
 		expect(screen.getByRole('heading', { level: 1, name: SPACECRAFT_CASE.title })).toBeInTheDocument();
 		expect(screen.getByRole('heading', { name: '왜 만들었나' })).toBeInTheDocument();
 		expect(screen.getByRole('heading', { name: '어떻게 쓰나' })).toBeInTheDocument();
-		expect(screen.getByRole('heading', { name: '인프라 구조' })).toBeInTheDocument();
-		expect(screen.getByRole('heading', { name: '입력부터 배치·가견적까지' })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: SPACECRAFT_FLOW_TITLE })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: SPACECRAFT_ARCHITECTURE_TITLE })).toBeInTheDocument();
 		expect(container.querySelector('figure[data-service-screen]')).not.toBeNull();
 		expect(screen.getByRole('link', { name: '공개 데모' })).toHaveAttribute('href', 'https://baronote.net/app');
 		expect(container.querySelector('ins.adsbygoogle')).toBeNull();

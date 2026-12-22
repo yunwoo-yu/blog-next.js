@@ -39,6 +39,12 @@ import {
 
 import PortfolioTopBar from './PortfolioTopBar';
 import PrintButton from './PrintButton';
+import {
+	SPACECRAFT_ARCHITECTURE_TITLE,
+	SPACECRAFT_DIAGRAM_LEAD,
+	SPACECRAFT_FLOW,
+	SPACECRAFT_FLOW_TITLE,
+} from './SpacecraftDiagrams';
 
 const pageOf = (container: HTMLElement, kind: string, slug?: string) =>
 	(slug
@@ -349,29 +355,74 @@ describe('/portfolio/print', () => {
 			expect(page.textContent).toContain(SPACECRAFT_STACK.join(' · '));
 		});
 
-		it('시스템 구조를 새 쪽에서 시작하고 인프라 연결과 구현 흐름을 보여 준다', () => {
+		it('시스템 구조 쪽은 리드 한 줄 아래에 사용자 흐름 4단계와 시스템 아키텍처를 차례로 보여 준다', () => {
 			const { container } = render(<PortfolioPrintPage />);
 			const page = container.querySelector<HTMLElement>('[data-print-page="spacecraft-system"]')!;
 
 			expect(page.className).toContain('print:break-before-page');
-			expect(within(page).getByRole('heading', { name: '인프라 구조' })).toBeInTheDocument();
-			expect(within(page).getByRole('heading', { name: '입력부터 배치·가견적까지' })).toBeInTheDocument();
-			expect(within(page).getByText('Cloudflare Pages Functions')).toBeInTheDocument();
-			expect(within(page).getByText('Cloudflare D1')).toBeInTheDocument();
+			const lead = page.querySelector<HTMLElement>('[data-print-lead]');
+			expect(lead?.textContent).toBe(SPACECRAFT_DIAGRAM_LEAD);
+			const flowTitle = within(page).getByRole('heading', { name: SPACECRAFT_FLOW_TITLE });
+			const architectureTitle = within(page).getByRole('heading', { name: SPACECRAFT_ARCHITECTURE_TITLE });
+
+			expect(lead!.compareDocumentPosition(flowTitle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+			expect(flowTitle.compareDocumentPosition(architectureTitle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+			// 사용자 흐름 4단계는 번호·제목·설명 순서대로 나오고, 첫 카드에는 입력 예시가 있다.
+			const steps = Array.from(page.querySelectorAll<HTMLElement>('[data-flow-step]'));
+			expect(steps.map(step => step.dataset.flowStep)).toEqual(['1', '2', '3', '4']);
+			for (const [index, step] of SPACECRAFT_FLOW.entries()) {
+				expect(steps[index].textContent).toContain(String(index + 1));
+				expect(steps[index].textContent).toContain(step.title);
+				expect(steps[index].textContent).toContain(step.detail);
+			}
+			expect(steps[0].textContent).toContain(SPACECRAFT_FLOW[0].example!);
 		});
 
-		it('인프라 노드 여섯 곳에 인라인 SVG 아이콘을 두고 외부 이미지를 쓰지 않는다', () => {
+		it('시스템 아키텍처는 세 경계 영역과 실제 프로토콜 화살표를 인라인 SVG 하나로 그린다', () => {
 			const { container } = render(<PortfolioPrintPage />);
 			const page = container.querySelector<HTMLElement>('[data-print-page="spacecraft-system"]')!;
-			const icons = page.querySelectorAll('svg[viewBox="0 0 24 24"]');
+			const diagram = page.querySelector<HTMLElement>('svg[viewBox="0 0 1000 800"]')!;
 
-			expect(icons).toHaveLength(6);
+			expect(diagram).not.toBeNull();
+			expect(diagram.getAttribute('role')).toBe('img');
+			expect(diagram.querySelector('title')?.textContent).toBeTruthy();
+			for (const label of [
+				'Client',
+				'Edge / Hosting',
+				'External Services',
+				'User',
+				'Natural Language UI',
+				'Local Fallback Parser',
+				'Placement & BFS Engine',
+				'Three.js 3D & Quote',
+				'Cloudflare Pages',
+				'Cloudflare Pages Functions',
+				'Cloudflare D1',
+				'Gemini API',
+				'Google · Kakao OAuth',
+				'GA4 · CF Web Analytics',
+				'REST / JSON',
+				'Cookie',
+				'OAuth 2.0',
+				'SQL',
+				'Beacon',
+			]) {
+				expect(within(diagram).getByText(label), label).toBeInTheDocument();
+			}
+			expect(within(diagram).getAllByText('HTTPS')).toHaveLength(2);
+			// 외부 이미지·외부 URL·필터 없이 도형과 글자만으로 그린다.
+			expect(diagram.querySelector('image')).toBeNull();
+			expect(diagram.querySelector('use[href^="http"]')).toBeNull();
+			expect(diagram.querySelector('[filter]')).toBeNull();
+			expect(page.querySelector('img')).toBeNull();
+			// 노드·모듈 아이콘은 모두 24격자 인라인 SVG 다(영역 3 + 사용자 1 + Client 4 + Cloudflare 3 + 외부 3).
+			const icons = diagram.querySelectorAll('svg[viewBox="0 0 24 24"]');
+			expect(icons).toHaveLength(14);
 			for (const icon of icons) {
 				expect(icon.getAttribute('focusable')).toBe('false');
-				expect(icon.closest('[aria-hidden="true"]')).not.toBeNull();
-				expect(icon.querySelector('image, use[href^="http"]')).toBeNull();
+				expect(icon.getAttribute('aria-hidden')).toBe('true');
 			}
-			expect(page.querySelector('img')).toBeNull();
 		});
 
 		it('인쇄용 서비스 소개가 한 줄 요약 80자 상한을 지킨다', () => {
