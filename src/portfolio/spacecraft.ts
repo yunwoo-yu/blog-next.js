@@ -104,7 +104,7 @@ export const SPACECRAFT_STORY: CaseStory = {
 	],
 	troubles: SPACECRAFT_TROUBLES,
 	checks: [
-		'수치는 2026-12-23 기준 확인값: GA4 28일 활성 37·조회 187·이벤트 474, Cloudflare Web Analytics LCP 836ms·INP 72ms·CLS 0.00',
+		'수치는 2026-12-23 기준 확인값: GA4 출시 3일(2026-12-20~12-22) 누적 활성 37·조회 187·이벤트 474(28일 조회 범위에 실제 데이터가 사흘치뿐), Cloudflare Web Analytics LCP 836ms·INP 72ms·CLS 0.00',
 		'다른 도구와의 비교나 우위 주장은 넣지 않았다',
 	],
 };
@@ -138,7 +138,7 @@ export const SPACECRAFT_CASE: PortfolioCase = {
 		{
 			id: 'result',
 			label: '결과',
-			text: '최근 28일 활성 사용자 37명, 조회 187, 이벤트 474를 기록했습니다(GA4, 2026-12-23 기준). Cloudflare 측정 LCP 836ms·INP 72ms·CLS 0.00으로 Core Web Vitals 세 지표 모두 좋음 구간입니다(Cloudflare Web Analytics, 2026-12-23 기준).',
+			text: '출시 3일 누적 활성 사용자 37명, 조회 187, 이벤트 474를 기록했습니다. (GA4, 2026.12.20~12.22 기준) Cloudflare 측정 LCP 836ms·INP 72ms·CLS 0.00으로 Core Web Vitals 세 지표 모두 좋음 구간입니다. (Cloudflare Web Analytics, 2026.12.23 기준).',
 			highlights: ['활성 사용자 37명, 조회 187, 이벤트 474', 'Core Web Vitals 세 지표 모두 좋음 구간'],
 			links: [],
 		},
