@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { renderRichText } from '@/components/resume/highlight';
 import type { CaseStage, PortfolioCase } from '@/portfolio/cases';
 import { getExampleScreen } from '@/portfolio/examples';
@@ -22,6 +24,8 @@ interface PrintCaseProps {
 	printScreen?: ServiceScreen;
 	/** 서비스 화면을 전체 너비로 싣고 결과는 아래에 배치한다. */
 	fullWidthScreen?: boolean;
+	/** 결과 아래에 덧붙이는 요약 블록(예: 개인 프로젝트의 주요 지표·기술 스택). */
+	afterResult?: ReactNode;
 }
 
 /** "문제"·"해결"·"결과" 본문. 이력서 원문의 강조 문구는 굵게 그린다. */
@@ -37,7 +41,15 @@ const StageText = ({ text, highlights, links }: { text: string; highlights: stri
  * 사례 한 건. 새 쪽에서 시작해 내용만큼 이어진다(쪽 수를 고정하지 않는다).
  * 순서: 머리·한 줄 요약 → 문제 → 해결 → 구현 포인트(도식) → 예시 화면·결과. 블록마다 쪽 사이에서 잘리지 않게 한다.
  */
-const PrintCase = ({ item, entry, index, troubles: givenTroubles, printScreen, fullWidthScreen }: PrintCaseProps) => {
+const PrintCase = ({
+	item,
+	entry,
+	index,
+	troubles: givenTroubles,
+	printScreen,
+	fullWidthScreen,
+	afterResult,
+}: PrintCaseProps) => {
 	const number = index === null ? null : String(index + 1).padStart(2, '0');
 	const problem = item.stages.find(stage => stage.id === 'problem');
 	const solution = item.stages.find(stage => stage.id === 'contribution');
@@ -128,6 +140,7 @@ const PrintCase = ({ item, entry, index, troubles: givenTroubles, printScreen, f
 						</PrintBlock>
 					)}
 				</div>
+				{afterResult}
 			</PrintSheet>
 		</article>
 	);

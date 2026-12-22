@@ -5,9 +5,11 @@ import { PORTFOLIO_CASES } from './cases';
 import { PRINT_LIMITS, splitSentences } from './print';
 import {
 	SPACECRAFT_CASE,
+	SPACECRAFT_METRICS,
 	SPACECRAFT_ONE_LINE,
 	SPACECRAFT_PRINT_SCREEN,
 	SPACECRAFT_SCREEN,
+	SPACECRAFT_STACK,
 	SPACECRAFT_STORY,
 	SPACECRAFT_TROUBLES,
 } from './spacecraft';
@@ -36,6 +38,8 @@ const spacecraftTexts = () => [
 		trouble.fix,
 		...(trouble.diagram?.steps.map(step => step.label) ?? []),
 	]),
+	...SPACECRAFT_METRICS.flatMap(metric => [metric.label, metric.value, metric.note]),
+	...SPACECRAFT_STACK,
 ];
 
 describe('개인 프로젝트 SpaceCraft 사례', () => {
@@ -166,6 +170,15 @@ describe('개인 프로젝트 SpaceCraft 사례', () => {
 		// 인쇄용 크롭은 같은 화면을 105mm 칸 비율에 가깝게 잘라 낸 것이다.
 		expect(SPACECRAFT_PRINT_SCREEN.src).not.toBe(SPACECRAFT_SCREEN.src);
 		expect(SPACECRAFT_PRINT_SCREEN.width / SPACECRAFT_PRINT_SCREEN.height).toBeGreaterThan(2);
+	});
+
+	it('인쇄 지표는 실제 측정값만 싣고 결과 문단의 수치와 맞는다', () => {
+		expect(SPACECRAFT_METRICS.map(metric => metric.value)).toEqual(['37명', '187 / 474', 'LCP 836ms']);
+		expect(SPACECRAFT_METRICS[0].note).toBe('2026.12.20~12.22 · GA4');
+		expect(SPACECRAFT_METRICS[2].note).toBe('INP 72ms · CLS 0.00 · CF');
+		expect(SPACECRAFT_STACK.join(' · ')).toBe(
+			'React 19 · TypeScript · Three.js · Vite · Zustand · Tailwind · Cloudflare Pages / Functions / D1 · Gemini API',
+		);
 	});
 
 	it('결과에 이용 수치의 출처와 공개 데모 링크를 담는다', () => {

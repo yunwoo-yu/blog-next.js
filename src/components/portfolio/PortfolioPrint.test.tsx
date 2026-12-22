@@ -29,7 +29,13 @@ import {
 	PRINT_PORTFOLIO_URL,
 	PRINT_TITLE,
 } from '@/portfolio/print';
-import { SPACECRAFT_CASE, SPACECRAFT_ONE_LINE, SPACECRAFT_PRINT_SCREEN } from '@/portfolio/spacecraft';
+import {
+	SPACECRAFT_CASE,
+	SPACECRAFT_METRICS,
+	SPACECRAFT_ONE_LINE,
+	SPACECRAFT_PRINT_SCREEN,
+	SPACECRAFT_STACK,
+} from '@/portfolio/spacecraft';
 
 import PortfolioTopBar from './PortfolioTopBar';
 import PrintButton from './PrintButton';
@@ -326,6 +332,23 @@ describe('/portfolio/print', () => {
 			expect(figure.compareDocumentPosition(result) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		});
 
+		it('결과 아래에 주요 지표 3칸과 기술 스택 한 줄을 싣는다', () => {
+			const { container } = render(<PortfolioPrintPage />);
+			const page = pageOf(container, 'case', SPACECRAFT_CASE.slug);
+			const metrics = within(page).getByRole('list', { name: '주요 지표' });
+			const items = within(metrics).getAllByRole('listitem');
+
+			expect(items).toHaveLength(SPACECRAFT_METRICS.length);
+			for (const [index, metric] of SPACECRAFT_METRICS.entries()) {
+				expect(items[index].textContent).toContain(metric.label);
+				expect(items[index].textContent).toContain(metric.value);
+				expect(items[index].textContent).toContain(metric.note);
+			}
+			const result = within(page).getByRole('heading', { level: 3, name: '결과' }).closest('section') as HTMLElement;
+			expect(result.compareDocumentPosition(metrics) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+			expect(page.textContent).toContain(SPACECRAFT_STACK.join(' · '));
+		});
+
 		it('시스템 구조를 새 쪽에서 시작하고 인프라 연결과 구현 흐름을 보여 준다', () => {
 			const { container } = render(<PortfolioPrintPage />);
 			const page = container.querySelector<HTMLElement>('[data-print-page="spacecraft-system"]')!;
@@ -335,6 +358,20 @@ describe('/portfolio/print', () => {
 			expect(within(page).getByRole('heading', { name: '입력부터 배치·가견적까지' })).toBeInTheDocument();
 			expect(within(page).getByText('Cloudflare Pages Functions')).toBeInTheDocument();
 			expect(within(page).getByText('Cloudflare D1')).toBeInTheDocument();
+		});
+
+		it('인프라 노드 여섯 곳에 인라인 SVG 아이콘을 두고 외부 이미지를 쓰지 않는다', () => {
+			const { container } = render(<PortfolioPrintPage />);
+			const page = container.querySelector<HTMLElement>('[data-print-page="spacecraft-system"]')!;
+			const icons = page.querySelectorAll('svg[viewBox="0 0 24 24"]');
+
+			expect(icons).toHaveLength(6);
+			for (const icon of icons) {
+				expect(icon.getAttribute('focusable')).toBe('false');
+				expect(icon.closest('[aria-hidden="true"]')).not.toBeNull();
+				expect(icon.querySelector('image, use[href^="http"]')).toBeNull();
+			}
+			expect(page.querySelector('img')).toBeNull();
 		});
 
 		it('인쇄용 서비스 소개가 한 줄 요약 80자 상한을 지킨다', () => {

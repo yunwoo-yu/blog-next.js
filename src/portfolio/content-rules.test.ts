@@ -7,7 +7,13 @@ import { EXHIBITS } from './exhibits';
 import { WORK_METHOD } from './method';
 import { PORTFOLIO_KEY_RESULTS } from './overview';
 import { PRINT_FEATURED, PRINT_IDENTITY_CLAIM, PRINT_OTHERS, splitSentences } from './print';
-import { SPACECRAFT_CASE, SPACECRAFT_ONE_LINE, SPACECRAFT_STORY } from './spacecraft';
+import {
+	SPACECRAFT_CASE,
+	SPACECRAFT_METRICS,
+	SPACECRAFT_ONE_LINE,
+	SPACECRAFT_STACK,
+	SPACECRAFT_STORY,
+} from './spacecraft';
 import { getVisibleStory, STORIES } from './stories';
 
 /** 개인 프로젝트 사례의 공개 문구. 이력서 파생 사례와 같은 규칙으로 검사한다. */
@@ -17,6 +23,8 @@ const spacecraftTexts = () => [
 	...SPACECRAFT_CASE.keywords,
 	...SPACECRAFT_CASE.stages.map(stage => stage.text),
 	SPACECRAFT_ONE_LINE,
+	...SPACECRAFT_METRICS.flatMap(metric => [metric.label, metric.value, metric.note]),
+	...SPACECRAFT_STACK,
 	...SPACECRAFT_STORY.decisions.flatMap(decision => [
 		decision.question,
 		...decision.options.flatMap(option => [option.label, option.name, option.reason]),

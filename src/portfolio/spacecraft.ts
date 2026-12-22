@@ -35,6 +35,31 @@ export const SPACECRAFT_PRINT_SCREEN: ServiceScreen = {
 	caption: 'baronote.net/app 공개 시뮬레이터',
 };
 
+/** 인쇄 사례의 결과 아래에 싣는 주요 지표. 공개 뒤 실제로 측정한 값만 둔다. */
+export interface SpacecraftMetric {
+	label: string;
+	value: string;
+	note: string;
+}
+
+export const SPACECRAFT_METRICS: SpacecraftMetric[] = [
+	{ label: '출시 3일 활성', value: '37명', note: '2026.12.20~12.22 · GA4' },
+	{ label: '조회 / 이벤트', value: '187 / 474', note: 'GA4 기준' },
+	{ label: '웹 성능 (CWV)', value: 'LCP 836ms', note: 'INP 72ms · CLS 0.00 · CF' },
+];
+
+/** 인쇄 사례의 기술 스택 한 줄. */
+export const SPACECRAFT_STACK = [
+	'React 19',
+	'TypeScript',
+	'Three.js',
+	'Vite',
+	'Zustand',
+	'Tailwind',
+	'Cloudflare Pages / Functions / D1',
+	'Gemini API',
+] as const;
+
 /** 자동 배치에서 충돌과 통로 폭을 처리하는 흐름. */
 export const SPACECRAFT_TROUBLES: Trouble[] = [
 	{

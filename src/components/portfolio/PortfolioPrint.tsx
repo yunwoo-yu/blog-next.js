@@ -11,6 +11,7 @@ import PrintOthers from './PrintOthers';
 import PrintPageStyle from './PrintPageStyle';
 import { PrintSheet } from './PrintParts';
 import SpacecraftDiagrams from './SpacecraftDiagrams';
+import SpacecraftPrintSummary from './SpacecraftPrintSummary';
 import { TEXT_LINK_CLASS } from './styles';
 import { Column } from './ui';
 
@@ -52,6 +53,7 @@ const PortfolioPrint = () => {
 				troubles={[]}
 				printScreen={spacecraft.printScreen}
 				fullWidthScreen
+				afterResult={<SpacecraftPrintSummary />}
 			/>
 			<PrintSheet
 				data-print-page="spacecraft-system"
