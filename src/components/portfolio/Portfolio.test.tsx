@@ -9,6 +9,7 @@ import { EXAMPLE_NOTICE, getExampleScreen } from '@/portfolio/examples';
 import { getExhibit, SERVICE_SCREEN_NOTICE } from '@/portfolio/exhibits';
 import { WORK_METHOD, WORK_METHOD_TITLE } from '@/portfolio/method';
 import { PORTFOLIO_KEY_RESULTS } from '@/portfolio/overview';
+import { SPACECRAFT_CASE, SPACECRAFT_SCREEN, SPACECRAFT_STORY } from '@/portfolio/spacecraft';
 import { STORIES } from '@/portfolio/stories';
 
 import CaseStudy from './CaseStudy';
@@ -82,6 +83,19 @@ describe('PortfolioOverview', () => {
 			expect(link).toHaveAttribute('href', buildCasePath(item.slug));
 			expect(link.textContent).toContain(item.service);
 		}
+	});
+
+	it('개인 프로젝트 목록은 회사 목록과 나눠 SpaceCraft 사례를 연결한다', () => {
+		render(<PortfolioOverview />);
+
+		const projects = document.getElementById('projects')!;
+		const header = within(projects).getByRole('heading', { level: 3, name: /^개인 프로젝트/ });
+		const link = within(projects).getByRole('link', { name: new RegExp(escapeRegExp(SPACECRAFT_CASE.title)) });
+
+		expect(header.textContent).toContain('1');
+		expect(header.id).toBe('projects-personal');
+		expect(link).toHaveAttribute('href', buildCasePath(SPACECRAFT_CASE.slug));
+		expect(link.textContent).toContain(SPACECRAFT_CASE.service);
 	});
 
 	it('경력과 활동(수상)을 목록으로 보여 준다', () => {
@@ -354,6 +368,21 @@ describe('CaseStudy', () => {
 			for (const draft of drafts) expect(container.textContent, `${story.slug}: ${draft}`).not.toContain(draft);
 			unmount();
 		}
+	});
+
+	it('직접 넘긴 화면·스토리로 SpaceCraft 사례의 해결 아래 화면과 판단·구현 포인트를 보여 준다', () => {
+		const { container } = render(
+			<CaseStudy item={SPACECRAFT_CASE} screen={SPACECRAFT_SCREEN} story={SPACECRAFT_STORY} />,
+		);
+
+		const contribution = container.querySelector('#contribution') as HTMLElement;
+		expect(within(contribution).getByRole('img', { name: SPACECRAFT_SCREEN.alt })).toBeInTheDocument();
+		expect(container.querySelector('#decisions')).not.toBeNull();
+		expect(within(container.querySelector('#troubles') as HTMLElement).getAllByTestId('trouble')).toHaveLength(
+			SPACECRAFT_STORY.troubles.length,
+		);
+		// 이력서 파생 사례가 아니므로 “다른 프로젝트” 이동 목록을 그리지 않는다.
+		expect(container.querySelector('nav[aria-labelledby="other-cases-title"]')).toBeNull();
 	});
 
 	it('퇴사 사유와 광고 슬롯을 렌더하지 않는다', () => {

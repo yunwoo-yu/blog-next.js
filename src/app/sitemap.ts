@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 
 import { BASE_URL, BLOG_POSTS_PATH, PORTFOLIO_PATH } from '@/constant';
 import { buildCasePath, PORTFOLIO_CASES } from '@/portfolio/cases';
+import { SPACECRAFT_CASE } from '@/portfolio/spacecraft';
 import { countTags, getAllPosts, getAllPostsPath, getCategoryList } from '@/utils/post-utils';
 
 const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
@@ -38,6 +39,12 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
 			changeFrequency: 'monthly' as const,
 			priority: 0.6,
 		})),
+		// 개인 프로젝트 사례도 공개 페이지라 넣는다.
+		{
+			url: `${BASE_URL}${buildCasePath(SPACECRAFT_CASE.slug)}`,
+			changeFrequency: 'monthly',
+			priority: 0.6,
+		},
 		...categoryData.categoryNameList.map(category => ({
 			url: `${BASE_URL}${BLOG_POSTS_PATH}/${category.label}`,
 			lastModified: latestPostDate,

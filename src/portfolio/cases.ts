@@ -12,6 +12,7 @@ export type CaseStageLabel = (typeof CASE_STAGE_LABELS)[number];
 export interface CaseStage {
 	id: 'problem' | 'contribution' | 'result';
 	label: CaseStageLabel;
+	heading?: string;
 	text: string;
 	highlights: string[];
 	links: ResumeLinkProps[];
@@ -35,13 +36,25 @@ interface PortfolioCaseSource {
 	resumeRef: ResumeRef;
 }
 
-export interface PortfolioCase extends PortfolioCaseSource {
+/** 화면과 인쇄가 함께 쓰는 사례의 공통 모양. 이력서에서 파생한 사례와 개인 프로젝트 사례가 같은 모양을 쓴다. */
+export interface PortfolioCase {
+	slug: string;
+	title: string;
+	/** 목록 카드와 메타 설명에 쓰는 한두 문장. */
+	summary: string;
+	/** 메타·검색에 쓰는 키워드. */
+	keywords: string[];
 	organization: string;
 	position: string;
 	service: string;
 	serviceDescription?: string;
 	period?: string;
 	stages: CaseStage[];
+}
+
+/** 이력서 원문에서 파생한 사례. 이력서 프로젝트를 가리키는 키(resumeRef)를 함께 가진다. */
+export interface ResumePortfolioCase extends PortfolioCase {
+	resumeRef: ResumeRef;
 }
 
 const STAGE_IDS: CaseStage['id'][] = ['problem', 'contribution', 'result'];
@@ -168,7 +181,7 @@ export const findResumeProject = ({ organization, service, project }: ResumeRef)
 	return { career, group, project: found };
 };
 
-const resolveCase = (source: PortfolioCaseSource): PortfolioCase => {
+const resolveCase = (source: PortfolioCaseSource): ResumePortfolioCase => {
 	const { career, group, project } = findResumeProject(source.resumeRef);
 
 	return {
@@ -208,7 +221,7 @@ const getCaseOrder = ({ resumeRef: { organization, service, project } }: Portfol
 	return careerIndex * 1000 + projectIndex;
 };
 
-export const PORTFOLIO_CASES: PortfolioCase[] = [...CASE_SOURCES]
+export const PORTFOLIO_CASES: ResumePortfolioCase[] = [...CASE_SOURCES]
 	.sort((a, b) => getPriorityRank(a) - getPriorityRank(b) || getCaseOrder(a) - getCaseOrder(b))
 	.map(resolveCase);
 

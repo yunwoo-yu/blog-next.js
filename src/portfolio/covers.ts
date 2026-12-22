@@ -25,6 +25,7 @@ export const CASE_COVERS: Record<string, CaseCoverStyle> = {
 	'ai-chatbot-cms': { icon: Bot, tone: VIOLET },
 	'swing-frontend': { icon: Boxes, tone: MINT },
 	'avatar-studio-performance': { icon: Gauge, tone: AMBER },
+	spacecraft: { icon: Boxes, tone: BLUE },
 };
 
 export const getCaseCover = (slug: string): CaseCoverStyle => CASE_COVERS[slug] ?? { icon: Layers, tone: SLATE };

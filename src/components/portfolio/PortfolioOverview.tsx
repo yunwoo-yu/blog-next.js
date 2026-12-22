@@ -8,6 +8,7 @@ import { buildCasePath, PORTFOLIO_CASES, type PortfolioCase } from '@/portfolio/
 import { getCaseCover } from '@/portfolio/covers';
 import { WORK_METHOD, WORK_METHOD_TITLE } from '@/portfolio/method';
 import { getPortfolioActivities, getPortfolioExperience, PORTFOLIO_KEY_RESULTS } from '@/portfolio/overview';
+import { SPACECRAFT_CASE } from '@/portfolio/spacecraft';
 import { cn } from '@/utils/utils';
 
 import CaseRow from './CaseRow';
@@ -20,21 +21,34 @@ const buttonBase = cn(
 	FOCUS_RING,
 );
 
+interface ProjectGroup {
+	id: string;
+	organization: string;
+	items: PortfolioCase[];
+}
+
 /** 경력 순서를 지키며 회사별로 묶는다. */
-const groupByOrganization = (cases: PortfolioCase[]) =>
-	cases.reduce<{ organization: string; items: PortfolioCase[] }[]>((groups, item) => {
+const groupByOrganization = (cases: PortfolioCase[]): ProjectGroup[] =>
+	cases.reduce<ProjectGroup[]>((groups, item) => {
 		const last = groups[groups.length - 1];
 
 		if (last?.organization === item.organization) last.items.push(item);
-		else groups.push({ organization: item.organization, items: [item] });
+		else groups.push({ id: `projects-${item.organization}`, organization: item.organization, items: [item] });
 
 		return groups;
 	}, []);
 
+/** 개인 프로젝트는 회사 경력과 쉬지 않고 맨 뒤에 따로 묶는다. */
+const PERSONAL_PROJECT_GROUP: ProjectGroup = {
+	id: 'projects-personal',
+	organization: SPACECRAFT_CASE.organization,
+	items: [SPACECRAFT_CASE],
+};
+
 const PortfolioOverview = () => {
 	const experience = getPortfolioExperience();
 	const activities = getPortfolioActivities();
-	const groups = groupByOrganization(PORTFOLIO_CASES);
+	const groups = [...groupByOrganization(PORTFOLIO_CASES), PERSONAL_PROJECT_GROUP];
 	const organizations = experience.map(career => career.organization).join('·');
 
 	return (
@@ -136,8 +150,8 @@ const PortfolioOverview = () => {
 					<SectionTitle id="projects-title">프로젝트</SectionTitle>
 					{groups.map(group => (
 						<div key={group.organization}>
-							<ListHeader id={`projects-${group.organization}`} title={group.organization} count={group.items.length} />
-							<ul aria-labelledby={`projects-${group.organization}`}>
+							<ListHeader id={group.id} title={group.organization} count={group.items.length} />
+							<ul aria-labelledby={group.id}>
 								{group.items.map(item => (
 									<CaseRow key={item.slug} item={item} />
 								))}

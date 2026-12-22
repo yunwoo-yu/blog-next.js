@@ -6,9 +6,9 @@ import { PORTFOLIO_PATH } from '@/constant';
 import { getAdjacentCases, type PortfolioCase } from '@/portfolio/cases';
 import { getCaseCover } from '@/portfolio/covers';
 import { getExampleScreen } from '@/portfolio/examples';
-import { getExhibit } from '@/portfolio/exhibits';
+import { getExhibit, type ServiceScreen } from '@/portfolio/exhibits';
 import { PORTFOLIO_KEY_RESULTS } from '@/portfolio/overview';
-import { getStory } from '@/portfolio/stories';
+import { type CaseStory as CaseStoryData, getStory } from '@/portfolio/stories';
 import { cn } from '@/utils/utils';
 
 import CaseCover from './CaseCover';
@@ -25,6 +25,9 @@ interface CaseStudyProps {
 	item: PortfolioCase;
 	/** 본문 뒤, 다른 사례 앞에 들어가는 보조 영역. */
 	children?: ReactNode;
+	/** 이 사례만의 공개 화면·스토리. 주지 않으면 slug 로 전시·스토리 데이터에서 찾는다. */
+	screen?: ServiceScreen;
+	story?: CaseStoryData;
 }
 
 /** 이력서 원문의 문제·기여·결과를 그대로 싣는 섹션 제목. id 는 예전에 공개한 앵커(#problem 등)를 유지한다. */
@@ -34,12 +37,12 @@ const STAGE_TITLES = {
 	result: '결과',
 } as const;
 
-const CaseStudy = ({ item, children }: CaseStudyProps) => {
+const CaseStudy = ({ item, children, screen: ownScreen, story: ownStory }: CaseStudyProps) => {
 	const { prev, next } = getAdjacentCases(item.slug);
 	const exhibit = getExhibit(item.slug);
-	const story = getStory(item.slug);
+	const story = ownStory ?? getStory(item.slug);
 	const example = getExampleScreen(item.slug);
-	const screen = exhibit?.detailScreen;
+	const screen = ownScreen ?? exhibit?.detailScreen;
 	const resultStage = item.stages.find(stage => stage.id === 'result');
 	const outcome = exhibit?.callouts.outcome.trim();
 	// 결과 섹션 본문에 callouts.outcome 문장이 이미 들어 있으면 한 번만 보여 주고, 아니면 결과 요약으로 본문 위에 덧붙인다.
@@ -76,7 +79,7 @@ const CaseStudy = ({ item, children }: CaseStudyProps) => {
 
 				{item.stages.map(stage => (
 					<section key={stage.id} id={stage.id} aria-labelledby={`${stage.id}-title`} className="mt-14 scroll-mt-6">
-						<SectionTitle id={`${stage.id}-title`}>{STAGE_TITLES[stage.id]}</SectionTitle>
+						<SectionTitle id={`${stage.id}-title`}>{stage.heading ?? STAGE_TITLES[stage.id]}</SectionTitle>
 						{stage.id === 'result' && outcomeIsExtra && (
 							<p className="mt-4 break-keep rounded-2xl bg-pf-blue-50 px-5 py-4 text-[17px] font-bold leading-[1.6] text-pf-blue-700">
 								{exhibit?.callouts.outcome}

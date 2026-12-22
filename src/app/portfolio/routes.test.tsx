@@ -3,13 +3,16 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { render, screen } from '@testing-library/react';
-
+import { SPACECRAFT_ARCHITECTURE_TITLE, SPACECRAFT_FLOW_TITLE } from '@/components/portfolio/SpacecraftDiagrams';
 import { PORTFOLIO_CASES } from '@/portfolio/cases';
+import { SPACECRAFT_CASE } from '@/portfolio/spacecraft';
+
 import robots from '../robots';
 import sitemap from '../sitemap';
 import CasePage, { dynamicParams, generateMetadata, generateStaticParams } from './[slug]/page';
 import PortfolioLayout from './layout';
 import PortfolioPage, { metadata } from './page';
+import SpacecraftCasePage, { metadata as spacecraftMetadata } from './spacecraft/page';
 
 const jsonLdOf = (container: HTMLElement) =>
 	Array.from(container.querySelectorAll('script[type="application/ld+json"]')).map(node =>
@@ -87,6 +90,30 @@ describe('/portfolio/[slug]', () => {
 	});
 });
 
+describe('/portfolio/spacecraft', () => {
+	it('개인 프로젝트 사례는 별도 정적 route 이고 이력서 파생 사례 목록에는 넣지 않는다', async () => {
+		expect(generateStaticParams()).not.toContainEqual({ slug: SPACECRAFT_CASE.slug });
+		expect(spacecraftMetadata.title).toBe(SPACECRAFT_CASE.title);
+		expect(spacecraftMetadata.description).toBe(SPACECRAFT_CASE.summary);
+		expect(spacecraftMetadata.alternates?.canonical).toBe('/portfolio/spacecraft');
+		expect(spacecraftMetadata.robots).toMatchObject({ index: true });
+	});
+
+	it('사례 페이지가 CreativeWork 와 BreadcrumbList JSON-LD, 제목, 공개 화면을 보여 준다', () => {
+		const { container } = render(<SpacecraftCasePage />);
+
+		expect(jsonLdOf(container).map(data => data['@type'])).toEqual(['CreativeWork', 'BreadcrumbList']);
+		expect(screen.getByRole('heading', { level: 1, name: SPACECRAFT_CASE.title })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: '왜 만들었나' })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: '어떻게 쓰나' })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: SPACECRAFT_FLOW_TITLE })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: SPACECRAFT_ARCHITECTURE_TITLE })).toBeInTheDocument();
+		expect(container.querySelector('figure[data-service-screen]')).not.toBeNull();
+		expect(screen.getByRole('link', { name: '공개 데모' })).toHaveAttribute('href', 'https://baronote.net/app');
+		expect(container.querySelector('ins.adsbygoogle')).toBeNull();
+	});
+});
+
 describe('공개 범위', () => {
 	afterEach(() => vi.unstubAllEnvs());
 
@@ -106,10 +133,13 @@ describe('sitemap / robots', () => {
 
 		expect(urls).toContain('https://ycow-dev.com/portfolio');
 		for (const item of PORTFOLIO_CASES) expect(urls).toContain(`https://ycow-dev.com/portfolio/${item.slug}`);
+		expect(urls).toContain(`https://ycow-dev.com/portfolio/${SPACECRAFT_CASE.slug}`);
 		expect(urls.some(url => url.includes('/resume'))).toBe(false);
 		expect(urls).not.toContain('https://ycow-dev.com/portfolio/ai-chatbot-ssr');
 		expect(urls).not.toContain('https://ycow-dev.com/portfolio/print');
-		expect(urls.filter(url => url.startsWith('https://ycow-dev.com/portfolio/'))).toHaveLength(9);
+		expect(urls.filter(url => url.startsWith('https://ycow-dev.com/portfolio/'))).toHaveLength(
+			PORTFOLIO_CASES.length + 1,
+		);
 	});
 
 	it('공개 포트폴리오의 크롤링을 허용한다', () => {

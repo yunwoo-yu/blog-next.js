@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import { PORTFOLIO_PATH } from '@/constant';
-import { getPrintFeatured } from '@/portfolio/print';
+import { getPrintFeatured, getPrintSpacecraft } from '@/portfolio/print';
 import { cn } from '@/utils/utils';
 
 import PrintButton from './PrintButton';
@@ -9,6 +9,9 @@ import PrintCase from './PrintCase';
 import PrintCover from './PrintCover';
 import PrintOthers from './PrintOthers';
 import PrintPageStyle from './PrintPageStyle';
+import { PrintSheet } from './PrintParts';
+import SpacecraftDiagrams from './SpacecraftDiagrams';
+import SpacecraftPrintSummary from './SpacecraftPrintSummary';
 import { TEXT_LINK_CLASS } from './styles';
 import { Column } from './ui';
 
@@ -24,23 +27,50 @@ const PRINT_ROOT_CLASS = cn(
 	'[&_p]:[line-height:inherit] [&_p]:[orphans:3] [&_p]:[widows:3]',
 );
 
-/** 한 번에 PDF 로 저장하는 인쇄용 문서: 표지 → 대표 사례(각각 새 쪽에서 시작) → 그 밖의 작업. */
-const PortfolioPrint = () => (
-	<div className={PRINT_ROOT_CLASS}>
-		<PrintPageStyle />
-		<Column className="flex flex-wrap items-center justify-between gap-3 py-4 print:hidden">
-			<Link href={PORTFOLIO_PATH} className={`${TEXT_LINK_CLASS} text-[15px]`}>
-				← 포트폴리오로
-			</Link>
-			<PrintButton />
-		</Column>
+/** 한 번에 PDF 로 저장하는 인쇄용 문서: 표지 → 대표 사례(각각 새 쪽에서 시작) → 개인 프로젝트 → 마무리(일하는 방식·그 밖의 작업·연락처). */
+const PortfolioPrint = () => {
+	const spacecraft = getPrintSpacecraft();
 
-		<PrintCover />
-		{getPrintFeatured().map(({ item, ...entry }, index) => (
-			<PrintCase key={item.slug} item={item} entry={entry} index={index} />
-		))}
-		<PrintOthers />
-	</div>
-);
+	return (
+		<div className={PRINT_ROOT_CLASS}>
+			<PrintPageStyle />
+			<Column className="flex flex-wrap items-center justify-between gap-3 py-4 print:hidden">
+				<Link href={PORTFOLIO_PATH} className={`${TEXT_LINK_CLASS} text-[15px]`}>
+					← 포트폴리오로
+				</Link>
+				<PrintButton />
+			</Column>
+
+			<PrintCover />
+			{getPrintFeatured().map(({ item, ...entry }, index) => (
+				<PrintCase key={item.slug} item={item} entry={entry} index={index} />
+			))}
+			<PrintCase
+				item={spacecraft.item}
+				entry={spacecraft.entry}
+				index={spacecraft.index}
+				troubles={[]}
+				printScreen={spacecraft.printScreen}
+				fullWidthScreen
+				afterResult={<SpacecraftPrintSummary />}
+			/>
+			<PrintSheet
+				data-print-page="spacecraft-system"
+				aria-labelledby="print-spacecraft-system"
+				className="print:min-h-0">
+				<header className="border-t-[2pt] border-print-ink pt-[3mm]">
+					<p className="text-[9.5pt] font-bold text-print-ink-3">개인 프로젝트 · SpaceCraft</p>
+					<h2 id="print-spacecraft-system" className="mt-[2mm] text-[16pt] font-bold text-print-ink">
+						SpaceCraft 시스템 구조
+					</h2>
+				</header>
+				<div className="mt-[5mm]">
+					<SpacecraftDiagrams />
+				</div>
+			</PrintSheet>
+			<PrintOthers />
+		</div>
+	);
+};
 
 export default PortfolioPrint;
