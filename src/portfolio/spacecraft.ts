@@ -7,12 +7,12 @@ import type { CaseStory, Trouble } from './stories';
  * 이력서·경력기술서에는 넣지 않고 포트폴리오(/portfolio · /portfolio/print)에만 싣는다.
  * 사실은 저장소(yunwoo-yu/webgl-space-estimator)와 공개 화면(https://baronote.net)에서 확인한 것만 쓴다.
  */
-export const SPACECRAFT_URL = 'https://baronote.net';
+export const SPACECRAFT_URL = 'https://baronote.net/app';
 export const SPACECRAFT_TITLE = 'SpaceCraft: 자연어로 설계하는 3D 공간·견적 시뮬레이터';
 
 /** 사례 목록·인쇄 머리에 쓰는 한 줄 요약(인쇄 상한 80자). */
 export const SPACECRAFT_ONE_LINE =
-	'자연어 한 줄을 공간·출입문·가구·예산으로 해석해, 충돌과 통로 폭을 검증한 3D 배치와 견적을 만듭니다.';
+	'팝업스토어·사무실을 준비할 때 가구를 배치해 보고, 통로와 예상 비용을 확인하는 3D 웹 서비스입니다.';
 
 /** 공개된 시뮬레이터 화면. 웹 상세는 전체 화면을, 인쇄는 같은 화면을 105mm 칸 비율로 잘라 쓴다. */
 export const SPACECRAFT_SCREEN: ServiceScreen = {
@@ -35,30 +35,26 @@ export const SPACECRAFT_PRINT_SCREEN: ServiceScreen = {
 	caption: 'baronote.net/app 공개 시뮬레이터',
 };
 
-/** 구현 포인트. 앞 항목은 본문 설명, 뒤 항목은 도식으로 보여 준다. */
+/** 자동 배치에서 충돌과 통로 폭을 처리하는 흐름. */
 export const SPACECRAFT_TROUBLES: Trouble[] = [
 	{
-		problem: '자연어 한 줄에 치수나 예산이 빠졌을 때',
-		fix: '응답 스키마로 키를 고정한 Gemini 구조화 출력을 먼저 쓰고, 키가 없거나 실패하면 결정론적 로컬 파서가 같은 형식으로 대신 채웁니다. AI 결과의 치수·수량·문 위치는 범위로 자르고, 카탈로그 밖 품목은 배치에서 뺍니다.',
-		basis: 'code',
-	},
-	{
-		problem: '자동 배치가 통로를 막거나 출입문과 겹칠 때',
-		fix: '후보 위치마다 경계·OBB 충돌·출입문 스윙 섹터를 먼저 걸러내고, BFS 거리장으로 출입문에서 각 가구까지의 통로 폭을 검사해 통과한 후보만 점수순으로 놓습니다. 자리가 없으면 실패 사유와 함께 다음 품목으로 넘어가고, 화면에는 충돌·경계·스윙·동선 위반을 항목별로 표시합니다.',
+		problem: '통로 폭을 확보하기 어려울 때의 배치 기준',
+		fix: '회전된 가구끼리의 충돌은 OBB SAT로 판정했습니다. 경계·충돌·출입문 검사를 통과한 후보를 점수순으로 정렬하고, 상위 6개 후보에서 BFS로 출입문과 가구 사이에 필요한 폭의 통로가 이어지는지 확인했습니다.',
 		basis: 'code',
 		diagram: {
 			actors: ['배치 엔진', '검증 엔진', '3D 뷰어'],
 			steps: [
-				{ from: 0, to: 1, label: '0.25m 후보 위치와 방향 2종' },
-				{ from: 1, to: 0, label: '경계·OBB 충돌·스윙 섹터 위반', tone: 'problem' },
-				{ from: 1, to: 0, label: 'BFS 통로 폭까지 통과한 후보만 반환', tone: 'fix' },
-				{ from: 0, to: 2, label: '같은 입력엔 같은 배치, 위반은 항목별 표시', tone: 'fix' },
+				{ from: 0, to: 1, label: '공간 경계·가구 충돌·출입문 여유 검사' },
+				{ from: 1, to: 0, label: '위반한 후보 제외', tone: 'problem' },
+				{ from: 0, to: 1, label: '상위 6개 후보의 통로 폭 확인' },
+				{ from: 1, to: 0, label: '통과 후보 우선, 없으면 점수 1위 선택', tone: 'fix' },
+				{ from: 0, to: 2, label: '배치 결과와 통로 부족 경고 표시', tone: 'fix' },
 			],
 		},
 	},
 ];
 
-/** 포트폴리오 상세 페이지가 쓰는 판단·구현 포인트. 인쇄는 구현 포인트만 쓴다. */
+/** 포트폴리오 상세 페이지가 쓰는 판단·구현 포인트. */
 export const SPACECRAFT_STORY: CaseStory = {
 	slug: 'spacecraft',
 	decisions: [
@@ -69,44 +65,21 @@ export const SPACECRAFT_STORY: CaseStory = {
 					label: '이 방법',
 					name: '절차적 메시 조합',
 					verdict: 'chosen',
-					reason:
-						'외부 파일 없이 23종을 같은 재질과 치수 규칙으로 만들고, 치수를 바꿔도 부품 비율을 코드로 유지합니다.',
+					reason: '공통 치수 규칙을 적용해 사용자가 가구 크기를 바꿔도 구성 부품의 크기를 함께 조정할 수 있습니다.',
 					basis: 'code',
 				},
 				{
 					label: '다른 방법',
 					name: '외부 .glb 모델 파일',
 					verdict: 'rejected',
-					reason: '파일과 로더가 따로 필요하고, 파일이 없거나 깨지면 가구를 아예 그릴 수 없습니다.',
-					basis: 'code',
-				},
-			],
-		},
-		{
-			question: '자연어 해석을 AI에만 맡길까',
-			options: [
-				{
-					label: '이 방법',
-					name: 'Gemini + 로컬 파서',
-					verdict: 'chosen',
-					reason: 'AI 응답은 응답 스키마로 키를 고정하고, 키가 없거나 실패하면 같은 형식의 로컬 파서로 대체합니다.',
-					basis: 'code',
-				},
-				{
-					label: '다른 방법',
-					name: 'Gemini 단독 해석',
-					verdict: 'rejected',
-					reason: '키가 없거나 호출이 실패하면 스펙을 읽지 못해 입력 자체를 막아야 합니다.',
+					reason: '품목마다 모델 파일과 치수 정보를 함께 관리해야 합니다.',
 					basis: 'code',
 				},
 			],
 		},
 	],
 	troubles: SPACECRAFT_TROUBLES,
-	checks: [
-		'수치는 2026-12-23 기준 확인값: GA4 출시 3일(2026-12-20~12-22) 누적 활성 37·조회 187·이벤트 474(28일 조회 범위에 실제 데이터가 사흘치뿐), Cloudflare Web Analytics LCP 836ms·INP 72ms·CLS 0.00',
-		'다른 도구와의 비교나 우위 주장은 넣지 않았다',
-	],
+	checks: ['GA4 출시 첫 3일(2026.12.20~12.22) 누적 활성 사용자 37명'],
 };
 
 /** 포트폴리오 개요 목록·상세·인쇄가 함께 쓰는 개인 프로젝트 사례. */
@@ -118,29 +91,31 @@ export const SPACECRAFT_CASE: PortfolioCase = {
 	service: 'SpaceCraft · baronote.net',
 	period: '2026.12 ~',
 	summary:
-		'자연어 한 줄을 공간 치수·출입문·가구·예산으로 해석해 3D 배치와 견적을 만들고, 충돌·출입문 스윙·최소 통로 폭을 검증하는 웹 서비스를 설계·개발해 운영하고 있습니다.',
+		'팝업스토어나 사무실을 준비하는 사람을 위한 3D 배치·가견적 서비스입니다. 공간 치수와 필요한 가구를 문장으로 입력하면 배치와 예상 비용을 한 화면에서 확인할 수 있습니다.',
 	keywords: ['SpaceCraft', 'React 19', 'TypeScript', 'Three.js', 'WebGL', 'Cloudflare D1', 'Vite'],
 	stages: [
 		{
 			id: 'problem',
 			label: '문제',
-			text: '공간을 기획할 때 치수·출입문·가구·예산은 말과 표에 흩어져 있고, 통로를 막거나 출입문 여는 범위와 겹치는 배치는 3D로 보기 전에는 찾기 어렵습니다. 배치를 바꾸면 견적도 함께 갱신되고 쓰던 공간을 링크로 공유할 수 있어야 했습니다.',
-			highlights: ['치수·출입문·가구·예산은 말과 표에 흩어져 있고', '3D로 보기 전에는 찾기 어렵습니다'],
+			heading: '왜 만들었나',
+			text: '팝업스토어를 준비할 때는 가구를 주문하기 전에 진열대가 몇 개나 들어가는지, 손님이 지나다닐 공간이 남는지, 예산에 맞는지부터 판단해야 합니다. 배치안이 바뀔 때마다 도면과 견적을 따로 고치는 수고를 줄이고, 구매나 시공을 결정하기 전에 여러 안을 비교해 볼 수 있게 만들었습니다.',
+			highlights: ['구매나 시공을 결정하기 전에 여러 안을 비교'],
 			links: [],
 		},
 		{
 			id: 'contribution',
 			label: '기여',
-			text: '자연어 한 줄은 Gemini 구조화 출력으로 공간 치수·출입문·가구·예산을 읽고, 키가 없거나 호출이 실패하면 결정론적 로컬 파서가 같은 스키마로 대신 채웁니다. 배치 엔진은 OBB SAT 충돌·경계, 출입문 스윙 섹터, BFS 거리장 최소 통로 폭을 검사하고, 난수 없이 같은 입력에 같은 배치를 냅니다.\n\n공간은 0.5m 칸 마스크(cellMask)로 ㄱ자·ㄷ자까지 편집해 실제 면적·평수를 견적에 연동했고, 카탈로그 23종 가구는 외부 .glb 없이 Box·Cylinder·Cone·Sphere를 조합한 절차적 메시로 만들었습니다. 로그인은 Google·카카오 OAuth를 붙였고 Cloudflare D1에 공간 3개를 무료로 저장하며, A4 견적서·3D 스냅샷·공유 링크까지 baronote.net에서 운영 중입니다.',
-			highlights: ['Gemini 구조화 출력', 'OBB SAT 충돌·경계', 'BFS 거리장 최소 통로 폭', '절차적 메시'],
+			heading: '어떻게 쓰나',
+			text: '“8m × 6m 팝업스토어에 쇼케이스 4개와 계산대 1개, 통로 1.2m”라고 입력하면 편집할 수 있는 3D 배치가 나옵니다. 가구를 옮기면 출입문과 통로를 다시 검사하고, 가구 수량이나 공간 면적을 바꾸면 가견적에 반영됩니다.\n\n입력 해석부터 Three.js 편집 화면, 가견적 계산과 공유 링크까지 직접 개발했습니다. 자동 배치에서 통로 폭을 확보하기 어려우면 차선 위치와 경고를 보여 주고, 사용자가 배치안을 이어서 수정할 수 있게 했습니다.',
+			highlights: ['편집할 수 있는 3D 배치', '가견적에 반영', '직접 개발'],
 			links: [],
 		},
 		{
 			id: 'result',
 			label: '결과',
-			text: '출시 3일 누적 활성 사용자 37명, 조회 187, 이벤트 474를 기록했습니다. (GA4, 2026.12.20~12.22 기준) Cloudflare 측정 LCP 836ms·INP 72ms·CLS 0.00으로 Core Web Vitals 세 지표 모두 좋음 구간입니다. (Cloudflare Web Analytics, 2026.12.23 기준).',
-			highlights: ['활성 사용자 37명, 조회 187, 이벤트 474', 'Core Web Vitals 세 지표 모두 좋음 구간'],
-			links: [],
+			text: '출시 첫 3일간 누적 활성 사용자 37명을 기록했습니다(GA4, 2026.12.20~12.22). 공개 데모에서 배치와 가견적을 바로 확인할 수 있습니다.',
+			highlights: ['활성 사용자 37명'],
+			links: [{ title: '공개 데모', url: SPACECRAFT_URL }],
 		},
 	],
 };

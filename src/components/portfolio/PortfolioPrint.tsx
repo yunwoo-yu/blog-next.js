@@ -9,6 +9,8 @@ import PrintCase from './PrintCase';
 import PrintCover from './PrintCover';
 import PrintOthers from './PrintOthers';
 import PrintPageStyle from './PrintPageStyle';
+import { PrintSheet } from './PrintParts';
+import SpacecraftDiagrams from './SpacecraftDiagrams';
 import { TEXT_LINK_CLASS } from './styles';
 import { Column } from './ui';
 
@@ -47,9 +49,24 @@ const PortfolioPrint = () => {
 				item={spacecraft.item}
 				entry={spacecraft.entry}
 				index={spacecraft.index}
-				troubles={spacecraft.troubles}
+				troubles={[]}
 				printScreen={spacecraft.printScreen}
+				fullWidthScreen
 			/>
+			<PrintSheet
+				data-print-page="spacecraft-system"
+				aria-labelledby="print-spacecraft-system"
+				className="print:min-h-0">
+				<header className="border-t-[2pt] border-print-ink pt-[3mm]">
+					<p className="text-[9.5pt] font-bold text-print-ink-3">개인 프로젝트 · SpaceCraft</p>
+					<h2 id="print-spacecraft-system" className="mt-[2mm] text-[16pt] font-bold text-print-ink">
+						SpaceCraft 시스템 구조
+					</h2>
+				</header>
+				<div className="mt-[5mm]">
+					<SpacecraftDiagrams />
+				</div>
+			</PrintSheet>
 		</div>
 	);
 };

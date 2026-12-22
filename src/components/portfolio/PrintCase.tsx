@@ -1,5 +1,5 @@
 import { renderRichText } from '@/components/resume/highlight';
-import type { PortfolioCase } from '@/portfolio/cases';
+import type { CaseStage, PortfolioCase } from '@/portfolio/cases';
 import { getExampleScreen } from '@/portfolio/examples';
 import { getExhibit, type ServiceScreen } from '@/portfolio/exhibits';
 import { getPrintTroubles, type PrintFeatured } from '@/portfolio/print';
@@ -20,13 +20,15 @@ interface PrintCaseProps {
 	troubles?: Trouble[];
 	/** 지면에 싣는 실제 서비스 화면. 주지 않으면 전시 데이터의 인쇄용 크롭을 쓴다. */
 	printScreen?: ServiceScreen;
+	/** 서비스 화면을 전체 너비로 싣고 결과는 아래에 배치한다. */
+	fullWidthScreen?: boolean;
 }
 
 /** "문제"·"해결"·"결과" 본문. 이력서 원문의 강조 문구는 굵게 그린다. */
-const StageText = ({ text, highlights }: { text: string; highlights: string[] }) => (
+const StageText = ({ text, highlights, links }: { text: string; highlights: string[]; links?: CaseStage['links'] }) => (
 	<>
 		{splitParagraphs(text).map(paragraph => (
-			<p key={paragraph}>{renderRichText(paragraph, highlights, [], '')}</p>
+			<p key={paragraph}>{renderRichText(paragraph, highlights, links, '')}</p>
 		))}
 	</>
 );
@@ -35,7 +37,7 @@ const StageText = ({ text, highlights }: { text: string; highlights: string[] })
  * 사례 한 건. 새 쪽에서 시작해 내용만큼 이어진다(쪽 수를 고정하지 않는다).
  * 순서: 머리·한 줄 요약 → 문제 → 해결 → 구현 포인트(도식) → 예시 화면·결과. 블록마다 쪽 사이에서 잘리지 않게 한다.
  */
-const PrintCase = ({ item, entry, index, troubles: givenTroubles, printScreen }: PrintCaseProps) => {
+const PrintCase = ({ item, entry, index, troubles: givenTroubles, printScreen, fullWidthScreen }: PrintCaseProps) => {
 	const number = index === null ? null : String(index + 1).padStart(2, '0');
 	const problem = item.stages.find(stage => stage.id === 'problem');
 	const solution = item.stages.find(stage => stage.id === 'contribution');
@@ -73,13 +75,13 @@ const PrintCase = ({ item, entry, index, troubles: givenTroubles, printScreen }:
 				</p>
 
 				{problem && (
-					<PrintBlock id={`${titleId}-problem`} title="문제" className="break-inside-avoid">
+					<PrintBlock id={`${titleId}-problem`} title={problem.heading ?? '문제'} className="break-inside-avoid">
 						<StageText text={problem.text} highlights={problem.highlights} />
 					</PrintBlock>
 				)}
 
 				{solution && (
-					<PrintBlock id={`${titleId}-solution`} title="해결">
+					<PrintBlock id={`${titleId}-solution`} title={solution.heading ?? '해결'}>
 						<StageText text={solution.text} highlights={solution.highlights} />
 					</PrintBlock>
 				)}
@@ -107,18 +109,22 @@ const PrintCase = ({ item, entry, index, troubles: givenTroubles, printScreen }:
 					</PrintBlock>
 				)}
 
-				{/* 읽는 순서는 예시 → 결과. 화면 폭이 넓거나 인쇄할 때는 두 구역을 나란히 둔다. */}
+				{/* 읽는 순서는 예시 → 결과. 화면을 전체 너비로 쓰는 사례는 두 구역을 세로로 쌓는다. */}
 				<div
 					className={cn(
 						'mt-[4mm] break-inside-avoid',
 						hasFigure &&
+							!fullWidthScreen &&
 							'grid grid-cols-1 items-start gap-[4mm] sm:grid-cols-[105mm_minmax(0,1fr)] sm:gap-[6mm] print:grid-cols-[105mm_minmax(0,1fr)] print:gap-[6mm]',
 					)}>
 					{screen && <PrintScreenFigure screen={screen} />}
 					{!screen && example && <ExampleScreen example={example} variant="print" className="break-inside-avoid" />}
 					{result && (
-						<PrintBlock id={`${titleId}-result`} title="결과" className="mt-0 break-inside-avoid">
-							<StageText text={result.text} highlights={result.highlights} />
+						<PrintBlock
+							id={`${titleId}-result`}
+							title={result.heading ?? '결과'}
+							className={cn('break-inside-avoid', !fullWidthScreen && 'mt-0')}>
+							<StageText text={result.text} highlights={result.highlights} links={result.links} />
 						</PrintBlock>
 					)}
 				</div>

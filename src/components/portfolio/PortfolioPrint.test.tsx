@@ -61,13 +61,13 @@ describe('/portfolio/print', () => {
 		expect(style.textContent).toContain(JSON.stringify(PRINT_FOOTER_LABEL));
 	});
 
-	it('묶음 마커가 표지 1 + 사례 5 + 그 밖의 작업 1 + 개인 프로젝트 1 이고, 사례 안을 강제로 쪽 나누지 않는다', () => {
+	it('표지·대표 사례·그 밖의 작업·개인 프로젝트·시스템 구조 순서로 인쇄한다', () => {
 		const { container } = render(<PortfolioPrintPage />);
 		const pages = Array.from(container.querySelectorAll<HTMLElement>('[data-print-page]')).map(
 			el => el.dataset.printPage,
 		);
 
-		expect(pages).toEqual(['cover', ...PRINT_FEATURED_SLUGS.map(() => 'case'), 'others', 'case']);
+		expect(pages).toEqual(['cover', ...PRINT_FEATURED_SLUGS.map(() => 'case'), 'others', 'case', 'spacecraft-system']);
 		expect(
 			Array.from(container.querySelectorAll<HTMLElement>('[data-print-case]')).map(el => el.dataset.printCase),
 		).toEqual([...PRINT_FEATURED_SLUGS, SPACECRAFT_CASE.slug]);
@@ -300,43 +300,48 @@ describe('/portfolio/print', () => {
 	});
 
 	describe('개인 프로젝트 SpaceCraft', () => {
-		it('마지막 쪽에 번호 없이 개인 프로젝트·제목·한 줄 요약·문제·해결·구현 포인트·화면·결과를 싣는다', () => {
+		it('시스템 구조 앞에 서비스 소개·만든 이유·사용 흐름·실제 화면·결과를 싣는다', () => {
 			const { container } = render(<PortfolioPrintPage />);
-			const sheets = container.querySelectorAll<HTMLElement>('[data-print-page]');
 			const page = pageOf(container, 'case', SPACECRAFT_CASE.slug);
 
-			expect(sheets[sheets.length - 1]).toBe(page);
 			expect(page.querySelector('.text-print-num')).toBeNull();
 			expect(page.textContent).toContain(SPACECRAFT_CASE.organization);
 			expect(page.textContent).toContain(SPACECRAFT_CASE.service);
 			expect(within(page).getByRole('heading', { level: 2, name: SPACECRAFT_CASE.title })).toBeInTheDocument();
 			expect(page.querySelector('[data-print-oneline]')?.textContent).toBe(SPACECRAFT_ONE_LINE);
-			for (const name of ['문제', '해결', '구현 포인트', '결과'])
+			for (const name of ['왜 만들었나', '어떻게 쓰나', '결과'])
 				expect(within(page).getByRole('heading', { level: 3, name })).toBeInTheDocument();
 
-			expect(page.querySelectorAll('[data-testid="trouble"]').length).toBeLessThanOrEqual(PRINT_MAX_TROUBLES);
-			expect(page.querySelectorAll('[data-testid="sequence-diagram"]')).toHaveLength(1);
-			expect(page.querySelectorAll('[data-testid="sequence-step"]').length).toBeLessThanOrEqual(
-				PRINT_MAX_DIAGRAM_STEPS,
-			);
+			expect(within(page).queryByTestId('sequence-diagram')).not.toBeInTheDocument();
 
 			const figure = page.querySelector('figure[data-print-screen]') as HTMLElement;
 			expect(figure.dataset.printScreen).toBe(SPACECRAFT_PRINT_SCREEN.src);
 			expect(figure.querySelector('figcaption')?.textContent).toContain(SERVICE_SCREEN_NOTICE);
 			const result = within(page).getByRole('heading', { level: 3, name: '결과' }).closest('section') as HTMLElement;
 			expect(result.textContent).toContain('활성 사용자 37명');
+			expect(within(result).getByRole('link', { name: '공개 데모' })).toHaveAttribute(
+				'href',
+				'https://baronote.net/app',
+			);
 			expect(figure.compareDocumentPosition(result) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		});
 
-		it('인쇄 데이터가 한 줄 요약 80자·구현 포인트 2개·도식 5단계 상한을 지킨다', () => {
+		it('시스템 구조를 새 쪽에서 시작하고 인프라 연결과 구현 흐름을 보여 준다', () => {
+			const { container } = render(<PortfolioPrintPage />);
+			const page = container.querySelector<HTMLElement>('[data-print-page="spacecraft-system"]')!;
+
+			expect(page.className).toContain('print:break-before-page');
+			expect(within(page).getByRole('heading', { name: '인프라 구조' })).toBeInTheDocument();
+			expect(within(page).getByRole('heading', { name: '입력부터 배치·가견적까지' })).toBeInTheDocument();
+			expect(within(page).getByText('Cloudflare Pages Functions')).toBeInTheDocument();
+			expect(within(page).getByText('Cloudflare D1')).toBeInTheDocument();
+		});
+
+		it('인쇄용 서비스 소개가 한 줄 요약 80자 상한을 지킨다', () => {
 			const spacecraft = getPrintSpacecraft();
 
 			expect(spacecraft.index).toBeNull();
 			expect(spacecraft.entry.oneLine.length).toBeLessThanOrEqual(PRINT_LIMITS.oneLine);
-			expect(spacecraft.troubles.length).toBeLessThanOrEqual(PRINT_MAX_TROUBLES);
-			for (const trouble of spacecraft.troubles) {
-				if (trouble.diagram) expect(trouble.diagram.steps.length).toBeLessThanOrEqual(PRINT_MAX_DIAGRAM_STEPS);
-			}
 		});
 	});
 

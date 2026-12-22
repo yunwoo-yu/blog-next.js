@@ -79,7 +79,7 @@ const CaseStudy = ({ item, children, screen: ownScreen, story: ownStory }: CaseS
 
 				{item.stages.map(stage => (
 					<section key={stage.id} id={stage.id} aria-labelledby={`${stage.id}-title`} className="mt-14 scroll-mt-6">
-						<SectionTitle id={`${stage.id}-title`}>{STAGE_TITLES[stage.id]}</SectionTitle>
+						<SectionTitle id={`${stage.id}-title`}>{stage.heading ?? STAGE_TITLES[stage.id]}</SectionTitle>
 						{stage.id === 'result' && outcomeIsExtra && (
 							<p className="mt-4 break-keep rounded-2xl bg-pf-blue-50 px-5 py-4 text-[17px] font-bold leading-[1.6] text-pf-blue-700">
 								{exhibit?.callouts.outcome}

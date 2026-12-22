@@ -12,6 +12,7 @@ export type CaseStageLabel = (typeof CASE_STAGE_LABELS)[number];
 export interface CaseStage {
 	id: 'problem' | 'contribution' | 'result';
 	label: CaseStageLabel;
+	heading?: string;
 	text: string;
 	highlights: string[];
 	links: ResumeLinkProps[];

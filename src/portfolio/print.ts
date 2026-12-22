@@ -10,8 +10,8 @@ import {
 import RESUME, { getSkills, getTotalCareerDuration } from '@/constant/resume';
 import { PORTFOLIO_CASES, type PortfolioCase } from './cases';
 import { getPortfolioExperience } from './overview';
-import { SPACECRAFT_CASE, SPACECRAFT_ONE_LINE, SPACECRAFT_PRINT_SCREEN, SPACECRAFT_TROUBLES } from './spacecraft';
-import { getStory, getVisibleStory, type SequenceDiagram, type Trouble } from './stories';
+import { SPACECRAFT_CASE, SPACECRAFT_ONE_LINE, SPACECRAFT_PRINT_SCREEN } from './spacecraft';
+import { getStory, getVisibleStory, type SequenceDiagram } from './stories';
 
 /** PDF 문서 제목(브라우저가 PDF 저장 시 파일명으로 쓴다). */
 export const PRINT_TITLE = `${META_AUTHOR_NAME}_프론트엔드_포트폴리오`;
@@ -108,14 +108,13 @@ export const getPrintOthers = () => PRINT_OTHERS.map(entry => ({ ...entry, item:
 
 /**
  * 개인 프로젝트 SpaceCraft 인쇄 쪽. 이력서에서 파생한 사례와 같은 지면 구성을 쓰도록
- * PrintCase 에 넘길 값(항목·한 줄 요약·구현 포인트·인쇄용 화면)을 한 번에 만든다.
+ * PrintCase 에 넘길 값(항목·한 줄 요약·인쇄용 화면)을 한 번에 만든다.
  */
 export const getPrintSpacecraft = () => ({
 	item: SPACECRAFT_CASE,
 	entry: { slug: SPACECRAFT_CASE.slug, oneLine: SPACECRAFT_ONE_LINE },
 	// 회사 사례 01~05 와 구분해 번호를 찍지 않는다.
 	index: null,
-	troubles: pickPrintTroubles<Trouble>(SPACECRAFT_TROUBLES),
 	printScreen: SPACECRAFT_PRINT_SCREEN,
 });
 

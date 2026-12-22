@@ -103,7 +103,12 @@ describe('/portfolio/spacecraft', () => {
 
 		expect(jsonLdOf(container).map(data => data['@type'])).toEqual(['CreativeWork', 'BreadcrumbList']);
 		expect(screen.getByRole('heading', { level: 1, name: SPACECRAFT_CASE.title })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: '왜 만들었나' })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: '어떻게 쓰나' })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: '인프라 구조' })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: '입력부터 배치·가견적까지' })).toBeInTheDocument();
 		expect(container.querySelector('figure[data-service-screen]')).not.toBeNull();
+		expect(screen.getByRole('link', { name: '공개 데모' })).toHaveAttribute('href', 'https://baronote.net/app');
 		expect(container.querySelector('ins.adsbygoogle')).toBeNull();
 	});
 });

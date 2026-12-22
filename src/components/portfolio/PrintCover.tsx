@@ -110,7 +110,7 @@ const PrintCover = () => {
 						<span className="min-w-0 flex-1">
 							<span className="block text-[10.5pt] font-bold text-print-ink">{SPACECRAFT_CASE.title}</span>
 							<span className="block text-[9pt] text-print-ink-3">
-								{SPACECRAFT_CASE.organization} · {SPACECRAFT_CASE.service} · {SPACECRAFT_CASE.period}
+								{SPACECRAFT_CASE.organization} · {SPACECRAFT_CASE.service} · {SPACECRAFT_CASE.period} · 시스템 구조
 							</span>
 						</span>
 					</li>

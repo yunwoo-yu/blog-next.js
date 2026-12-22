@@ -12,7 +12,7 @@ import {
 	SPACECRAFT_TROUBLES,
 } from './spacecraft';
 
-/** content-rules.test.ts 와 같은 문장 세기 규칙. 출처만 적은 괄호 조각(예: "(GA4, 2026.12.20~12.22 기준)")은 문장으로 세지 않는다. */
+/** 출처만 적은 괄호 조각은 문장으로 세지 않는다. */
 const countSentences = (text: string) =>
 	text
 		.split(/[.?!。](?=\s|$)/)
@@ -168,15 +168,12 @@ describe('개인 프로젝트 SpaceCraft 사례', () => {
 		expect(SPACECRAFT_PRINT_SCREEN.width / SPACECRAFT_PRINT_SCREEN.height).toBeGreaterThan(2);
 	});
 
-	it('결과 문장은 출시 뒤 사흘 누적 실측 수치와 출처를 괄호로 밝힌다', () => {
-		const result = SPACECRAFT_CASE.stages.find(stage => stage.id === 'result')!.text;
+	it('결과에 이용 수치의 출처와 공개 데모 링크를 담는다', () => {
+		const result = SPACECRAFT_CASE.stages.find(stage => stage.id === 'result')!;
 
-		expect(result).toMatch(/\d/);
-		expect(result).toContain('출시 3일 누적 활성 사용자 37명, 조회 187, 이벤트 474를 기록했습니다.');
-		expect(result).toContain('(GA4, 2026.12.20~12.22 기준)');
-		expect(result).toContain('LCP 836ms·INP 72ms·CLS 0.00');
-		expect(result).toContain('(Cloudflare Web Analytics, 2026.12.23 기준).');
-		// GA4 28일 조회 범위에 실제 데이터가 12.20~12.22 사흘치뿐이므로 28일 표현을 쓰지 않는다.
-		expect(result).not.toContain('28일');
+		expect(result.text).toContain('출시 첫 3일간 누적 활성 사용자 37명');
+		expect(result.text).toContain('(GA4, 2026.12.20~12.22)');
+		expect(result.text).not.toContain('28일');
+		expect(result.links).toEqual([{ title: '공개 데모', url: 'https://baronote.net/app' }]);
 	});
 });

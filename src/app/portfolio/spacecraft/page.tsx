@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
-import { TEXT_LINK_CLASS } from '@/components/portfolio/styles';
-import { SPACECRAFT_CASE, SPACECRAFT_SCREEN, SPACECRAFT_STORY, SPACECRAFT_URL } from '@/portfolio/spacecraft';
+import SpacecraftDiagrams from '@/components/portfolio/SpacecraftDiagrams';
+import { SPACECRAFT_CASE, SPACECRAFT_SCREEN, SPACECRAFT_STORY } from '@/portfolio/spacecraft';
 
 import { buildCaseMetadata, CasePage } from '../case-page';
 
@@ -11,12 +11,12 @@ export const metadata: Metadata = buildCaseMetadata(SPACECRAFT_CASE);
 export default function SpacecraftPortfolioCasePage() {
 	return (
 		<CasePage item={SPACECRAFT_CASE} screen={SPACECRAFT_SCREEN} story={SPACECRAFT_STORY}>
-			<p className="mt-12 text-[15px] leading-[1.6] text-pf-gray-700">
-				공개 서비스:{' '}
-				<a href={SPACECRAFT_URL} target="_blank" rel="noopener noreferrer" className={TEXT_LINK_CLASS}>
-					baronote.net
-				</a>
-			</p>
+			<section aria-labelledby="spacecraft-system" className="mt-14">
+				<h2 id="spacecraft-system" className="mb-5 text-[22px] font-bold text-pf-gray-900">
+					시스템 구조
+				</h2>
+				<SpacecraftDiagrams />
+			</section>
 		</CasePage>
 	);
 }
