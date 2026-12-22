@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import { PORTFOLIO_PATH } from '@/constant';
-import { getPrintFeatured } from '@/portfolio/print';
+import { getPrintFeatured, getPrintSpacecraft } from '@/portfolio/print';
 import { cn } from '@/utils/utils';
 
 import PrintButton from './PrintButton';
@@ -24,23 +24,34 @@ const PRINT_ROOT_CLASS = cn(
 	'[&_p]:[line-height:inherit] [&_p]:[orphans:3] [&_p]:[widows:3]',
 );
 
-/** 한 번에 PDF 로 저장하는 인쇄용 문서: 표지 → 대표 사례(각각 새 쪽에서 시작) → 그 밖의 작업. */
-const PortfolioPrint = () => (
-	<div className={PRINT_ROOT_CLASS}>
-		<PrintPageStyle />
-		<Column className="flex flex-wrap items-center justify-between gap-3 py-4 print:hidden">
-			<Link href={PORTFOLIO_PATH} className={`${TEXT_LINK_CLASS} text-[15px]`}>
-				← 포트폴리오로
-			</Link>
-			<PrintButton />
-		</Column>
+/** 한 번에 PDF 로 저장하는 인쇄용 문서: 표지 → 대표 사례(각각 새 쪽에서 시작) → 그 밖의 작업 → 개인 프로젝트(마지막 쪽). */
+const PortfolioPrint = () => {
+	const spacecraft = getPrintSpacecraft();
 
-		<PrintCover />
-		{getPrintFeatured().map(({ item, ...entry }, index) => (
-			<PrintCase key={item.slug} item={item} entry={entry} index={index} />
-		))}
-		<PrintOthers />
-	</div>
-);
+	return (
+		<div className={PRINT_ROOT_CLASS}>
+			<PrintPageStyle />
+			<Column className="flex flex-wrap items-center justify-between gap-3 py-4 print:hidden">
+				<Link href={PORTFOLIO_PATH} className={`${TEXT_LINK_CLASS} text-[15px]`}>
+					← 포트폴리오로
+				</Link>
+				<PrintButton />
+			</Column>
+
+			<PrintCover />
+			{getPrintFeatured().map(({ item, ...entry }, index) => (
+				<PrintCase key={item.slug} item={item} entry={entry} index={index} />
+			))}
+			<PrintOthers />
+			<PrintCase
+				item={spacecraft.item}
+				entry={spacecraft.entry}
+				index={spacecraft.index}
+				troubles={spacecraft.troubles}
+				printScreen={spacecraft.printScreen}
+			/>
+		</div>
+	);
+};
 
 export default PortfolioPrint;

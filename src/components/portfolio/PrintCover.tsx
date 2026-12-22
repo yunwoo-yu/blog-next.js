@@ -12,6 +12,7 @@ import {
 	PRINT_PORTFOLIO_URL,
 	PRINT_ROLE,
 } from '@/portfolio/print';
+import { SPACECRAFT_CASE } from '@/portfolio/spacecraft';
 
 import PrintContacts from './PrintContacts';
 import { PrintLabel, PrintSheet } from './PrintParts';
@@ -104,11 +105,21 @@ const PrintCover = () => {
 							그 밖의 작업 {getPrintOthers().length}건
 						</span>
 					</li>
+					<li data-toc-item data-toc-project className={TOC_ITEM_CLASS}>
+						<span className={TOC_NUM_CLASS} aria-hidden="true" />
+						<span className="min-w-0 flex-1">
+							<span className="block text-[10.5pt] font-bold text-print-ink">{SPACECRAFT_CASE.title}</span>
+							<span className="block text-[9pt] text-print-ink-3">
+								{SPACECRAFT_CASE.organization} · {SPACECRAFT_CASE.service} · {SPACECRAFT_CASE.period}
+							</span>
+						</span>
+					</li>
 				</ol>
 			</section>
 
 			<p className="mt-auto text-[8.5pt] text-print-ink-3">
-				사례 {featured.length + getPrintOthers().length}개 전문: <a href={PRINT_PORTFOLIO_URL}>{PRINT_PORTFOLIO_URL}</a>
+				사례 {featured.length + getPrintOthers().length}개 · 개인 프로젝트 1개 전문:{' '}
+				<a href={PRINT_PORTFOLIO_URL}>{PRINT_PORTFOLIO_URL}</a>
 			</p>
 		</PrintSheet>
 	);

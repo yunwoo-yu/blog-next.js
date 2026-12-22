@@ -4,6 +4,8 @@ import JsonLd from '@/components/common/JsonLd';
 import CaseStudy from '@/components/portfolio/CaseStudy';
 import { PORTFOLIO_PATH } from '@/constant';
 import { buildCasePath, type PortfolioCase } from '@/portfolio/cases';
+import type { ServiceScreen } from '@/portfolio/exhibits';
+import type { CaseStory } from '@/portfolio/stories';
 import { buildAlternates, buildBreadcrumbJsonLd, buildCaseStudyJsonLd } from '@/utils/seo';
 
 /** 사례 상세 route 들이 공유하는 메타데이터. */
@@ -37,9 +39,12 @@ interface CasePageProps {
 	item: PortfolioCase;
 	/** 사례 본문 뒤에 붙는 보조 영역. 시연처럼 무거운 클라이언트 코드는 해당 route 가 직접 넘긴다. */
 	children?: ReactNode;
+	/** 사례 전용 공개 화면·스토리. 이력서에서 파생한 사례는 slug 로 찾으므로 넘기지 않는다. */
+	screen?: ServiceScreen;
+	story?: CaseStory;
 }
 
-export const CasePage = ({ item, children }: CasePageProps) => {
+export const CasePage = ({ item, children, screen, story }: CasePageProps) => {
 	const path = buildCasePath(item.slug);
 
 	return (
@@ -59,7 +64,9 @@ export const CasePage = ({ item, children }: CasePageProps) => {
 					{ name: item.title, path },
 				])}
 			/>
-			<CaseStudy item={item}>{children}</CaseStudy>
+			<CaseStudy item={item} screen={screen} story={story}>
+				{children}
+			</CaseStudy>
 		</>
 	);
 };

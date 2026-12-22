@@ -1,8 +1,9 @@
 import { renderRichText } from '@/components/resume/highlight';
 import type { PortfolioCase } from '@/portfolio/cases';
 import { getExampleScreen } from '@/portfolio/examples';
-import { getExhibit } from '@/portfolio/exhibits';
+import { getExhibit, type ServiceScreen } from '@/portfolio/exhibits';
 import { getPrintTroubles, type PrintFeatured } from '@/portfolio/print';
+import type { Trouble } from '@/portfolio/stories';
 import { cn } from '@/utils/utils';
 
 import ExampleScreen from './ExampleScreen';
@@ -13,8 +14,12 @@ import { PrintBlock, PrintScreenFigure, PrintSheet } from './PrintParts';
 interface PrintCaseProps {
 	item: PortfolioCase;
 	entry: PrintFeatured;
-	/** 0부터 센 대표 사례 순서 */
-	index: number;
+	/** 0부터 센 사례 번호. null 이면 번호를 찍지 않는다(개인 프로젝트). */
+	index: number | null;
+	/** 구현 포인트. 주지 않으면 slug 로 스토리에서 고른다. */
+	troubles?: Trouble[];
+	/** 지면에 싣는 실제 서비스 화면. 주지 않으면 전시 데이터의 인쇄용 크롭을 쓴다. */
+	printScreen?: ServiceScreen;
 }
 
 /** "문제"·"해결"·"결과" 본문. 이력서 원문의 강조 문구는 굵게 그린다. */
@@ -30,25 +35,27 @@ const StageText = ({ text, highlights }: { text: string; highlights: string[] })
  * 사례 한 건. 새 쪽에서 시작해 내용만큼 이어진다(쪽 수를 고정하지 않는다).
  * 순서: 머리·한 줄 요약 → 문제 → 해결 → 구현 포인트(도식) → 예시 화면·결과. 블록마다 쪽 사이에서 잘리지 않게 한다.
  */
-const PrintCase = ({ item, entry, index }: PrintCaseProps) => {
-	const number = String(index + 1).padStart(2, '0');
+const PrintCase = ({ item, entry, index, troubles: givenTroubles, printScreen }: PrintCaseProps) => {
+	const number = index === null ? null : String(index + 1).padStart(2, '0');
 	const problem = item.stages.find(stage => stage.id === 'problem');
 	const solution = item.stages.find(stage => stage.id === 'contribution');
 	const result = item.stages.find(stage => stage.id === 'result');
-	const troubles = getPrintTroubles(item.slug);
+	const troubles = givenTroubles ?? getPrintTroubles(item.slug);
 	const titleId = `print-case-${item.slug}`;
 	const example = getExampleScreen(item.slug);
 	// 공개 화면이 있는 사례는 인쇄용 크롭을, 없으면 가상 예시를 지면에 넣는다.
-	const screen = getExhibit(item.slug)?.printScreen;
+	const screen = printScreen ?? getExhibit(item.slug)?.printScreen;
 	const hasFigure = Boolean(screen || example);
 
 	return (
 		<article data-print-case={item.slug} aria-labelledby={titleId}>
 			<PrintSheet data-print-page="case" className="print:min-h-0">
 				<header className="flex items-baseline gap-[3mm] border-t-[2pt] border-print-ink pt-[3mm]">
-					<span className="text-[20pt] font-bold leading-none tabular-nums text-print-num" aria-hidden="true">
-						{number}
-					</span>
+					{number && (
+						<span className="text-[20pt] font-bold leading-none tabular-nums text-print-num" aria-hidden="true">
+							{number}
+						</span>
+					)}
 					<span className="text-[9.5pt] text-print-ink-3">
 						<span className="font-bold text-print-ink">{item.organization}</span>
 						{' · '}

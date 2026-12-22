@@ -7,7 +7,27 @@ import { EXHIBITS } from './exhibits';
 import { WORK_METHOD } from './method';
 import { PORTFOLIO_KEY_RESULTS } from './overview';
 import { PRINT_FEATURED, PRINT_IDENTITY_CLAIM, PRINT_OTHERS, splitSentences } from './print';
+import { SPACECRAFT_CASE, SPACECRAFT_ONE_LINE, SPACECRAFT_STORY } from './spacecraft';
 import { getVisibleStory, STORIES } from './stories';
+
+/** 개인 프로젝트 사례의 공개 문구. 이력서 파생 사례와 같은 규칙으로 검사한다. */
+const spacecraftTexts = () => [
+	SPACECRAFT_CASE.title,
+	SPACECRAFT_CASE.summary,
+	...SPACECRAFT_CASE.keywords,
+	...SPACECRAFT_CASE.stages.map(stage => stage.text),
+	SPACECRAFT_ONE_LINE,
+	...SPACECRAFT_STORY.decisions.flatMap(decision => [
+		decision.question,
+		...decision.options.flatMap(option => [option.label, option.name, option.reason]),
+	]),
+	...SPACECRAFT_STORY.troubles.flatMap(trouble => [
+		trouble.problem,
+		trouble.fix,
+		...(trouble.diagram?.steps.map(step => step.label) ?? []),
+		trouble.diagram?.caption ?? '',
+	]),
+];
 
 /** 화면에 나가는 문장만 모은다(stories 의 checks 는 화면에 나오지 않는 질문이라 제외). */
 const publicTexts = () => [
@@ -42,6 +62,7 @@ const publicTexts = () => [
 		...exhibit.ownedParts,
 		...Object.values(exhibit.callouts),
 	]),
+	...spacecraftTexts(),
 ];
 
 /** 마침표·물음표·느낌표·'。' 뒤에 공백이나 끝이 오면 한 문장으로 센다(Next.js, 2026.03 처럼 문장 중간의 점은 세지 않는다). */
@@ -239,6 +260,7 @@ describe('포트폴리오 본문 규칙', () => {
 			]),
 			...EXHIBITS.map(exhibit => exhibit.callouts.outcome),
 			...EXAMPLE_SCREENS.flatMap(example => [example.alt, example.caption]),
+			...spacecraftTexts(),
 		];
 
 		// 검사기가 실제로 잡는지 먼저 확인한다.

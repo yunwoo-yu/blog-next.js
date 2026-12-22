@@ -18,15 +18,18 @@ import {
 	getPrintOthers,
 	getPrintReferences,
 	getPrintSkills,
+	getPrintSpacecraft,
 	getTotalCareerDuration,
 	PRINT_FEATURED_SLUGS,
 	PRINT_FOOTER_LABEL,
 	PRINT_IDENTITY_CLAIM,
+	PRINT_LIMITS,
 	PRINT_MAX_DIAGRAM_STEPS,
 	PRINT_MAX_TROUBLES,
 	PRINT_PORTFOLIO_URL,
 	PRINT_TITLE,
 } from '@/portfolio/print';
+import { SPACECRAFT_CASE, SPACECRAFT_ONE_LINE, SPACECRAFT_PRINT_SCREEN } from '@/portfolio/spacecraft';
 
 import PortfolioTopBar from './PortfolioTopBar';
 import PrintButton from './PrintButton';
@@ -58,16 +61,16 @@ describe('/portfolio/print', () => {
 		expect(style.textContent).toContain(JSON.stringify(PRINT_FOOTER_LABEL));
 	});
 
-	it('묶음 마커가 표지 1 + 사례 5 + 그 밖의 작업 1 이고, 사례 안을 강제로 쪽 나누지 않는다', () => {
+	it('묶음 마커가 표지 1 + 사례 5 + 그 밖의 작업 1 + 개인 프로젝트 1 이고, 사례 안을 강제로 쪽 나누지 않는다', () => {
 		const { container } = render(<PortfolioPrintPage />);
 		const pages = Array.from(container.querySelectorAll<HTMLElement>('[data-print-page]')).map(
 			el => el.dataset.printPage,
 		);
 
-		expect(pages).toEqual(['cover', ...PRINT_FEATURED_SLUGS.map(() => 'case'), 'others']);
+		expect(pages).toEqual(['cover', ...PRINT_FEATURED_SLUGS.map(() => 'case'), 'others', 'case']);
 		expect(
 			Array.from(container.querySelectorAll<HTMLElement>('[data-print-case]')).map(el => el.dataset.printCase),
-		).toEqual([...PRINT_FEATURED_SLUGS]);
+		).toEqual([...PRINT_FEATURED_SLUGS, SPACECRAFT_CASE.slug]);
 		for (const article of container.querySelectorAll('[data-print-case]')) {
 			// 사례는 새 쪽에서 시작하고(묶음 하나), 안쪽에는 쪽 나눔이 없다. 내용만큼 흐르도록 인쇄 최소 높이를 끈다.
 			const sheets = article.querySelectorAll('[data-print-page]');
@@ -97,7 +100,7 @@ describe('/portfolio/print', () => {
 			`정책 플랫폼, B2B 어드민, AI 챗봇, WebGL 서비스까지 ${RESUME.projects.length}개 제품 프론트엔드를 개발했습니다.`,
 		);
 		expect(cover.textContent).toContain(PRINT_IDENTITY_CLAIM);
-		expect(cover.textContent).toMatch(/사례 9개\s*전문/);
+		expect(cover.textContent).toMatch(/사례 9개 · 개인 프로젝트 1개\s*전문/);
 		// 출처 안내문과 측정·관측·전언·기재 칩은 없다(출처는 수치 문장 안 괄호로 둔다).
 		expect(cover.textContent).not.toMatch(/수치는 측정|측정·관측|관측|전언|기재/);
 	});
@@ -116,18 +119,20 @@ describe('/portfolio/print', () => {
 		}
 	});
 
-	it('표지 목차는 대표 사례 5개 + 그 밖의 작업이고, 흐름에 따라 바뀌는 쪽 번호는 싣지 않는다', () => {
+	it('표지 목차는 대표 사례 5개 + 그 밖의 작업 + 개인 프로젝트이고, 흐름에 따라 바뀌는 쪽 번호는 싣지 않는다', () => {
 		const { container } = render(<PortfolioPrintPage />);
 		const toc = Array.from(pageOf(container, 'cover').querySelectorAll<HTMLElement>('[data-toc-item]'));
 		const featured = getPrintFeatured();
 
-		expect(toc).toHaveLength(featured.length + 1);
+		expect(toc).toHaveLength(featured.length + 2);
 		for (const [index, entry] of featured.entries()) {
 			expect(toc[index].textContent).toBe(
 				`${index + 1}${entry.item.title}${entry.item.organization} · ${entry.item.period}`,
 			);
 		}
 		expect(toc[featured.length].textContent).toContain(`그 밖의 작업 ${getPrintOthers().length}건`);
+		expect(toc[featured.length + 1].textContent).toContain(SPACECRAFT_CASE.title);
+		expect(toc[featured.length + 1].textContent).toContain('개인 프로젝트');
 		expect(pageOf(container, 'cover').querySelector('[data-toc-page]')).toBeNull();
 		expect(pageOf(container, 'cover').textContent).toContain(PRINT_PORTFOLIO_URL);
 	});
@@ -201,7 +206,8 @@ describe('/portfolio/print', () => {
 			const { container } = render(<PortfolioPrintPage />);
 			const figures = getPrintFeatured().map(({ slug }) => getExhibit(slug)!.printScreen);
 
-			expect(container.querySelectorAll('figure[data-print-screen]')).toHaveLength(figures.filter(Boolean).length);
+			// 대표 사례 중 인쇄용 크롭이 있는 사례 수 + 개인 프로젝트 SpaceCraft 1장.
+			expect(container.querySelectorAll('figure[data-print-screen]')).toHaveLength(figures.filter(Boolean).length + 1);
 			expect(figures.some(Boolean)).toBe(true);
 			for (const entry of getPrintFeatured()) {
 				const page = pageOf(container, 'case', entry.slug);
@@ -290,6 +296,47 @@ describe('/portfolio/print', () => {
 			for (const contact of getPrintContacts())
 				expect(within(page).getByRole('link', { name: contact.value })).toHaveAttribute('href', contact.href);
 			expect(within(page).getByRole('link', { name: PRINT_PORTFOLIO_URL })).toBeInTheDocument();
+		});
+	});
+
+	describe('개인 프로젝트 SpaceCraft', () => {
+		it('마지막 쪽에 번호 없이 개인 프로젝트·제목·한 줄 요약·문제·해결·구현 포인트·화면·결과를 싣는다', () => {
+			const { container } = render(<PortfolioPrintPage />);
+			const sheets = container.querySelectorAll<HTMLElement>('[data-print-page]');
+			const page = pageOf(container, 'case', SPACECRAFT_CASE.slug);
+
+			expect(sheets[sheets.length - 1]).toBe(page);
+			expect(page.querySelector('.text-print-num')).toBeNull();
+			expect(page.textContent).toContain(SPACECRAFT_CASE.organization);
+			expect(page.textContent).toContain(SPACECRAFT_CASE.service);
+			expect(within(page).getByRole('heading', { level: 2, name: SPACECRAFT_CASE.title })).toBeInTheDocument();
+			expect(page.querySelector('[data-print-oneline]')?.textContent).toBe(SPACECRAFT_ONE_LINE);
+			for (const name of ['문제', '해결', '구현 포인트', '결과'])
+				expect(within(page).getByRole('heading', { level: 3, name })).toBeInTheDocument();
+
+			expect(page.querySelectorAll('[data-testid="trouble"]').length).toBeLessThanOrEqual(PRINT_MAX_TROUBLES);
+			expect(page.querySelectorAll('[data-testid="sequence-diagram"]')).toHaveLength(1);
+			expect(page.querySelectorAll('[data-testid="sequence-step"]').length).toBeLessThanOrEqual(
+				PRINT_MAX_DIAGRAM_STEPS,
+			);
+
+			const figure = page.querySelector('figure[data-print-screen]') as HTMLElement;
+			expect(figure.dataset.printScreen).toBe(SPACECRAFT_PRINT_SCREEN.src);
+			expect(figure.querySelector('figcaption')?.textContent).toContain(SERVICE_SCREEN_NOTICE);
+			const result = within(page).getByRole('heading', { level: 3, name: '결과' }).closest('section') as HTMLElement;
+			expect(result.textContent).toContain('활성 사용자 37명');
+			expect(figure.compareDocumentPosition(result) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		});
+
+		it('인쇄 데이터가 한 줄 요약 80자·구현 포인트 2개·도식 5단계 상한을 지킨다', () => {
+			const spacecraft = getPrintSpacecraft();
+
+			expect(spacecraft.index).toBeNull();
+			expect(spacecraft.entry.oneLine.length).toBeLessThanOrEqual(PRINT_LIMITS.oneLine);
+			expect(spacecraft.troubles.length).toBeLessThanOrEqual(PRINT_MAX_TROUBLES);
+			for (const trouble of spacecraft.troubles) {
+				if (trouble.diagram) expect(trouble.diagram.steps.length).toBeLessThanOrEqual(PRINT_MAX_DIAGRAM_STEPS);
+			}
 		});
 	});
 
