@@ -17,6 +17,7 @@ export type ArchIconName =
 	| 'globe'
 	| 'shield'
 	| 'move'
+	| 'document'
 	| 'share'
 	| 'chevron';
 
@@ -117,6 +118,12 @@ const ICON_SHAPES: Record<ArchIconName, ReactNode> = {
 		<>
 			<path d="M12 3.5v17M3.5 12h17" />
 			<path d="m9.5 6 2.5-2.5L14.5 6M9.5 18l2.5 2.5L14.5 18M6 9.5 3.5 12 6 14.5M18 9.5 20.5 12 18 14.5" />
+		</>
+	),
+	document: (
+		<>
+			<path d="M6 3.5h8l4 4v13H6z" />
+			<path d="M14 3.5v4h4M9 11h6M9 15h6" />
 		</>
 	),
 	share: (

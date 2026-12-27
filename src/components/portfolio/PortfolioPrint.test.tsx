@@ -368,7 +368,7 @@ describe('/portfolio/print', () => {
 			expect(lead!.compareDocumentPosition(flowTitle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 			expect(flowTitle.compareDocumentPosition(architectureTitle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-			// 사용자 흐름 4단계는 번호·제목·설명 순서대로 나오고, 첫 카드에는 입력 예시가 있다.
+			// 사용자 흐름 4단계는 번호·제목·설명 순서대로 나온다.
 			const steps = Array.from(page.querySelectorAll<HTMLElement>('[data-flow-step]'));
 			expect(steps.map(step => step.dataset.flowStep)).toEqual(['1', '2', '3', '4']);
 			for (const [index, step] of SPACECRAFT_FLOW.entries()) {
@@ -376,7 +376,8 @@ describe('/portfolio/print', () => {
 				expect(steps[index].textContent).toContain(step.title);
 				expect(steps[index].textContent).toContain(step.detail);
 			}
-			expect(steps[0].textContent).toContain(SPACECRAFT_FLOW[0].example!);
+			expect(within(page).getByText('입력 예시').closest('li')).toBeNull();
+			expect(within(page).getByText('배치안 공유', { exact: true }).closest('li')).toBeNull();
 		});
 
 		it('시스템 아키텍처는 세 경계 영역과 실제 프로토콜 화살표를 인라인 SVG 하나로 그린다', () => {

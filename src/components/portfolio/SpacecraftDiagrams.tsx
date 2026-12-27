@@ -6,12 +6,11 @@ export const SPACECRAFT_DIAGRAM_LEAD = '3D 배치가 시공 견적 요청으로 
 
 export const SPACECRAFT_FLOW_TITLE = '공간 준비부터 업체 제안까지';
 export const SPACECRAFT_ARCHITECTURE_TITLE = '시스템 아키텍처';
+const FLOW_EXAMPLE = '“8m × 6m 팝업스토어에 쇼케이스 4개, 통로 1.2m”';
 
 interface FlowStep {
 	icon: ArchIconName;
 	title: string;
-	/** 처음 보는 사람이 바로 떠올릴 수 있는 입력 예시. */
-	example?: string;
 	detail: string;
 }
 
@@ -20,32 +19,30 @@ export const SPACECRAFT_FLOW: readonly FlowStep[] = [
 	{
 		icon: 'chat',
 		title: '공간 조건 입력',
-		example: '“8m×6m 팝업, 쇼케이스 4개, 예산 500만”',
-		detail: 'AI가 크기·가구·예산을 읽고, 안 되면 기본 해석기로 바로 넘깁니다.',
+		detail: '공간 크기와 필요한 가구, 통로 폭과 예산을 문장으로 입력합니다.',
 	},
 	{
 		icon: 'shield',
-		title: '배치와 동선 확인',
-		detail: '벽·가구 충돌, 출입문 여유, 통로 폭을 검사하고 기준에 못 미치면 경고를 보여 줍니다.',
+		title: '자동 배치·검증',
+		detail: '가구를 자동으로 놓고 충돌, 출입문 여유, 통로 폭을 확인합니다.',
 	},
 	{
 		icon: 'move',
-		title: '배치안 공유',
-		detail: '링크를 받은 사람은 로그인 없이 3D와 가견적을 보고, 같은 배치를 복사해 편집할 수 있습니다.',
+		title: '편집·가견적',
+		detail: '3D에서 가구를 옮겨 동선을 다시 확인하고 가견적을 봅니다.',
 	},
 	{
-		icon: 'share',
+		icon: 'document',
 		title: '시공 견적 요청',
-		detail: '완성한 배치안으로 요청을 보내고, 승인된 업체의 제안 금액을 비교해 업체를 선택합니다.',
+		detail: '완성한 배치안으로 견적을 요청하고 받은 제안을 비교합니다.',
 	},
 ];
 
-/** 카드 사이 화살표 배지. 작은 화면에서는 카드 아래(↓), 4열이 되는 화면·인쇄에서는 카드 오른쪽(→)에 둔다. */
+/** 카드 사이 여백에 들어가는 방향 표시. */
 const STEP_LINK_CLASS = cn(
-	'absolute left-1/2 flex size-7 -translate-x-1/2 items-center justify-center rounded-full border border-pf-blue-100 bg-white text-pf-blue-700',
-	'-bottom-[1.375rem] rotate-90',
-	'sm:bottom-auto sm:left-auto sm:right-[-1.25rem] sm:top-1/2 sm:translate-x-0 sm:-translate-y-1/2 sm:rotate-0',
-	'print:bottom-auto print:left-auto print:right-[-3.95mm] print:top-1/2 print:size-[4.4mm] print:translate-x-0 print:-translate-y-1/2 print:rotate-0 print:border-[0.5pt]',
+	'absolute -bottom-4 left-1/2 size-3 -translate-x-1/2 rotate-90 text-pf-blue-700',
+	'md:bottom-auto md:left-auto md:right-[-1.125rem] md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:rotate-0',
+	'print:bottom-auto print:left-auto print:right-[-3.5mm] print:top-1/2 print:size-[2mm] print:translate-x-0 print:-translate-y-1/2 print:rotate-0',
 );
 
 /**
@@ -62,47 +59,47 @@ const SpacecraftDiagrams = () => (
 			<h3 id="spacecraft-flow" className="text-lg font-bold text-pf-gray-900 print:text-[12pt]">
 				{SPACECRAFT_FLOW_TITLE}
 			</h3>
-			<ol className="mt-3 grid list-none gap-4 sm:grid-cols-4 sm:gap-3 print:mt-[3mm] print:grid-cols-4 print:gap-[3.5mm]">
-				{SPACECRAFT_FLOW.map(({ icon, title, example, detail }, index) => (
+			<p className="mt-1.5 text-[13px] text-pf-gray-700 print:mt-[1.5mm] print:text-[8.8pt]">
+				<strong className="mr-1.5 font-semibold text-pf-gray-900">입력 예시</strong>
+				{FLOW_EXAMPLE}
+			</p>
+			<ol className="mt-3 grid list-none gap-5 md:grid-cols-4 md:gap-6 print:mt-[2.5mm] print:grid-cols-4 print:gap-[5mm]">
+				{SPACECRAFT_FLOW.map(({ icon, title, detail }, index) => (
 					<li
 						key={title}
 						data-flow-step={index + 1}
-						className="relative flex min-w-0 flex-col break-inside-avoid rounded-xl border border-pf-line bg-pf-gray-50 px-3.5 pb-3.5 pt-3 print:rounded-[2mm] print:px-[3mm] print:pb-[3mm] print:pt-[2.8mm]">
-						<div className="flex items-center gap-1.5">
+						className="relative min-w-0 break-inside-avoid rounded-xl border border-pf-line bg-pf-gray-50 p-3 print:rounded-[2mm] print:px-[2.6mm] print:py-[2.4mm]">
+						<div className="flex min-h-6 items-start gap-1.5 md:min-h-10 print:min-h-[5mm]">
 							<span
 								aria-hidden="true"
 								className="inline-flex size-[22px] flex-none items-center justify-center rounded-full bg-pf-blue-700 text-[12.5px] font-bold leading-none text-white print:size-[4.4mm] print:text-[8.2pt]">
 								{index + 1}
 							</span>
-							<h4 className="min-h-[2.6em] min-w-0 flex-1 break-keep text-[15.5px] font-bold leading-[1.3] tracking-[-0.01em] text-pf-gray-900 print:text-[9.6pt]">
+							<h4 className="min-w-0 flex-1 break-keep text-[15px] font-bold leading-[1.4] text-pf-gray-900 print:text-[9.3pt]">
 								{title}
 							</h4>
 							<ArchIcon
 								name={icon}
-								className="size-[18px] flex-none text-pf-blue-700 print:size-[4.6mm]"
+								className="size-[18px] flex-none text-pf-blue-700 print:size-[4mm]"
 								strokeWidth={1.9}
 							/>
 						</div>
-						{example && (
-							<p className="mt-2.5 break-keep rounded-md border border-pf-blue-100 bg-white px-2 py-1.5 text-[12.5px] font-semibold leading-[1.45] text-pf-blue-800 print:mt-[2mm] print:rounded-[1.2mm] print:px-[1.8mm] print:py-[1.4mm] print:text-[8.4pt]">
-								{example}
-							</p>
-						)}
-						<p
-							className={cn(
-								'break-keep text-[13px] leading-[1.55] text-pf-gray-700 print:text-[8.4pt] print:leading-[1.5]',
-								example ? 'mt-2 print:mt-[1.6mm]' : 'mt-2.5 print:mt-[2.2mm]',
-							)}>
+						<p className="mt-1.5 break-keep text-[13px] leading-[1.5] text-pf-gray-700 print:mt-[1.5mm] print:text-[8.8pt]">
 							{detail}
 						</p>
 						{index < SPACECRAFT_FLOW.length - 1 && (
-							<span aria-hidden="true" className={STEP_LINK_CLASS}>
-								<ArchIcon name="chevron" className="size-4 print:size-[2.6mm]" strokeWidth={2.4} />
-							</span>
+							<ArchIcon name="chevron" className={STEP_LINK_CLASS} strokeWidth={2.4} />
 						)}
 					</li>
 				))}
 			</ol>
+			<p className="mt-3 flex items-start gap-1.5 break-keep text-[13px] text-pf-gray-700 print:mt-[2mm] print:text-[8.8pt]">
+				<ArchIcon name="share" className="mt-0.5 size-4 flex-none text-pf-blue-700 print:size-[3mm]" />
+				<span>
+					<strong className="mr-1.5 font-semibold text-pf-gray-900">배치안 공유</strong>
+					공유 링크로 로그인 없이 3D 배치와 가견적을 볼 수 있습니다.
+				</span>
+			</p>
 		</section>
 
 		<section aria-labelledby="spacecraft-architecture">
