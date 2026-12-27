@@ -372,7 +372,7 @@ describe('/portfolio/print', () => {
 			const steps = Array.from(page.querySelectorAll<HTMLElement>('[data-flow-step]'));
 			expect(steps.map(step => step.dataset.flowStep)).toEqual(['1', '2', '3', '4']);
 			for (const [index, step] of SPACECRAFT_FLOW.entries()) {
-				expect(steps[index].textContent).toContain(String(index + 1));
+				expect(steps[index].querySelector(`svg[data-step-number="${index + 1}"]`)).toBeInTheDocument();
 				expect(steps[index].textContent).toContain(step.title);
 				expect(steps[index].textContent).toContain(step.detail);
 			}

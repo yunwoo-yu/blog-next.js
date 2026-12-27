@@ -8,6 +8,14 @@ export const SPACECRAFT_FLOW_TITLE = '공간 준비부터 업체 제안까지';
 export const SPACECRAFT_ARCHITECTURE_TITLE = '시스템 아키텍처';
 const FLOW_EXAMPLE = '“8m × 6m 팝업스토어에 쇼케이스 4개, 통로 1.2m”';
 
+/** 숫자 획의 중심을 원과 같은 좌표에 두어 인쇄 폰트의 기준선에 영향받지 않는다. */
+const STEP_NUMERALS = [
+	'M10 9l2-2v10M9 17h6',
+	'M8.5 9.6C8.5 8 10 7 12 7s3.5 1.1 3.5 2.7c0 1.35-.74 2.15-2 3.15L8.5 17h7',
+	'M8.5 8.8C9.2 7.65 10.5 7 12 7c2 0 3.5 1 3.5 2.45s-1.55 2.4-3.5 2.4h-1.1M12 11.85c2.05 0 3.5 1.05 3.5 2.55S14.05 17 12 17c-1.5 0-2.8-.65-3.5-1.8',
+	'M13.8 17V7l-5.8 6.5h8',
+] as const;
+
 interface FlowStep {
 	icon: ArchIconName;
 	title: string;
@@ -69,12 +77,24 @@ const SpacecraftDiagrams = () => (
 						key={title}
 						data-flow-step={index + 1}
 						className="relative min-w-0 break-inside-avoid rounded-xl border border-pf-line bg-pf-gray-50 p-3 print:rounded-[2mm] print:px-[2.6mm] print:py-[2.4mm]">
-						<div className="flex min-h-6 items-start gap-1.5 md:min-h-10 print:min-h-[5mm]">
-							<span
+						<div className="flex min-h-6 items-center gap-1.5 md:min-h-10 print:min-h-[5mm]">
+							<svg
+								data-step-number={index + 1}
+								viewBox="0 0 24 24"
 								aria-hidden="true"
-								className="inline-flex size-[22px] flex-none items-center justify-center rounded-full bg-pf-blue-700 text-[12.5px] font-bold leading-none text-white print:size-[4.4mm] print:text-[8.2pt]">
-								{index + 1}
-							</span>
+								focusable="false"
+								className="block size-[22px] flex-none text-pf-blue-700 print:size-[4.6mm]">
+								<circle cx={12} cy={12} r={12} fill="currentColor" />
+								<path
+									d={STEP_NUMERALS[index]}
+									transform="translate(12 12) scale(1.15) translate(-12 -12)"
+									fill="none"
+									stroke="white"
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									strokeWidth={1.7}
+								/>
+							</svg>
 							<h4 className="min-w-0 flex-1 break-keep text-[15px] font-bold leading-[1.4] text-pf-gray-900 print:text-[9.3pt]">
 								{title}
 							</h4>
