@@ -191,7 +191,7 @@ describe('/portfolio/print', () => {
 			const { container } = render(<PortfolioPrintPage />);
 			const expected: Record<string, string> = {
 				'wello-responsive-search': '데스크톱 평균 참여 시간이 약 20% 증가했습니다(GA4, 개편 전후 2주 단순 비교).',
-				'donation-duplicate-guard': '중복 기부 관련 CS 재문의가 약 70% 줄었습니다(CS 담당자 전언).',
+				'donation-duplicate-guard': '중복 기부 관련 CS 재문의가 약 70% 줄었습니다.',
 				'avatar-studio-performance': 'FCP가 3초 이상에서 400~600ms로 줄었습니다(Lighthouse 측정).',
 			};
 

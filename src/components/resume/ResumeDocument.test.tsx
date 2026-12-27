@@ -6,8 +6,6 @@ import RESUME from '@/constant/resume';
 
 import ResumeDocument from './ResumeDocument';
 
-const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
 const headingOrder = () =>
 	screen
 		.getAllByRole('heading', { level: 3 })
@@ -36,14 +34,15 @@ describe('이력서 문서 (경력·프로젝트 통합)', () => {
 		});
 	});
 
-	it('서비스 제목은 무슨 서비스인지 설명을 먼저, 서비스 이름을 뒤에 적는다', () => {
+	it('서비스 제목은 이름을 먼저 적고 서비스 설명을 뒤에 붙인다', () => {
 		render(<ResumeDocument integrated />);
 
 		for (const project of RESUME.projects) {
-			const title = screen.getByRole('heading', { level: 5, name: new RegExp(`${escapeRegExp(project.service)}$`) });
-			if (project.serviceDescription) {
-				expect(title.textContent?.startsWith(project.serviceDescription)).toBe(true);
-			}
+			const title = screen.getByRole('heading', {
+				level: 5,
+				name: [project.service, project.serviceDescription].filter(Boolean).join(' '),
+			});
+			expect(title.textContent?.startsWith(project.service)).toBe(true);
 			expect(title.textContent).not.toContain(`${project.organization} · `);
 		}
 	});

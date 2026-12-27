@@ -113,7 +113,7 @@ describe('포트폴리오 본문 규칙', () => {
 		}
 	});
 
-	it('통합 챗봇에서 본인 몫이 작거나 근거 없는 영역(프롬프트·모델 설정·비용 통계·광고 정책)을 공개 문구에 쓰지 않는다', () => {
+	it('통합 챗봇에서 본인 몫이 작거나 근거 없는 영역(모델 설정·비용 통계·광고 정책)을 공개 문구에 쓰지 않는다', () => {
 		const story = STORIES.find(story => story.slug === 'ai-chatbot-cms')!;
 		// 화면에 나가는 모든 글: 공통 공개 문구 + 사례 단계 본문 + 예시 화면(데이터·alt·caption).
 		const texts = [
@@ -122,8 +122,8 @@ describe('포트폴리오 본문 규칙', () => {
 			...EXAMPLE_SCREENS.map(example => JSON.stringify(example)),
 		];
 
-		expect(story.checks.join(' ')).toMatch(/프롬프트·모델 설정·비용 통계·광고 정책은 본인 몫이 작거나 근거가 없어/);
-		for (const text of texts) expect(text, text).not.toMatch(/프롬프트 설정|모델 설정|비용 통계|광고 정책/);
+		expect(story.checks.join(' ')).toMatch(/모델 설정·비용 통계·광고 정책은 본인 몫이 작거나 근거가 없어/);
+		for (const text of texts) expect(text, text).not.toMatch(/모델 설정|비용 통계|광고 정책/);
 	});
 
 	it('아바타 성능 개선은 본인이 한 lazy·Suspense·CDN 작업과 Lighthouse 로 잰 FCP 를 함께 밝힌다', () => {

@@ -98,7 +98,7 @@ export const CAREER_DESCRIPTION_CAREERS: DetailCareer[] = [
 								],
 							},
 							{
-								title: '중복 기부 관련 CS 재문의가 약 70% 줄었습니다(CS 담당자 전언).',
+								title: '중복 기부 관련 CS 재문의가 약 70% 줄었습니다.',
 								highlights: ['CS 재문의가 약 70% 줄었습니다'],
 							},
 						],

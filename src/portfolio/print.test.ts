@@ -54,7 +54,7 @@ describe('인쇄 문구 데이터', () => {
 		}
 	});
 
-	it('수치는 결과 문장 안의 짧은 괄호로 출처를 밝힌다(고정 규칙)', () => {
+	it('측정 수치의 출처는 유지하고 중복 기부 CS 성과는 간결하게 적는다', () => {
 		const resultOf = (slug: string) =>
 			PORTFOLIO_CASES.find(item => item.slug === slug)!.stages.find(stage => stage.id === 'result')!.text;
 		const donationCase = PORTFOLIO_CASES.find(item => item.slug === 'donation-duplicate-guard')!;
@@ -62,14 +62,12 @@ describe('인쇄 문구 데이터', () => {
 		expect(resultOf('wello-responsive-search')).toMatch(
 			/^데스크톱 평균 참여 시간이 약 20% 증가했습니다\(GA4, 개편 전후 2주 단순 비교\)\./,
 		);
-		expect(resultOf('donation-duplicate-guard')).toMatch(
-			/^중복 기부 관련 CS 재문의가 약 70% 줄었습니다\(CS 담당자 전언\)\./,
-		);
+		expect(resultOf('donation-duplicate-guard')).toMatch(/^중복 기부 관련 CS 재문의가 약 70% 줄었습니다\./);
 		expect(resultOf('avatar-studio-performance')).toMatch(
 			/^FCP가 3초 이상에서 400~600ms로 줄었습니다\(Lighthouse 측정\)\./,
 		);
 		expect(donationCase.summary).toContain('약 70%');
-		expect(donationCase.summary).toContain('(CS 담당자 전언)');
+		expect(donationCase.summary).not.toContain('(CS 담당자 전언)');
 	});
 
 	it('표지 소개 둘째 문장은 정해진 한 문장이고, 앞 문장은 서비스 범위를 밝힌다', () => {
@@ -173,7 +171,7 @@ describe('기술 자료 링크', () => {
 		expect(blog.url).toBe(REVERSE_INFINITE_SCROLL_POST_URL);
 		expect(pr.url).toBe(ARGO_WORKFLOWS_PR_URL);
 		expect(blog.point).toBe('역방향 무한스크롤 구현 2가지 비교');
-		expect(pr.point).toBe('Argo Workflows UI 기여 PR 3건 머지(1건 공동 작성)');
+		expect(pr.point).toBe('Argo Workflows UI 개선 3건에 기여');
 		expect(Object.keys(blog)).not.toContain('pointLabel');
 	});
 });

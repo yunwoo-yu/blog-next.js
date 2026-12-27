@@ -217,7 +217,7 @@ export type Activity = {
 	title: string;
 	organization: string;
 	period: string;
-	/** 이력서에 싣는 항목. 수상·선정만 간결하게 적는다. */
+	/** 이력서에 싣는 항목. 학습·구현 내용과 수상·기여를 간결하게 적는다. */
 	items: (string | ActivityItem)[];
 	/** 포트폴리오에서만 싣는 활동 내용. 링크는 문장 안 문구나 "(제목)" 꼴로 건다. */
 	detail?: (string | ActivityItem)[];
@@ -319,10 +319,10 @@ const PROJECTS: ServiceProject[] = [
 				title: '고향사랑기부 외부 납부 확인 및 중복 기부 재확인',
 				caseSlug: 'donation-duplicate-guard',
 				date: '2025.12 ~ 2026.01',
-				heading: '중복 기부 방지 로직 개선',
+				heading: '중복 기부 문제 발굴 및 개선',
 				summary:
-					'외부 납부 후 완료 버튼을 누르지 않고 나가면 기부 완료가 반영되지 않아 중복 기부 CS가 반복됐습니다. 복귀 시 완료 여부를 조회하고 재기부 전에는 최신 완료 이력을 보고 계속할지 고르게 했습니다. CS 재문의가 약 70% 줄었습니다(CS 담당자 전언).',
-				highlights: ['CS 재문의가 약 70% 줄었습니다'],
+					'CS 담당자와의 대화에서 잦은 중복 기부 문의를 듣고 원인을 찾았습니다. 외부 납부 후 완료 반영이 늦어 사용자가 실패로 알고 다시 기부하는 문제였습니다. 개선을 제안해 복귀 시 납부 결과를 조회하고 재기부 전 미완료 건 처리 요청 후 최신 완료 이력을 확인하게 했습니다. CS 재문의가 약 70% 줄었습니다.',
+				highlights: ['잦은 중복 기부 문의를 듣고 원인을 찾았습니다', 'CS 재문의가 약 70% 줄었습니다'],
 			},
 			{
 				title: '의료·통신 마이데이터 연동 및 연결 관리 구축',
@@ -344,21 +344,18 @@ const PROJECTS: ServiceProject[] = [
 			{
 				title: '번들 크기 줄이기: 라이브러리 교체와 tree shaking 정리',
 				date: '2025.12 ~ 2026.01',
-				heading: '초기 번들 크기 감축',
+				heading: '라이브러리 경량화 및 로딩 최적화',
 				summary:
-					'200KB대 화면 캡처 라이브러리를 경량 패키지로 교체하고 애니메이션 라이브러리를 경량화해 초기 번들 크기를 줄였습니다. 중복 설정을 없애고 sideEffects를 명시해 tree-shaking이 동작하게 개선했습니다.',
-				highlights: ['화면 캡처 라이브러리를 경량 패키지로 교체', 'tree-shaking이 동작하게 개선'],
+					'화면 캡처 기능을 경량 라이브러리로 교체해 캡처 라이브러리의 번들 크기를 약 211KB에서 24KB로 줄이고 필요할 때만 로딩하도록 개선했습니다. 애니메이션은 SVG 렌더러만 포함해 불필요한 코드를 줄였습니다. 공용 패키지의 sideEffects 설정을 정리해 사용하지 않는 컴포넌트와 의존성이 번들에 포함되는 것을 줄였습니다.',
+				highlights: ['캡처 라이브러리의 번들 크기를 약 211KB에서 24KB로 줄이고', '필요할 때만 로딩하도록 개선'],
 			},
 			{
 				title: 'SSR 환경의 로그인 세션·개인화 데이터 오류 수정',
 				date: '2025.12 ~ 2026.01',
-				heading: 'SSR 세션 오류 수정',
+				heading: 'SSR 세션 및 캐시 오류 수정',
 				summary:
-					'로그인 직후 서버가 세션을 못 읽던 문제와 마이페이지 깜빡임을 해결했습니다. 사용자별 데이터에 revalidate 캐시가 걸려 최대 60초간 타인의 지역 소식이 노출되던 캐시 오류도 수정했습니다.',
-				highlights: [
-					'서버가 세션을 못 읽던 문제와 마이페이지 깜빡임을 해결',
-					'타인의 지역 소식이 노출되던 캐시 오류도 수정',
-				],
+					'로그인 후 SSR에 이전 인증 상태가 남아 페이지를 새로 불러와 서버가 새 쿠키를 읽도록 수정했습니다. 지역 소식은 조회 조건에 지역 코드가 빠져 캐시가 잘못 재사용됨을 확인했습니다. 요청과 쿼리키에 지역 코드를 반영해 지역별 캐시를 구분하고 다른 지역 소식이 표시되지 않도록 했습니다.',
+				highlights: ['페이지를 새로 불러와 서버가 새 쿠키를 읽도록 수정', '요청과 쿼리키에 지역 코드를 반영'],
 			},
 		],
 	},
@@ -418,10 +415,13 @@ const PROJECTS: ServiceProject[] = [
 				title: 'AI 챗봇 사용자 서비스·운영 CMS 구축',
 				caseSlug: 'ai-chatbot-cms',
 				date: '2025.01 ~ 2025.08',
-				heading: '챗봇 스트림 대화 화면 구현',
+				heading: 'AI 챗봇 대화 기능 개발',
 				summary:
-					'OpenAI Assistants의 스트림 응답을 대화 화면에 이어서 반영했습니다. 이전 대화를 불러올 때는 늘어난 높이만큼 스크롤을 보정하는 역방향 무한스크롤로 읽던 위치를 유지했습니다.',
-				highlights: ['스트림 응답을 대화 화면에 이어서 반영', '읽던 위치를 유지'],
+					'OpenAI Assistants API와 NestJS를 연동해 대화 생성·메시지 전송·스트리밍 응답부터 대화 화면과 텍스트 애니메이션까지 구현했습니다. 역방향 무한스크롤과 스크롤 보정으로 이전 대화를 불러와도 읽던 위치를 유지했습니다.',
+				highlights: [
+					'대화 생성·메시지 전송·스트리밍 응답부터 대화 화면과 텍스트 애니메이션까지 구현',
+					'이전 대화를 불러와도 읽던 위치를 유지',
+				],
 				links: [
 					{
 						title: '역방향 무한스크롤',
@@ -432,10 +432,10 @@ const PROJECTS: ServiceProject[] = [
 			{
 				title: 'AI 챗봇 운영 CMS 기능 구현',
 				date: '2025.01 ~ 2025.08',
-				heading: 'RAG 챗봇 운영 기능 개발',
+				heading: 'RAG 챗봇 운영 CMS 개발',
 				summary:
-					'OpenAI Assistants API로 프롬프트와 File Search를 구성하고 벡터 스토어 문서 관리와 방문자·대화 통계 조회 화면을 개발했습니다.',
-				highlights: ['프롬프트와 File Search를 구성', '벡터 스토어 문서 관리와 방문자·대화 통계 조회 화면을 개발'],
+					'챗봇 SDK를 도입한 사업자가 프롬프트와 참조 문서를 직접 관리할 수 있는 CMS를 개발했습니다. 파일 업로드·삭제와 벡터 스토어 연결로 File Search 기반 응답을 구성하고 방문자·대화 통계 조회 기능을 구현했습니다.',
+				highlights: ['프롬프트와 참조 문서를 직접 관리할 수 있는 CMS를 개발', '방문자·대화 통계 조회 기능을 구현'],
 			},
 			{
 				title: '고객사별 메타데이터·Open Graph 서버 렌더링',
@@ -501,13 +501,14 @@ const PROJECTS: ServiceProject[] = [
 
 const EDUCATION: Education[] = [{ title: '한국방송통신대학교 컴퓨터학과', period: '2026.03 ~ 재학 중' }];
 
-/** 대외활동: 활동명·기간과 수상, 링크가 필요한 오픈소스 기여만 간결하게 싣는다. 링크는 항목 제목 자체에 건다. */
+/** 대외활동: 배운 내용·구현 경험과 수상·기여를 간결하게 싣는다. 링크는 항목 제목 자체에 건다. */
 const ACTIVITIES: Activity[] = [
 	{
 		title: '항해플러스 프론트엔드 6기',
 		organization: '',
 		period: '2025.07 ~ 2025.09',
 		items: [
+			'Virtual DOM·React 훅을 직접 구현하며 내부 동작을 학습하고 TDD·성능 최적화를 실습',
 			{
 				text: '최종 주차 성능 최적화 과제 BP(Best Practice) 선정',
 				links: [{ title: 'BP(Best Practice)', url: HANGHAE_BP_PR_URL }],
@@ -525,10 +526,10 @@ const ACTIVITIES: Activity[] = [
 		items: [
 			'과학기술정보통신부 장관상 대상 수상',
 			{
-				text: 'Argo Workflows UI 기여 PR 3건 머지(1건 공동 작성)',
+				text: 'Argo Workflows UI 개선 3건에 기여',
 				links: [
 					{
-						title: 'Argo Workflows UI 기여 PR 3건 머지',
+						title: 'Argo Workflows UI 개선 3건',
 						url: ARGO_WORKFLOWS_PR_URL,
 					},
 				],
@@ -539,7 +540,10 @@ const ACTIVITIES: Activity[] = [
 		title: '멋쟁이사자처럼 프론트엔드 스쿨 3기',
 		organization: '멋쟁이사자처럼',
 		period: '2022.08 ~ 2023.01',
-		items: ['Dawn With Me 4인 팀장, 게시판 CRUD·프로필·인증 라우팅 구현'],
+		items: [
+			'프론트엔드 개발 교육 과정 수료, 회고조 팀장으로 매주 학습 회고 진행',
+			'Dawn With Me 4인 팀장, 게시판 CRUD·프로필·인증 라우팅 구현',
+		],
 		detail: [
 			'Dawn With Me 4인 팀을 이끌며 프로젝트 구조를 설계하고 게시판 CRUD·프로필·인증 라우팅을 구현했습니다. 별도 회고조의 조장을 맡아 매주 회고 모임을 운영했습니다.',
 		],

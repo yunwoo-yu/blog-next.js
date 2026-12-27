@@ -17,13 +17,15 @@ describe('대외활동', () => {
 		}
 	});
 
-	it('활동마다 수상·선정·기여·역할을 짧은 불릿으로 적는다', () => {
+	it('활동마다 학습·구현 경험과 수상·기여·역할을 짧은 불릿으로 적는다', () => {
 		render(<Activities />);
 
 		expect(screen.queryAllByRole('listitem').map(item => item.textContent)).toEqual([
+			'Virtual DOM·React 훅을 직접 구현하며 내부 동작을 학습하고 TDD·성능 최적화를 실습',
 			'최종 주차 성능 최적화 과제 BP(Best Practice) 선정',
 			'과학기술정보통신부 장관상 대상 수상',
-			'Argo Workflows UI 기여 PR 3건 머지(1건 공동 작성)',
+			'Argo Workflows UI 개선 3건에 기여',
+			'프론트엔드 개발 교육 과정 수료, 회고조 팀장으로 매주 학습 회고 진행',
 			'Dawn With Me 4인 팀장, 게시판 CRUD·프로필·인증 라우팅 구현',
 		]);
 	});
@@ -31,7 +33,7 @@ describe('대외활동', () => {
 	it('항해플러스 BP와 오픈소스 기여는 각각 실제 PR 링크로 걸고 PDF에서도 링크로 보인다', () => {
 		render(<Activities />);
 
-		const link = screen.getByRole('link', { name: 'Argo Workflows UI 기여 PR 3건 머지' });
+		const link = screen.getByRole('link', { name: 'Argo Workflows UI 개선 3건' });
 
 		expect(link).toHaveAttribute('href', expect.stringContaining('is%3Amerged+involves%3Ayunwoo-yu'));
 		expect(link.className).toContain('underline');
@@ -49,7 +51,7 @@ describe('대외활동', () => {
 		expect(screen.getAllByRole('link')).toHaveLength(2);
 	});
 
-	it('멋쟁이사자처럼은 팀 프로젝트 역할을 한 줄로 보여 준다', () => {
+	it('멋쟁이사자처럼은 교육 과정과 회고 운영 및 프로젝트 역할을 보여 준다', () => {
 		render(<Activities />);
 
 		const article = screen
@@ -60,6 +62,9 @@ describe('대외활동', () => {
 			within(article)
 				.getAllByRole('listitem')
 				.map(item => item.textContent),
-		).toEqual(['Dawn With Me 4인 팀장, 게시판 CRUD·프로필·인증 라우팅 구현']);
+		).toEqual([
+			'프론트엔드 개발 교육 과정 수료, 회고조 팀장으로 매주 학습 회고 진행',
+			'Dawn With Me 4인 팀장, 게시판 CRUD·프로필·인증 라우팅 구현',
+		]);
 	});
 });

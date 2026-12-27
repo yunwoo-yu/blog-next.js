@@ -56,10 +56,10 @@ export function StandaloneServiceList({ projects }: { projects: ServiceProject[]
 	);
 }
 
-/** 통합 레이아웃의 서비스 목록: 경력 아래에 서비스 제목과 항목을 구분선으로 잇는다. */
+/** 통합 레이아웃의 서비스 목록: 경력 아래에 서비스 제목과 항목을 여백으로 구분한다. */
 export function IntegratedServiceList({ projects }: { projects: ServiceProject[] }) {
 	return (
-		<div className="mt-5 divide-y divide-gray-300 dark:divide-gray-600 print:mt-3 print:!divide-gray-300">
+		<div className="mt-5 print:mt-3">
 			{projects.map(project => (
 				<section
 					key={project.service}
@@ -93,8 +93,7 @@ function WorkItem({ item }: { item: ProjectItem }) {
 }
 
 /**
- * 통합 레이아웃의 서비스 제목: 무슨 서비스인지(설명)를 먼저 굵게 쓰고 서비스 이름을 뒤에 붙인다.
- * 회사명(웰로) 바로 다음에 서비스 이름(Wello)이 와서 반복처럼 읽히지 않게 하려는 순서다.
+ * 통합 레이아웃의 서비스 제목: 서비스 이름을 먼저 적고 설명을 뒤에 붙인다.
  * 사이트가 있는 서비스는 이름을 사이트 링크로 건다.
  */
 function ServiceTitle({ project }: { project: ServiceProject }) {
@@ -102,7 +101,6 @@ function ServiceTitle({ project }: { project: ServiceProject }) {
 
 	return (
 		<h5 className="break-keep text-base font-bold leading-7 text-gray-950 dark:text-gray-50 print:break-after-avoid print:!text-gray-950">
-			{project.serviceDescription && <>{project.serviceDescription} </>}
 			{project.serviceUrl ? (
 				<a
 					href={project.serviceUrl}
@@ -114,6 +112,7 @@ function ServiceTitle({ project }: { project: ServiceProject }) {
 			) : (
 				<span className={name}>{project.service}</span>
 			)}
+			{project.serviceDescription && <> {project.serviceDescription}</>}
 		</h5>
 	);
 }

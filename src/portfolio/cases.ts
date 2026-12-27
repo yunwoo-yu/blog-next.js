@@ -89,7 +89,7 @@ const CASE_SOURCES: PortfolioCaseSource[] = [
 		slug: 'donation-duplicate-guard',
 		title: '고향사랑기부 외부 납부 확인 및 중복 기부 재확인',
 		summary:
-			'외부 납부에서 돌아오면 완료 여부를 조회하고, 재기부 전에는 미완료 기부의 처리 요청이 끝난 뒤 최신 완료 이력을 조회해 계속할지 고르게 했고, 중복 기부 관련 CS 재문의는 약 70% 줄었습니다(CS 담당자 전언).',
+			'외부 납부에서 돌아오면 완료 여부를 조회하고, 재기부 전에는 미완료 기부의 처리 요청이 끝난 뒤 최신 완료 이력을 조회해 계속할지 고르게 했고, 중복 기부 관련 CS 재문의는 약 70% 줄었습니다.',
 		keywords: ['확인 버튼', '납부 번호', '웹뷰', 'CS 재문의'],
 		resumeRef: {
 			organization: ORGANIZATIONS.WELLO,

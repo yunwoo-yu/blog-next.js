@@ -281,7 +281,7 @@ describe('이력서 프로젝트 데이터', () => {
 
 	it('소제목은 무엇을 했는지 동작(구축·구현·개선 등)으로 끝나 역할이 드러난다', () => {
 		for (const item of items) {
-			expect(item.heading, item.title).toMatch(/(구축|구현|개선|수정|조치|감축|전환|개발|업그레이드)$/);
+			expect(item.heading, item.title).toMatch(/(구축|구현|개선|수정|조치|감축|전환|개발|업그레이드|최적화)$/);
 		}
 	});
 });
@@ -291,15 +291,16 @@ describe('AI Talker 항목', () => {
 		const project = RESUME.projects.find(project => project.service === 'AI Talker')!;
 
 		expect(project.items.map(item => item.heading)).toEqual([
-			'챗봇 스트림 대화 화면 구현',
-			'RAG 챗봇 운영 기능 개발',
+			'AI 챗봇 대화 기능 개발',
+			'RAG 챗봇 운영 CMS 개발',
 			'고객사별 SSR 메타데이터 구축',
 		]);
 		expect(project.items.map(item => item.caseSlug)).toEqual(['ai-chatbot-cms', undefined, undefined]);
 		for (const item of project.items) expect(item.date, item.heading).toBe('2025.01 ~ 2025.08');
 
 		const [chat, cms, ssr] = project.items;
-		for (const fact of ['스트림', '읽던 위치를 유지', '역방향 무한스크롤']) expect(chat.summary, fact).toContain(fact);
+		for (const fact of ['스트리밍', '읽던 위치를 유지', '역방향 무한스크롤'])
+			expect(chat.summary, fact).toContain(fact);
 		for (const fact of ['프롬프트', 'File Search', '벡터 스토어', '방문자·대화 통계'])
 			expect(cms.summary, fact).toContain(fact);
 		// 본인 몫이 작거나 근거 없는 영역은 쓰지 않는다(portfolio/content-rules.test.ts 와 같은 결정).
