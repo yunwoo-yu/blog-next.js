@@ -59,9 +59,10 @@
 }
 
 @media print {
-  /* html·body 는 루트 레이아웃 소유라 이 route 의 요소에 붙인 Tailwind 로 지정할 수 없다. 배경은 globals.css 의 인쇄 규칙을 따른다. */
+  /* next-themes 가 html 에 넣는 인라인 color-scheme: dark 보다 우선해야
+     배경 그래픽을 켜고 저장해도 쪽 여백까지 흰색으로 인쇄된다. */
   html,
   body {
-    color-scheme: light;
+    color-scheme: light !important;
   }
 }
