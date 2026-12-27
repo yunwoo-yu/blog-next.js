@@ -10,7 +10,6 @@ import { getExhibit, type ServiceScreen } from '@/portfolio/exhibits';
 import { PORTFOLIO_KEY_RESULTS } from '@/portfolio/overview';
 import { type CaseStory as CaseStoryData, getStory } from '@/portfolio/stories';
 import { cn } from '@/utils/utils';
-
 import CaseCover from './CaseCover';
 import CaseGlance from './CaseGlance';
 import CaseRow from './CaseRow';
@@ -18,6 +17,7 @@ import CaseStory from './CaseStory';
 import ExampleScreen from './ExampleScreen';
 import Paragraphs from './Paragraphs';
 import ServiceScreenFigure from './ServiceScreenFigure';
+import ServiceTitle from './ServiceTitle';
 import { FOCUS_RING, TEXT_LINK_CLASS } from './styles';
 import { Column, SectionTitle } from './ui';
 
@@ -69,7 +69,7 @@ const CaseStudy = ({ item, children, screen: ownScreen, story: ownStory }: CaseS
 						<span>{[item.service, item.period].filter(Boolean).join(' · ')}</span>
 					</p>
 					<h1 className="mt-3 break-keep text-[28px] font-bold leading-[1.4] tracking-[-0.02em] text-pf-gray-900 md:text-[32px]">
-						{item.title}
+						<ServiceTitle item={item} />
 					</h1>
 				</header>
 

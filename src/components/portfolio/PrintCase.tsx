@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-
 import { renderRichText } from '@/components/resume/highlight';
 import type { CaseStage, PortfolioCase } from '@/portfolio/cases';
 import { getExampleScreen } from '@/portfolio/examples';
@@ -7,11 +6,11 @@ import { getExhibit, type ServiceScreen } from '@/portfolio/exhibits';
 import { getPrintTroubles, type PrintFeatured } from '@/portfolio/print';
 import type { Trouble } from '@/portfolio/stories';
 import { cn } from '@/utils/utils';
-
 import ExampleScreen from './ExampleScreen';
 import { splitParagraphs } from './Paragraphs';
 import PrintDiagram from './PrintDiagram';
 import { PrintBlock, PrintScreenFigure, PrintSheet } from './PrintParts';
+import ServiceTitle from './ServiceTitle';
 
 interface PrintCaseProps {
 	item: PortfolioCase;
@@ -77,7 +76,7 @@ const PrintCase = ({
 					</span>
 				</header>
 				<h2 id={titleId} className="mt-[2mm] max-w-[160mm] text-[16pt] font-bold leading-[1.4] text-print-ink">
-					{item.title}
+					<ServiceTitle item={item} />
 				</h2>
 
 				<p

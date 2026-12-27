@@ -47,6 +47,7 @@ export interface PortfolioCase {
 	organization: string;
 	position: string;
 	service: string;
+	serviceUrl?: string;
 	serviceDescription?: string;
 	period?: string;
 	stages: CaseStage[];
@@ -190,6 +191,7 @@ const resolveCase = (source: PortfolioCaseSource): ResumePortfolioCase => {
 		organization: career.organization,
 		position: career.position,
 		service: group.service,
+		serviceUrl: group.serviceUrl,
 		serviceDescription: group.serviceDescription,
 		period: project.date,
 		stages: project.details.map((detail, index) => ({

@@ -117,6 +117,7 @@ export const SPACECRAFT_STORY: CaseStory = {
 export const SPACECRAFT_CASE: PortfolioCase = {
 	slug: 'spacecraft',
 	title: SPACECRAFT_TITLE,
+	serviceUrl: SPACECRAFT_URL,
 	organization: '개인 프로젝트',
 	position: '개인 프로젝트',
 	service: 'SpaceCraft · baronote.net',
