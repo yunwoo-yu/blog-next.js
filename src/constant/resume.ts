@@ -304,7 +304,7 @@ const PROJECTS: ServiceProject[] = [
 				heading: '웰마켙 결제·배송 전 과정 구축',
 				summary:
 					'장바구니에서 사전 주문서를 생성해 결제로 연결하고 배송조회·취소·반품·구매확정까지 구현했습니다. 백엔드와 협업해 주문 상태를 바꾸는 개발 환경 전용 어드민 화면을 만들어 상태별 고객 화면을 반복 검증할 수 있게 했습니다.',
-				highlights: ['배송조회·취소·반품·구매확정', '상태별 고객 화면을 반복 검증'],
+				highlights: ['배송조회·취소·반품·구매확정까지 구현', '상태별 고객 화면을 반복 검증'],
 			},
 			{
 				title: 'Wello PC 웹 개편: 6개 분야 통합검색 구축',
@@ -331,7 +331,7 @@ const PROJECTS: ServiceProject[] = [
 				heading: '마이데이터 연동 구현',
 				summary:
 					'의료·통신 마이데이터 연동과 연결 관리 화면을 구축했습니다. 외부 본인인증 SDK 실행 순서를 커스텀 훅으로 추상화했습니다. 진행 단계와 입력값을 유지해 인증 중 이탈하거나 새로고침해도 이어서 진행되게 했습니다.',
-				highlights: ['본인인증 SDK 실행 순서를 커스텀 훅으로 추상화'],
+				highlights: ['본인인증 SDK 실행 순서를 커스텀 훅으로 추상화', '새로고침해도 이어서 진행'],
 			},
 			{
 				title: 'React 19·Next.js 16 메이저 업그레이드',
@@ -346,16 +346,19 @@ const PROJECTS: ServiceProject[] = [
 				date: '2025.12 ~ 2026.01',
 				heading: '초기 번들 크기 감축',
 				summary:
-					'200KB대 화면 캡처 라이브러리를 경량 패키지로 바꾸고 애니메이션 라이브러리를 경량화해 초기 번들 크기를 줄였습니다. 중복 설정을 없애고 sideEffects를 명시해 tree-shaking이 동작하게 개선했습니다.',
-				highlights: ['초기 번들 크기를 줄였습니다', 'tree-shaking이 동작하게 개선'],
+					'200KB대 화면 캡처 라이브러리를 경량 패키지로 교체하고 애니메이션 라이브러리를 경량화해 초기 번들 크기를 줄였습니다. 중복 설정을 없애고 sideEffects를 명시해 tree-shaking이 동작하게 개선했습니다.',
+				highlights: ['화면 캡처 라이브러리를 경량 패키지로 교체', 'tree-shaking이 동작하게 개선'],
 			},
 			{
 				title: 'SSR 환경의 로그인 세션·개인화 데이터 오류 수정',
 				date: '2025.12 ~ 2026.01',
 				heading: 'SSR 세션 오류 수정',
 				summary:
-					'SSR 환경의 인증·캐시 오류를 해결했습니다. 로그인 직후 서버가 세션을 못 읽던 문제와 마이페이지 깜빡임을 고쳤고 사용자별 데이터에 revalidate 캐시가 걸려 최대 60초간 타인의 지역 소식이 노출되던 문제도 바로잡았습니다.',
-				highlights: ['SSR 환경의 인증·캐시 오류를 해결', '타인의 지역 소식이 노출되던 문제'],
+					'로그인 직후 서버가 세션을 못 읽던 문제와 마이페이지 깜빡임을 해결했습니다. 사용자별 데이터에 revalidate 캐시가 걸려 최대 60초간 타인의 지역 소식이 노출되던 캐시 오류도 수정했습니다.',
+				highlights: [
+					'서버가 세션을 못 읽던 문제와 마이페이지 깜빡임을 해결',
+					'타인의 지역 소식이 노출되던 캐시 오류도 수정',
+				],
 			},
 		],
 	},
@@ -372,8 +375,8 @@ const PROJECTS: ServiceProject[] = [
 				date: '2026.03',
 				heading: '어드민 토큰 자동 갱신 구현',
 				summary:
-					'Wello·Wello-biz 어드민을 함께 열면 한쪽이 로그아웃되던 문제를 고쳤습니다. 401이면 토큰을 갱신해 재요청하고 같은 탭 동시 요청은 진행 중인 갱신 Promise를 공유했습니다. 다른 탭 갱신은 쿠키 비교로 감지하고 쿠키를 도메인별로 나눴습니다.',
-				highlights: ['진행 중인 갱신 Promise를 공유'],
+					'Wello·Wello-biz 어드민 동시 접속 시 로그아웃 문제를 해결했습니다. 401이면 토큰을 갱신해 재요청하고 같은 탭 동시 요청은 진행 중인 갱신 Promise를 공유했습니다. 다른 탭 갱신은 쿠키 비교로 감지하고 쿠키를 도메인별로 분리했습니다.',
+				highlights: ['어드민 동시 접속 시 로그아웃 문제를 해결', '동시 요청은 진행 중인 갱신 Promise를 공유'],
 			},
 			{
 				title: '관리자 페이지 ISMS-P 인증 심사 결함 조치',
@@ -381,7 +384,7 @@ const PROJECTS: ServiceProject[] = [
 				heading: 'ISMS-P 결함 조치',
 				summary:
 					'관리자 페이지 개인정보 목록을 검색할 때만 조회하게 바꾸고 열람 사유 확인 절차를 추가해 ISMS-P 인증 심사 결함을 조치했습니다.',
-				highlights: ['ISMS-P 인증 심사 결함을 조치'],
+				highlights: ['개인정보 목록을 검색할 때만 조회', '열람 사유 확인 절차를 추가'],
 			},
 		],
 	},
@@ -432,7 +435,7 @@ const PROJECTS: ServiceProject[] = [
 				heading: 'RAG 챗봇 운영 기능 개발',
 				summary:
 					'OpenAI Assistants API로 프롬프트와 File Search를 구성하고 벡터 스토어 문서 관리와 방문자·대화 통계 조회 화면을 개발했습니다.',
-				highlights: ['프롬프트와 File Search를 구성', '벡터 스토어 문서 관리'],
+				highlights: ['프롬프트와 File Search를 구성', '벡터 스토어 문서 관리와 방문자·대화 통계 조회 화면을 개발'],
 			},
 			{
 				title: '고객사별 메타데이터·Open Graph 서버 렌더링',
@@ -458,7 +461,10 @@ const PROJECTS: ServiceProject[] = [
 				heading: '서비스 웹 단독 개발',
 				summary:
 					'가상 오피스 서비스 Swing의 사용자 웹 프론트엔드를 단독 개발하고 관리자 CMS 화면도 개발했습니다. 별도 Unity 개발자가 만든 3D 가상 오피스에도 웹 로그인 정보를 쿠키로 공유해 인증되도록 연동했습니다.',
-				highlights: ['프론트엔드를 단독 개발'],
+				highlights: [
+					'사용자 웹 프론트엔드를 단독 개발하고 관리자 CMS 화면도 개발',
+					'웹 로그인 정보를 쿠키로 공유해 인증되도록 연동',
+				],
 			},
 			{
 				title: 'Swing 공통 보일러플레이트·CMS UI 패키지 구축',
@@ -466,7 +472,10 @@ const PROJECTS: ServiceProject[] = [
 				heading: '보일러플레이트·UI 패키지 구축',
 				summary:
 					'사용자 웹용 Webpack 5·CMS용 Vite 보일러플레이트와 CMS UI 패키지를 먼저 구축해 사용자 웹과 CMS의 반복 설정과 UI를 같은 기준으로 유지했습니다.',
-				highlights: ['CMS UI 패키지를 먼저 구축'],
+				highlights: [
+					'Webpack 5·CMS용 Vite 보일러플레이트와 CMS UI 패키지를 먼저 구축',
+					'반복 설정과 UI를 같은 기준으로 유지',
+				],
 			},
 		],
 	},
