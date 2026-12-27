@@ -429,10 +429,10 @@ const PROJECTS: ServiceProject[] = [
 			{
 				title: 'AI 챗봇 운영 CMS 기능 구현',
 				date: '2025.01 ~ 2025.08',
-				heading: '지식 관리 CMS 구현',
+				heading: 'RAG 챗봇 운영 기능 개발',
 				summary:
-					'운영 CMS에서 지식 파일을 등록·삭제하고 방문자·대화 통계를 확인하는 화면을 구현해 고객사 운영자가 챗봇이 답할 지식을 직접 관리하게 했습니다.',
-				highlights: ['챗봇이 답할 지식을 직접 관리'],
+					'OpenAI Assistants API로 프롬프트와 File Search를 구성하고 벡터 스토어 문서 관리와 방문자·대화 통계 조회 화면을 개발했습니다.',
+				highlights: ['프롬프트와 File Search를 구성', '벡터 스토어 문서 관리'],
 			},
 			{
 				title: '고객사별 메타데이터·Open Graph 서버 렌더링',

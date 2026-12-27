@@ -292,7 +292,7 @@ describe('AI Talker 항목', () => {
 
 		expect(project.items.map(item => item.heading)).toEqual([
 			'챗봇 스트림 대화 화면 구현',
-			'지식 관리 CMS 구현',
+			'RAG 챗봇 운영 기능 개발',
 			'고객사별 SSR 메타데이터 구축',
 		]);
 		expect(project.items.map(item => item.caseSlug)).toEqual(['ai-chatbot-cms', undefined, undefined]);
@@ -300,9 +300,10 @@ describe('AI Talker 항목', () => {
 
 		const [chat, cms, ssr] = project.items;
 		for (const fact of ['스트림', '읽던 위치를 유지', '역방향 무한스크롤']) expect(chat.summary, fact).toContain(fact);
-		for (const fact of ['지식 파일', '방문자·대화 통계']) expect(cms.summary, fact).toContain(fact);
+		for (const fact of ['프롬프트', 'File Search', '벡터 스토어', '방문자·대화 통계'])
+			expect(cms.summary, fact).toContain(fact);
 		// 본인 몫이 작거나 근거 없는 영역은 쓰지 않는다(portfolio/content-rules.test.ts 와 같은 결정).
-		expect(cms.summary).not.toMatch(/프롬프트|모델 설정|비용 통계|광고/);
+		expect(cms.summary).not.toMatch(/모델 설정|비용 통계|광고/);
 		for (const fact of ['고객사 코드', '서버에서 메타데이터·Open Graph', '프론트엔드 재배포 없이 반영']) {
 			expect(ssr.summary, fact).toContain(fact);
 		}
