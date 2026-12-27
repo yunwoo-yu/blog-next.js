@@ -8,14 +8,6 @@ export const SPACECRAFT_FLOW_TITLE = '공간 준비부터 업체 제안까지';
 export const SPACECRAFT_ARCHITECTURE_TITLE = '시스템 아키텍처';
 const FLOW_EXAMPLE = '“8m × 6m 팝업스토어에 쇼케이스 4개, 통로 1.2m”';
 
-/** 숫자 획의 중심을 원과 같은 좌표에 두어 인쇄 폰트의 기준선에 영향받지 않는다. */
-const STEP_NUMERALS = [
-	'M10 9l2-2v10M9 17h6',
-	'M8.5 9.6C8.5 8 10 7 12 7s3.5 1.1 3.5 2.7c0 1.35-.74 2.15-2 3.15L8.5 17h7',
-	'M8.5 8.8C9.2 7.65 10.5 7 12 7c2 0 3.5 1 3.5 2.45s-1.55 2.4-3.5 2.4h-1.1M12 11.85c2.05 0 3.5 1.05 3.5 2.55S14.05 17 12 17c-1.5 0-2.8-.65-3.5-1.8',
-	'M13.8 17V7l-5.8 6.5h8',
-] as const;
-
 interface FlowStep {
 	icon: ArchIconName;
 	title: string;
@@ -85,15 +77,15 @@ const SpacecraftDiagrams = () => (
 								focusable="false"
 								className="block size-[22px] flex-none text-pf-blue-700 print:size-[4.6mm]">
 								<circle cx={12} cy={12} r={12} fill="currentColor" />
-								<path
-									d={STEP_NUMERALS[index]}
-									transform="translate(12 12) scale(1.15) translate(-12 -12)"
-									fill="none"
-									stroke="white"
-									strokeLinecap="round"
-									strokeLinejoin="round"
-									strokeWidth={1.7}
-								/>
+								<text
+									x={12}
+									y={17}
+									fill="white"
+									fontSize={14}
+									textAnchor="middle"
+									className="font-pretendard font-bold tabular-nums">
+									{index + 1}
+								</text>
 							</svg>
 							<h4 className="min-w-0 flex-1 break-keep text-[15px] font-bold leading-[1.4] text-pf-gray-900 print:text-[9.3pt]">
 								{title}
