@@ -99,7 +99,7 @@ describe('/portfolio/spacecraft', () => {
 		expect(spacecraftMetadata.robots).toMatchObject({ index: true });
 	});
 
-	it('사례 페이지가 CreativeWork 와 BreadcrumbList JSON-LD, 제목, 공개 화면을 보여 준다', () => {
+	it('사례 페이지가 메타데이터, 배치·견적 요청 화면, 시스템 구조를 보여 준다', () => {
 		const { container } = render(<SpacecraftCasePage />);
 
 		expect(jsonLdOf(container).map(data => data['@type'])).toEqual(['CreativeWork', 'BreadcrumbList']);
@@ -108,8 +108,8 @@ describe('/portfolio/spacecraft', () => {
 		expect(screen.getByRole('heading', { name: '어떻게 쓰나' })).toBeInTheDocument();
 		expect(screen.getByRole('heading', { name: SPACECRAFT_FLOW_TITLE })).toBeInTheDocument();
 		expect(screen.getByRole('heading', { name: SPACECRAFT_ARCHITECTURE_TITLE })).toBeInTheDocument();
-		expect(container.querySelector('figure[data-service-screen]')).not.toBeNull();
-		expect(screen.getByRole('link', { name: '공개 데모' })).toHaveAttribute('href', 'https://baronote.net/app');
+		expect(container.querySelectorAll('figure[data-service-screen]')).toHaveLength(2);
+		expect(screen.getByRole('link', { name: '공개 데모' })).toHaveAttribute('href', 'https://baronote.net/spaces/new');
 		expect(container.querySelector('ins.adsbygoogle')).toBeNull();
 	});
 });

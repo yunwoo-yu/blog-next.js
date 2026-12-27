@@ -7,7 +7,7 @@ import { MORE_EXHIBITS } from './exhibit-data-more';
 
 export type Variant = 'before' | 'after';
 
-export type ScreenKind = 'public-live';
+export type ScreenKind = 'public-live' | 'test-scenario';
 
 export interface ServiceScreen {
 	src: string;
@@ -22,6 +22,9 @@ export interface ServiceScreen {
 
 /** 실제로 공개된 서비스 화면에 붙이는 표기. 가상 화면(ExampleScreen)의 표기와 구분한다. */
 export const SERVICE_SCREEN_NOTICE = '현재 공개된 서비스 화면';
+
+export const getServiceScreenNotice = (kind: ScreenKind) =>
+	kind === 'test-scenario' ? '테스트 데이터로 재현한 서비스 화면' : SERVICE_SCREEN_NOTICE;
 
 export interface ExhibitCallouts {
 	/** 내가 맡은 부분 */

@@ -125,6 +125,7 @@ const PrintCase = ({
 				<div
 					className={cn(
 						'mt-[4mm] break-inside-avoid',
+						fullWidthScreen && 'print:[&>figure]:max-w-[150mm]',
 						hasFigure &&
 							!fullWidthScreen &&
 							'grid grid-cols-1 items-start gap-[4mm] sm:grid-cols-[105mm_minmax(0,1fr)] sm:gap-[6mm] print:grid-cols-[105mm_minmax(0,1fr)] print:gap-[6mm]',

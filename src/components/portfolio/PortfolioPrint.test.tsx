@@ -33,7 +33,7 @@ import {
 	SPACECRAFT_CASE,
 	SPACECRAFT_METRICS,
 	SPACECRAFT_ONE_LINE,
-	SPACECRAFT_PRINT_SCREEN,
+	SPACECRAFT_SCREEN,
 	SPACECRAFT_STACK,
 } from '@/portfolio/spacecraft';
 
@@ -327,13 +327,13 @@ describe('/portfolio/print', () => {
 			expect(within(page).queryByTestId('sequence-diagram')).not.toBeInTheDocument();
 
 			const figure = page.querySelector('figure[data-print-screen]') as HTMLElement;
-			expect(figure.dataset.printScreen).toBe(SPACECRAFT_PRINT_SCREEN.src);
-			expect(figure.querySelector('figcaption')?.textContent).toContain(SERVICE_SCREEN_NOTICE);
+			expect(figure.dataset.printScreen).toBe(SPACECRAFT_SCREEN.src);
+			expect(figure.querySelector('figcaption')?.textContent).toContain('테스트 데이터로 재현한 서비스 화면');
 			const result = within(page).getByRole('heading', { level: 3, name: '결과' }).closest('section') as HTMLElement;
 			expect(result.textContent).toContain('활성 사용자 37명');
 			expect(within(result).getByRole('link', { name: '공개 데모' })).toHaveAttribute(
 				'href',
-				'https://baronote.net/app',
+				'https://baronote.net/spaces/new',
 			);
 			expect(figure.compareDocumentPosition(result) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		});
@@ -402,6 +402,8 @@ describe('/portfolio/print', () => {
 				'Gemini API',
 				'Google · Kakao OAuth',
 				'GA4 · CF Web Analytics',
+				'Slack',
+				'Webhook',
 				'REST / JSON',
 				'Cookie',
 				'OAuth 2.0',
@@ -416,9 +418,9 @@ describe('/portfolio/print', () => {
 			expect(diagram.querySelector('use[href^="http"]')).toBeNull();
 			expect(diagram.querySelector('[filter]')).toBeNull();
 			expect(page.querySelector('img')).toBeNull();
-			// 노드·모듈 아이콘은 모두 24격자 인라인 SVG 다(영역 3 + 사용자 1 + Client 4 + Cloudflare 3 + 외부 3).
+			// 노드·모듈 아이콘은 모두 24격자 인라인 SVG 다(영역 3 + 사용자 1 + Client 4 + Cloudflare 3 + 외부 4).
 			const icons = diagram.querySelectorAll('svg[viewBox="0 0 24 24"]');
-			expect(icons).toHaveLength(14);
+			expect(icons).toHaveLength(15);
 			for (const icon of icons) {
 				expect(icon.getAttribute('focusable')).toBe('false');
 				expect(icon.getAttribute('aria-hidden')).toBe('true');

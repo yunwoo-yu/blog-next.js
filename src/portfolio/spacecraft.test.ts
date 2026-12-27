@@ -7,7 +7,7 @@ import {
 	SPACECRAFT_CASE,
 	SPACECRAFT_METRICS,
 	SPACECRAFT_ONE_LINE,
-	SPACECRAFT_PRINT_SCREEN,
+	SPACECRAFT_PROPOSALS_SCREEN,
 	SPACECRAFT_SCREEN,
 	SPACECRAFT_STACK,
 	SPACECRAFT_STORY,
@@ -156,10 +156,10 @@ describe('개인 프로젝트 SpaceCraft 사례', () => {
 		}
 	});
 
-	it('공개 화면 이미지가 public 에 있고 캡션에 날짜·촬영 표기를 넣지 않는다', () => {
-		for (const screen of [SPACECRAFT_SCREEN, SPACECRAFT_PRINT_SCREEN]) {
+	it('제품 화면 이미지를 테스트 데이터로 재현한 화면으로 표시한다', () => {
+		for (const screen of [SPACECRAFT_SCREEN, SPACECRAFT_PROPOSALS_SCREEN]) {
 			expect(existsSync(join(process.cwd(), 'public', screen.src)), screen.src).toBe(true);
-			expect(screen.kind).toBe('public-live');
+			expect(screen.kind).toBe('test-scenario');
 			expect(screen.device).toBe('desktop');
 			expect(screen.width).toBeGreaterThan(0);
 			expect(screen.height).toBeGreaterThan(0);
@@ -167,15 +167,13 @@ describe('개인 프로젝트 SpaceCraft 사례', () => {
 			expect(screen.caption.length).toBeGreaterThan(0);
 			expect(screen.caption).not.toMatch(/20\d{2}-\d{2}-\d{2}|촬영/);
 		}
-		// 인쇄용 크롭은 같은 화면을 105mm 칸 비율에 가깝게 잘라 낸 것이다.
-		expect(SPACECRAFT_PRINT_SCREEN.src).not.toBe(SPACECRAFT_SCREEN.src);
-		expect(SPACECRAFT_PRINT_SCREEN.width / SPACECRAFT_PRINT_SCREEN.height).toBeGreaterThan(2);
+		expect(SPACECRAFT_PROPOSALS_SCREEN.src).not.toBe(SPACECRAFT_SCREEN.src);
 	});
 
 	it('인쇄 지표는 실제 측정값만 싣고 결과 문단의 수치와 맞는다', () => {
 		expect(SPACECRAFT_METRICS.map(metric => metric.value)).toEqual(['37명', '187 / 474', 'LCP 836ms']);
 		expect(SPACECRAFT_METRICS[0].note).toBe('2026.12.20~12.22 · GA4');
-		expect(SPACECRAFT_METRICS[2].note).toBe('INP 72ms · CLS 0.00 · CF');
+		expect(SPACECRAFT_METRICS[2].note).toBe('INP 72ms · CLS 0.00 · Cloudflare');
 		expect(SPACECRAFT_STACK.join(' · ')).toBe(
 			'React 19 · TypeScript · Three.js · Vite · Zustand · Tailwind · Cloudflare Pages / Functions / D1 · Gemini API',
 		);
@@ -187,6 +185,6 @@ describe('개인 프로젝트 SpaceCraft 사례', () => {
 		expect(result.text).toContain('출시 첫 3일간 누적 활성 사용자 37명');
 		expect(result.text).toContain('(GA4, 2026.12.20~12.22)');
 		expect(result.text).not.toContain('28일');
-		expect(result.links).toEqual([{ title: '공개 데모', url: 'https://baronote.net/app' }]);
+		expect(result.links).toEqual([{ title: '공개 데모', url: 'https://baronote.net/spaces/new' }]);
 	});
 });

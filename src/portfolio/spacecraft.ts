@@ -5,34 +5,34 @@ import type { CaseStory, Trouble } from './stories';
 /**
  * 개인 프로젝트 SpaceCraft(baronote.net) 사례.
  * 이력서·경력기술서에는 넣지 않고 포트폴리오(/portfolio · /portfolio/print)에만 싣는다.
- * 사실은 저장소(yunwoo-yu/webgl-space-estimator)와 공개 화면(https://baronote.net)에서 확인한 것만 쓴다.
+ * 구현과 예시 화면은 yunwoo-yu/SpaceCraft 저장소에서 확인한다.
  */
-export const SPACECRAFT_URL = 'https://baronote.net/app';
-export const SPACECRAFT_TITLE = 'SpaceCraft: 자연어로 설계하는 3D 공간·견적 시뮬레이터';
+export const SPACECRAFT_URL = 'https://baronote.net/spaces/new';
+export const SPACECRAFT_TITLE = 'SpaceCraft: 3D 공간 배치부터 시공 견적 요청까지';
 
 /** 사례 목록·인쇄 머리에 쓰는 한 줄 요약(인쇄 상한 80자). */
 export const SPACECRAFT_ONE_LINE =
-	'팝업스토어·사무실을 준비할 때 가구를 배치해 보고, 통로와 예상 비용을 확인하는 3D 웹 서비스입니다.';
+	'팝업스토어나 사무실을 3D로 배치하고, 가견적을 확인한 배치안으로 시공 견적을 요청하는 서비스입니다.';
 
-/** 공개된 시뮬레이터 화면. 웹 상세는 전체 화면을, 인쇄는 같은 화면을 105mm 칸 비율로 잘라 쓴다. */
+/** SpaceCraft E2E 시나리오에서 예시 공간과 테스트 계정으로 검증한 화면. */
 export const SPACECRAFT_SCREEN: ServiceScreen = {
-	src: '/portfolio/spacecraft-app-20261223.jpg',
+	src: '/portfolio/spacecraft-render-mode.png',
 	width: 1440,
 	height: 900,
-	alt: 'SpaceCraft 공개 시뮬레이터 화면. 왼쪽 자연어 스펙과 프리셋, 가운데 3D 공간 배치, 오른쪽 배치 검증과 실시간 견적서가 보입니다.',
+	alt: '팝업스토어 예시의 렌더 보기. 가운데에 3D 공간 배치, 오른쪽에 가견적과 시공 견적 요청 버튼이 있습니다.',
 	device: 'desktop',
-	kind: 'public-live',
-	caption: 'baronote.net/app 공개 시뮬레이터',
+	kind: 'test-scenario',
+	caption: '팝업스토어 렌더 보기와 시공 견적 요청',
 };
 
-export const SPACECRAFT_PRINT_SCREEN: ServiceScreen = {
-	src: '/portfolio/print/spacecraft-app.jpg',
+export const SPACECRAFT_PROPOSALS_SCREEN: ServiceScreen = {
+	src: '/portfolio/spacecraft-request-proposals.png',
 	width: 1440,
-	height: 652,
-	alt: 'SpaceCraft 공개 시뮬레이터 화면을 인쇄용으로 잘라 낸 크롭. 자연어 스펙 입력, 3D 공간 배치, 배치 검증 통과, 실시간 견적서가 보입니다.',
+	height: 900,
+	alt: '예시 견적 요청의 가견적과 업체 제안 금액을 비교하고 업체를 선정하는 화면.',
 	device: 'desktop',
-	kind: 'public-live',
-	caption: 'baronote.net/app 공개 시뮬레이터',
+	kind: 'test-scenario',
+	caption: '예시 견적 요청에서 가견적과 업체 제안 금액 비교',
 };
 
 /** 인쇄 사례의 결과 아래에 싣는 주요 지표. 공개 뒤 실제로 측정한 값만 둔다. */
@@ -44,8 +44,8 @@ export interface SpacecraftMetric {
 
 export const SPACECRAFT_METRICS: SpacecraftMetric[] = [
 	{ label: '출시 3일 활성', value: '37명', note: '2026.12.20~12.22 · GA4' },
-	{ label: '조회 / 이벤트', value: '187 / 474', note: 'GA4 기준' },
-	{ label: '웹 성능 (CWV)', value: 'LCP 836ms', note: 'INP 72ms · CLS 0.00 · CF' },
+	{ label: '출시 3일 조회 / 이벤트', value: '187 / 474', note: '2026.12.20~12.22 · GA4' },
+	{ label: '웹 성능 (2026.12.23 확인)', value: 'LCP 836ms', note: 'INP 72ms · CLS 0.00 · Cloudflare' },
 ];
 
 /** 인쇄 사례의 기술 스택 한 줄. */
@@ -60,7 +60,7 @@ export const SPACECRAFT_STACK = [
 	'Gemini API',
 ] as const;
 
-/** 자동 배치에서 충돌과 통로 폭을 처리하는 흐름. */
+/** 브라우저 자동 배치와 서버의 업체 선정에서 처리한 예외 상황. */
 export const SPACECRAFT_TROUBLES: Trouble[] = [
 	{
 		problem: '통로 폭을 확보하기 어려울 때의 배치 기준',
@@ -77,6 +77,11 @@ export const SPACECRAFT_TROUBLES: Trouble[] = [
 			],
 		},
 	},
+	{
+		problem: '두 탭에서 같은 요청의 업체를 동시에 선정할 때',
+		fix: '요청이 열려 있고 업체와 제안이 유효한지를 D1 갱신 조건에 포함해 한 업체만 선정되도록 했습니다. 같은 업체의 선정 요청이 다시 오면 기존 결과를 돌려줍니다.',
+		basis: 'code',
+	},
 ];
 
 /** 포트폴리오 상세 페이지가 쓰는 판단·구현 포인트. */
@@ -84,20 +89,21 @@ export const SPACECRAFT_STORY: CaseStory = {
 	slug: 'spacecraft',
 	decisions: [
 		{
-			question: '3D 가구 모델을 어떻게 준비할까',
+			question: '공유 링크를 받은 사람이 배치안을 어떻게 검토할까',
 			options: [
 				{
 					label: '이 방법',
-					name: '절차적 메시 조합',
+					name: '읽기 전용 공유 화면',
 					verdict: 'chosen',
-					reason: '공통 치수 규칙을 적용해 사용자가 가구 크기를 바꿔도 구성 부품의 크기를 함께 조정할 수 있습니다.',
+					reason:
+						'로그인 없이 배치·검증·가견적을 확인하고, 수정이 필요하면 같은 배치를 새 초안으로 가져올 수 있습니다.',
 					basis: 'code',
 				},
 				{
 					label: '다른 방법',
-					name: '외부 .glb 모델 파일',
+					name: '편집기로 바로 이동',
 					verdict: 'rejected',
-					reason: '품목마다 모델 파일과 치수 정보를 함께 관리해야 합니다.',
+					reason: '배치안을 확인하려는 사람에게도 편집 도구와 로그인 안내가 함께 보입니다.',
 					basis: 'code',
 				},
 			],
@@ -116,23 +122,23 @@ export const SPACECRAFT_CASE: PortfolioCase = {
 	service: 'SpaceCraft · baronote.net',
 	period: '2026.12 ~',
 	summary:
-		'팝업스토어나 사무실을 준비하는 사람을 위한 3D 배치·가견적 서비스입니다. 공간 치수와 필요한 가구를 문장으로 입력하면 배치와 예상 비용을 한 화면에서 확인할 수 있습니다.',
+		'팝업스토어나 사무실을 준비하는 사람이 3D 배치와 가견적을 확인하는 서비스입니다. 완성한 배치안으로 시공 견적을 요청하고 업체 제안을 비교할 수 있습니다.',
 	keywords: ['SpaceCraft', 'React 19', 'TypeScript', 'Three.js', 'WebGL', 'Cloudflare D1', 'Vite'],
 	stages: [
 		{
 			id: 'problem',
 			label: '문제',
 			heading: '왜 만들었나',
-			text: '팝업스토어를 준비할 때는 가구를 주문하기 전에 진열대가 몇 개나 들어가는지, 손님이 지나다닐 공간이 남는지, 예산에 맞는지부터 판단해야 합니다. 배치안이 바뀔 때마다 도면과 견적을 따로 고치는 수고를 줄이고, 구매나 시공을 결정하기 전에 여러 안을 비교해 볼 수 있게 만들었습니다.',
-			highlights: ['구매나 시공을 결정하기 전에 여러 안을 비교'],
+			text: '팝업스토어를 준비하려면 가구가 몇 개 들어가는지, 손님이 지나다닐 통로가 남는지, 예산에 맞는지부터 판단해야 합니다. 배치안을 검토한 다음 시공업체에 공간과 예산을 다시 설명하는 수고를 줄이려고, 같은 배치안으로 견적을 요청할 수 있게 만들었습니다.',
+			highlights: ['같은 배치안으로 견적을 요청'],
 			links: [],
 		},
 		{
 			id: 'contribution',
 			label: '기여',
 			heading: '어떻게 쓰나',
-			text: '“8m × 6m 팝업스토어에 쇼케이스 4개와 계산대 1개, 통로 1.2m”라고 입력하면 편집할 수 있는 3D 배치가 나옵니다. 가구를 옮기면 출입문과 통로를 다시 검사하고, 가구 수량이나 공간 면적을 바꾸면 가견적에 반영됩니다.\n\n입력 해석부터 Three.js 편집 화면, 가견적 계산과 공유 링크까지 직접 개발했습니다. 자동 배치에서 통로 폭을 확보하기 어려우면 차선 위치와 경고를 보여 주고, 사용자가 배치안을 이어서 수정할 수 있게 했습니다.',
-			highlights: ['편집할 수 있는 3D 배치', '가견적에 반영', '직접 개발'],
+			text: 'Three.js로 배치 편집기를 만들어 가구를 옮길 때 출입문과 통로를 다시 검사하도록 했습니다. 공유받은 사람은 로그인 없이 배치와 가견적을 확인하고, 수정하려면 같은 배치를 새 초안으로 가져올 수 있습니다.\n\n팝업스토어 배치안을 그대로 시공 견적 요청에 붙여 업체 제안을 비교할 수 있게 했습니다. 요청을 접수할 때 서버에서 가견적을 다시 계산하고 단가표 기준일과 금액 내역을 D1에 저장해 제안 비교의 기준을 남겼습니다.',
+			highlights: ['로그인 없이 배치와 가견적을 확인', '업체 제안을 비교', '단가표 기준일과 금액 내역을 D1에 저장'],
 			links: [],
 		},
 		{

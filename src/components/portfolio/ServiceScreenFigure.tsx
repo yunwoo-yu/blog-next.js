@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import { SERVICE_SCREEN_NOTICE, type ServiceScreen } from '@/portfolio/exhibits';
+import { getServiceScreenNotice, type ServiceScreen } from '@/portfolio/exhibits';
 import { cn } from '@/utils/utils';
 
 interface ServiceScreenFigureProps {
@@ -26,7 +26,7 @@ const ServiceScreenFigure = ({ screen, className }: ServiceScreenFigureProps) =>
 			/>
 		</div>
 		<figcaption className="mt-2 break-keep text-[13px] leading-[1.55] text-pf-gray-600">
-			<span className="font-semibold text-pf-gray-700">{SERVICE_SCREEN_NOTICE}</span>
+			<span className="font-semibold text-pf-gray-700">{getServiceScreenNotice(screen.kind)}</span>
 			{` · ${screen.caption}`}
 		</figcaption>
 	</figure>

@@ -2,10 +2,9 @@ import { cn } from '@/utils/utils';
 
 import SpacecraftArchitecture, { ArchIcon, type ArchIconName } from './SpacecraftArchitecture';
 
-/** 9쪽 맨 위, 처음 보는 사람이 이 쪽을 10초에 이해하도록 돕는 한 줄. */
-export const SPACECRAFT_DIAGRAM_LEAD = '한 줄 요청이 3D 배치와 견적서로 바뀌기까지의 사용자 흐름과 시스템 구조입니다.';
+export const SPACECRAFT_DIAGRAM_LEAD = '3D 배치가 시공 견적 요청으로 이어지는 과정과 이를 운영하는 시스템 구조입니다.';
 
-export const SPACECRAFT_FLOW_TITLE = '한 줄 입력이 견적서가 되기까지';
+export const SPACECRAFT_FLOW_TITLE = '공간 준비부터 업체 제안까지';
 export const SPACECRAFT_ARCHITECTURE_TITLE = '시스템 아키텍처';
 
 interface FlowStep {
@@ -20,24 +19,24 @@ interface FlowStep {
 export const SPACECRAFT_FLOW: readonly FlowStep[] = [
 	{
 		icon: 'chat',
-		title: '한 줄로 요청',
+		title: '공간 조건 입력',
 		example: '“8m×6m 팝업, 쇼케이스 4개, 예산 500만”',
 		detail: 'AI가 크기·가구·예산을 읽고, 안 되면 기본 해석기로 바로 넘깁니다.',
 	},
 	{
 		icon: 'shield',
-		title: '자동 배치·안전 체크',
-		detail: '벽·가구 충돌과 문 여는 반경, 통로 폭(1.2m)을 먼저 검사해 막히면 경고와 대안을 띄웁니다.',
+		title: '배치와 동선 확인',
+		detail: '벽·가구 충돌, 출입문 여유, 통로 폭을 검사하고 기준에 못 미치면 경고를 보여 줍니다.',
 	},
 	{
 		icon: 'move',
-		title: '3D로 직접 옮기기',
-		detail: '마우스로 가구를 끌거나 치수를 바꾸면 부딪힘 여부와 예상 비용이 실시간으로 바뀝니다.',
+		title: '배치안 공유',
+		detail: '링크를 받은 사람은 로그인 없이 3D와 가견적을 보고, 같은 배치를 복사해 편집할 수 있습니다.',
 	},
 	{
 		icon: 'share',
-		title: '견적서·링크 공유',
-		detail: '품목별 A4 가견적서 출력, 3D 화면 저장, URL 하나로 팀·시공업체와 바로 공유합니다.',
+		title: '시공 견적 요청',
+		detail: '완성한 배치안으로 요청을 보내고, 승인된 업체의 제안 금액을 비교해 업체를 선택합니다.',
 	},
 ];
 
@@ -55,7 +54,7 @@ const STEP_LINK_CLASS = cn(
  */
 const SpacecraftDiagrams = () => (
 	<div className="space-y-10 text-[15px] leading-[1.5] text-pf-gray-800 print:space-y-[6mm] print:text-[10pt]">
-		<p data-print-lead className="max-w-[156mm] text-pf-gray-700 print:max-w-none print:text-[9.6pt]">
+		<p data-print-lead className="max-w-[156mm] text-pf-gray-700 print:hidden">
 			{SPACECRAFT_DIAGRAM_LEAD}
 		</p>
 
@@ -120,10 +119,15 @@ const SpacecraftDiagrams = () => (
 					좌우로 밀어서 전체 구조를 볼 수 있습니다.
 				</p>
 				<figcaption className="mt-2 text-[12.5px] leading-[1.45] text-pf-gray-600 print:mt-[2mm] print:text-[8pt] print:text-print-ink-3">
-					점선 영역은 코드가 실행되는 곳(브라우저 · Cloudflare · 외부 서비스)이고, 화살표의 꼬리표는 실제 통신
-					방식입니다.
+					<strong className="font-semibold">운영 알림</strong> 견적 요청·제안과 API·AI 장애를 Slack의 운영·인프라 채널로
+					보낼 수 있게 했습니다. 같은 경보는 D1에서 10분 단위로 묶고, 전송은 API 응답을 막지 않도록 백그라운드에서
+					처리합니다.
 				</figcaption>
 			</figure>
+			<p className="mt-3 text-[13px] text-pf-gray-700 print:mt-[2mm] print:text-[8.2pt]">
+				<strong className="font-semibold">배포 검증</strong> Wrangler로 로컬 D1에 마이그레이션을 적용하고 Pages
+				Functions 응답을 확인하는 스모크 테스트를 마련했습니다.
+			</p>
 		</section>
 	</div>
 );

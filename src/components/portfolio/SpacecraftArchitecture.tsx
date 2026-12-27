@@ -358,10 +358,9 @@ const SpacecraftArchitecture = () => (
 		className="block h-auto w-full font-pretendard">
 		<title id="spacecraft-architecture-title">SpaceCraft 시스템 아키텍처</title>
 		<desc id="spacecraft-architecture-desc">
-			사용자 브라우저의 Client 영역에서 자연어 입력, 기본 해석기, 배치·검증 엔진, Three.js 3D·견적이 차례로 이어집니다.
-			Client 는 HTTPS 로 Cloudflare Pages 에 접속하고 REST / JSON·Cookie 로 Pages Functions 와 통신합니다. Pages
-			Functions 는 Gemini API 와 HTTPS, Google·Kakao OAuth 와 OAuth 2.0, Cloudflare D1 과 SQL 로 연결되고, 브라우저는
-			Beacon 으로 GA4·CF Web Analytics 에 이벤트를 보냅니다.
+			브라우저에서 자연어를 해석하고 배치·검증·가견적을 계산합니다. Cloudflare Pages가 웹을 제공하고 Pages Functions가
+			로그인, 공간 저장, 견적 요청과 업체 제안을 처리합니다. Functions는 D1에 데이터를 저장하며 Gemini, Google·카카오
+			OAuth, Slack과 연결됩니다. 브라우저 사용 지표는 GA4와 Cloudflare Web Analytics로 확인합니다.
 		</desc>
 		<defs>
 			<marker
@@ -516,7 +515,7 @@ const SpacecraftArchitecture = () => (
 					Cloudflare Pages Functions
 				</text>
 				<text x={539} y={357} fontSize={13} fontWeight={500} fill={INK_2} textAnchor="middle">
-					API · 인증/세션 · DB 게이트웨이
+					인증 · 저장 · 견적 요청·제안
 				</text>
 				<rect x={444} y={366} width={190} height={22} rx={5} fill="#fffaf5" stroke="#f0dcc6" strokeWidth={0.9} />
 				<text x={539} y={381} fontSize={11} fontWeight={500} fill={INK_2} textAnchor="middle">
@@ -524,10 +523,10 @@ const SpacecraftArchitecture = () => (
 				</text>
 				<rect x={444} y={392} width={190} height={22} rx={5} fill="#fffaf5" stroke="#f0dcc6" strokeWidth={0.9} />
 				<text x={539} y={407} fontSize={11} fontWeight={500} fill={INK_2} textAnchor="middle">
-					/api/auth/* · /api/auth/me
+					/api/market/* · /api/auth/*
 				</text>
 				<text x={539} y={436} fontSize={11} fontWeight={500} fill={INK_3} textAnchor="middle">
-					Gemini 키는 서버에만 보관
+					API 오류·AI 파싱 실패 감지
 				</text>
 			</g>
 
@@ -540,12 +539,22 @@ const SpacecraftArchitecture = () => (
 				icon="database"
 				title="Cloudflare D1"
 				titleSize={16.5}
-				details={['SQLite · 계정별 공간·배치 저장', '무료 플랜 3개까지']}
+				details={['계정 · 공간 · 요청·제안', '가견적 내역 · 경보 집계']}
 			/>
 		</Zone>
 
 		{/* 3. External Services — 외부 API·관측 */}
 		<Zone tone="external" x={762} y={8} w={230} h={740} icon="globe" title="External Services" titleSize={17}>
+			<ServiceNode
+				tone="external"
+				x={774}
+				y={62}
+				w={206}
+				h={110}
+				icon="chat"
+				title="Slack"
+				details={['서비스 이벤트 · 인프라 경보']}
+			/>
 			<ServiceNode
 				tone="external"
 				x={774}
@@ -609,6 +618,19 @@ const SpacecraftArchitecture = () => (
 		<line x1={650} y1={300} x2={774} y2={300} stroke={PROTOCOL} strokeWidth={1.8} markerEnd={ARROWS.darkEnd} />
 		<text x={712} y={290} fontSize={13} fontWeight={700} fill="#1f2937" textAnchor="middle">
 			HTTPS
+		</text>
+
+		{/* Pages Functions → Slack */}
+		<path
+			d="M650 280H690V115H774"
+			fill="none"
+			stroke={PROTOCOL}
+			strokeWidth={1.8}
+			strokeLinejoin="round"
+			markerEnd={ARROWS.darkEnd}
+		/>
+		<text x={731} y={104} fontSize={12.5} fontWeight={700} fill={INK_2} textAnchor="middle">
+			Webhook
 		</text>
 
 		{/* Pages Functions ↔ Google · Kakao OAuth (OAuth 2.0) */}

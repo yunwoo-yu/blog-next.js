@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
 
+import ServiceScreenFigure from '@/components/portfolio/ServiceScreenFigure';
 import SpacecraftDiagrams from '@/components/portfolio/SpacecraftDiagrams';
-import { SPACECRAFT_CASE, SPACECRAFT_SCREEN, SPACECRAFT_STORY } from '@/portfolio/spacecraft';
+import {
+	SPACECRAFT_CASE,
+	SPACECRAFT_PROPOSALS_SCREEN,
+	SPACECRAFT_SCREEN,
+	SPACECRAFT_STORY,
+} from '@/portfolio/spacecraft';
 
 import { buildCaseMetadata, CasePage } from '../case-page';
 
@@ -11,6 +17,7 @@ export const metadata: Metadata = buildCaseMetadata(SPACECRAFT_CASE);
 export default function SpacecraftPortfolioCasePage() {
 	return (
 		<CasePage item={SPACECRAFT_CASE} screen={SPACECRAFT_SCREEN} story={SPACECRAFT_STORY}>
+			<ServiceScreenFigure screen={SPACECRAFT_PROPOSALS_SCREEN} />
 			<section aria-labelledby="spacecraft-system" className="mt-14">
 				<h2 id="spacecraft-system" className="mb-5 text-[22px] font-bold text-pf-gray-900">
 					시스템 구조

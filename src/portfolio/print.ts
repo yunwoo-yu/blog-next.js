@@ -10,7 +10,7 @@ import {
 import RESUME, { getSkills, getTotalCareerDuration } from '@/constant/resume';
 import { PORTFOLIO_CASES, type PortfolioCase } from './cases';
 import { getPortfolioExperience } from './overview';
-import { SPACECRAFT_CASE, SPACECRAFT_ONE_LINE, SPACECRAFT_PRINT_SCREEN } from './spacecraft';
+import { SPACECRAFT_CASE, SPACECRAFT_ONE_LINE, SPACECRAFT_SCREEN } from './spacecraft';
 import { getStory, getVisibleStory, type SequenceDiagram } from './stories';
 
 /** PDF 문서 제목(브라우저가 PDF 저장 시 파일명으로 쓴다). */
@@ -115,7 +115,7 @@ export const getPrintSpacecraft = () => ({
 	entry: { slug: SPACECRAFT_CASE.slug, oneLine: SPACECRAFT_ONE_LINE },
 	// 회사 사례 01~05 와 구분해 번호를 찍지 않는다.
 	index: null,
-	printScreen: SPACECRAFT_PRINT_SCREEN,
+	printScreen: SPACECRAFT_SCREEN,
 });
 
 /** 전체 경력 기간. 예: "2년 7개월". 이력서 경력 전체의 합이다. */
