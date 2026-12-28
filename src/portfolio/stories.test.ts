@@ -71,7 +71,7 @@ describe('사례 스토리 데이터', () => {
 	it('개발 중 비교와 대안을 배포된 기존 방식으로 표시하지 않는다', () => {
 		const labels = (slug: string) => getStory(slug)!.decisions[0].options.map(({ label }) => label);
 
-		expect(labels('ai-chatbot-cms')).toEqual(['이 방법', '다른 방법']);
+		expect(labels('ai-chatbot-cms')).toEqual(['적용한 방식', '비교한 방식']);
 		expect(labels('wellobiz-chakra-zod').slice(0, 2)).toEqual(['바꾼 방식', '기존 방식']);
 	});
 
@@ -95,8 +95,8 @@ describe('사례 스토리 데이터', () => {
 		expect(story.troubles[0].fix).toContain('CMS에서 OG 문구·이미지를 편집');
 		expect(story.troubles[2].fix).toContain('스트림');
 		expect(story.troubles[2].fix).toContain('폴링');
-		expect(story.checks.join(' ')).toContain('[code]/layout.tsx의 generateMetadata와 메타 조회 함수');
-		expect(story.checks.join(' ')).toContain('sitemap·robots와 Next.js 초기 세팅은 다른 팀원의 작업');
+		expect(story.checks.join(' ')).toContain('Next.js 전체 마이그레이션과 사이트맵 구현을 본인 작업으로 확인');
+		expect(story.checks.join(' ')).not.toContain('다른 팀원의 작업');
 	});
 
 	it('없는 slug 는 undefined 를 돌려준다', () => {

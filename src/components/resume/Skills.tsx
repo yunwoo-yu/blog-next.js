@@ -26,7 +26,7 @@ export default function Skills({ standalone = false }: { standalone?: boolean })
 						<div
 							key={group.label}
 							data-testid="skill-group"
-							className="grid gap-y-1 py-2 first:pt-0 last:pb-0 sm:grid-cols-[96px_minmax(0,1fr)] sm:items-baseline sm:gap-x-4 print:grid-cols-[84px_minmax(0,1fr)] print:gap-x-4 print:py-1.5">
+							className="grid gap-y-1 py-2 first:pt-0 last:pb-0 sm:grid-cols-[96px_minmax(0,1fr)] sm:items-baseline sm:gap-x-4 print:grid-cols-[84px_minmax(0,1fr)] print:gap-x-4 print:py-0.5">
 							<p className="text-sm text-gray-500 dark:text-gray-400 print:!text-gray-500">{group.label}</p>
 							<ul className="flex flex-wrap items-baseline text-sm font-bold leading-6 text-gray-950 dark:text-gray-50 print:!text-gray-950">
 								{group.skills.map(skill => (

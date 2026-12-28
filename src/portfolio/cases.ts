@@ -137,7 +137,7 @@ const CASE_SOURCES: PortfolioCaseSource[] = [
 		slug: 'ai-chatbot-cms',
 		title: 'AI 챗봇 사용자 서비스·운영 CMS 구축',
 		summary:
-			'답변을 순서대로 보여 주고 이전 대화를 불러와도 읽던 위치를 유지했습니다. 고객사 코드로 설정을 조회해 서버에서 메타데이터·Open Graph를 만들고, CMS에서 운영자가 값을 바꾸면 프론트엔드 재배포 없이 반영되게 했습니다.',
+			'AI 챗봇 대화 기능과 프롬프트·모델 설정 및 참조 문서를 관리하는 RAG 운영 CMS에 사용량·비용 통계 조회와 광고 노출을 연동했습니다. Next.js 전환과 고객사별 메타데이터·Open Graph·사이트맵을 구현하고 CMS의 OG 변경은 재배포 없이 반영되게 했습니다.',
 		keywords: ['OpenAI Assistants', '스크롤 위치', 'CMS', '벡터 스토어'],
 		resumeRef: {
 			organization: ORGANIZATIONS.SALIN,
@@ -149,7 +149,7 @@ const CASE_SOURCES: PortfolioCaseSource[] = [
 		slug: 'swing-frontend',
 		title: `Swing ${SWING_PROJECT_TITLE}`,
 		summary:
-			'사용자 웹 프론트엔드를 단독 개발하고 관리자 CMS 프론트엔드도 개발했습니다. 계약 수정 때 첨부파일이 사라지던 문제를 고치고, 웹 로그인을 3D 가상 오피스 진입에 연결했습니다. Unity 개발은 담당하지 않았습니다.',
+			'사용자 웹과 관리자 CMS 프론트엔드를 단독 개발했습니다. 계약 수정 때 첨부파일이 사라지던 문제를 고치고, 웹 로그인을 3D 가상 오피스 진입에 연결했습니다. Unity 개발은 담당하지 않았습니다.',
 		keywords: ['Webpack 5', 'Vite', 'S3'],
 		resumeRef: {
 			organization: ORGANIZATIONS.SALIN,

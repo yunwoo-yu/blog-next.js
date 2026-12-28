@@ -173,7 +173,7 @@ describe('/portfolio/print', () => {
 				}
 				expect(result.textContent, entry.slug).toContain(resultStage.text);
 				expect(within(page).queryByRole('table'), entry.slug).toBeNull();
-				expect(within(page).queryByRole('heading', { name: '어떻게 정했나' }), entry.slug).toBeNull();
+				expect(within(page).queryByRole('heading', { name: '설계 선택' }), entry.slug).toBeNull();
 				expect(within(page).queryByRole('heading', { name: '확인 범위와 한계' }), entry.slug).toBeNull();
 				expect(page.querySelector('[data-print-tag]'), entry.slug).toBeNull();
 				expect(page.textContent, entry.slug).not.toMatch(/구현 중 풀었던 문제|[①②③]|\(계속\)/);
@@ -255,7 +255,7 @@ describe('/portfolio/print', () => {
 	});
 
 	describe('그 밖의 작업', () => {
-		it('마지막 쪽은 일하는 방식 세 줄로 시작하고 그 뒤에 그 밖의 작업이 온다', () => {
+		it('마지막 쪽은 공통 일하는 방식으로 시작하고 그 뒤에 그 밖의 작업이 온다', () => {
 			const { container } = render(<PortfolioPrintPage />);
 			const page = pageOf(container, 'others');
 			const method = within(page).getByRole('heading', { level: 2, name: WORK_METHOD_TITLE });
@@ -312,7 +312,7 @@ describe('/portfolio/print', () => {
 	});
 
 	describe('개인 프로젝트 SpaceCraft', () => {
-		it('시스템 구조 앞에 서비스 소개·만든 이유·사용 흐름·실제 화면·결과를 싣는다', () => {
+		it('시스템 구조 앞에 서비스 소개·개발 배경·구현 내용·실제 화면·결과를 싣는다', () => {
 			const { container } = render(<PortfolioPrintPage />);
 			const page = pageOf(container, 'case', SPACECRAFT_CASE.slug);
 
@@ -321,7 +321,7 @@ describe('/portfolio/print', () => {
 			expect(page.textContent).toContain(SPACECRAFT_CASE.service);
 			expect(within(page).getByRole('heading', { level: 2, name: SPACECRAFT_CASE.title })).toBeInTheDocument();
 			expect(page.querySelector('[data-print-oneline]')?.textContent).toBe(SPACECRAFT_ONE_LINE);
-			for (const name of ['왜 만들었나', '어떻게 쓰나', '결과'])
+			for (const name of ['개발 배경', '구현 내용', '운영 현황과 남은 과제'])
 				expect(within(page).getByRole('heading', { level: 3, name })).toBeInTheDocument();
 
 			expect(within(page).queryByTestId('sequence-diagram')).not.toBeInTheDocument();
@@ -329,12 +329,11 @@ describe('/portfolio/print', () => {
 			const figure = page.querySelector('figure[data-print-screen]') as HTMLElement;
 			expect(figure.dataset.printScreen).toBe(SPACECRAFT_SCREEN.src);
 			expect(figure.querySelector('figcaption')?.textContent).toContain('테스트 데이터로 재현한 서비스 화면');
-			const result = within(page).getByRole('heading', { level: 3, name: '결과' }).closest('section') as HTMLElement;
-			expect(result.textContent).toContain('활성 사용자 37명');
-			expect(within(result).getByRole('link', { name: '공개 데모' })).toHaveAttribute(
-				'href',
-				'https://baronote.net/spaces/new',
-			);
+			const result = within(page)
+				.getByRole('heading', { level: 3, name: '운영 현황과 남은 과제' })
+				.closest('section') as HTMLElement;
+			expect(result.textContent).toContain('활성 사용자 83명');
+			expect(result.textContent).toContain('DWG 도면을 불러와 작업하고 다시 내보내는 기능은 아직 해결하지 못했으며');
 			expect(figure.compareDocumentPosition(result) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		});
 
@@ -350,9 +349,12 @@ describe('/portfolio/print', () => {
 				expect(items[index].textContent).toContain(metric.value);
 				expect(items[index].textContent).toContain(metric.note);
 			}
-			const result = within(page).getByRole('heading', { level: 3, name: '결과' }).closest('section') as HTMLElement;
+			const result = within(page)
+				.getByRole('heading', { level: 3, name: '운영 현황과 남은 과제' })
+				.closest('section') as HTMLElement;
 			expect(result.compareDocumentPosition(metrics) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-			expect(page.textContent).toContain(SPACECRAFT_STACK.join(' · '));
+			expect(page.textContent).toContain(SPACECRAFT_STACK.join(', '));
+			expect(page.textContent).not.toMatch(/1,112|582페이지뷰/);
 		});
 
 		it('시스템 구조 쪽은 리드 한 줄 아래에 사용자 흐름 4단계와 시스템 아키텍처를 차례로 보여 준다', () => {
@@ -372,8 +374,8 @@ describe('/portfolio/print', () => {
 			const steps = Array.from(page.querySelectorAll<HTMLElement>('[data-flow-step]'));
 			expect(steps.map(step => step.dataset.flowStep)).toEqual(['1', '2', '3', '4']);
 			for (const [index, step] of SPACECRAFT_FLOW.entries()) {
-				const numeral = steps[index].querySelector(`svg[data-step-number="${index + 1}"] text`);
-				expect(numeral).toHaveTextContent(String(index + 1));
+				const numeral = steps[index].querySelector(`[data-step-number="${index + 1}"]`);
+				expect(numeral).toHaveTextContent(String(index + 1).padStart(2, '0'));
 				expect(numeral).toHaveClass('font-pretendard');
 				expect(steps[index].textContent).toContain(step.title);
 				expect(steps[index].textContent).toContain(step.detail);

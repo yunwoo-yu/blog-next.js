@@ -222,11 +222,14 @@ describe('CaseStudy', () => {
 
 			expect(container.querySelector('[data-testid="flow-steps-after"]'), each.slug).toBeNull();
 			expect(container.textContent, each.slug).not.toContain('어떻게 동작하나');
+			for (const heading of container.querySelectorAll('h2,h3,h4')) {
+				expect(heading.textContent, each.slug).not.toMatch(/어떻게|왜\s|무엇을|[?？]|(?:했나|쓰나|할까|것인가)$/);
+			}
 			unmount();
 		}
 	});
 
-	it('판단은 선택/미선택 카드로, 문제는 제목 → 해결 순서의 블로그 흐름으로 보여 준다', () => {
+	it('설계 선택은 비교 목록으로, 문제는 제목과 해결 순서로 보여 준다', () => {
 		const withStory = STORIES.find(story => story.decisions.length > 0 && story.troubles.length > 0)!;
 		const each = PORTFOLIO_CASES.find(c => c.slug === withStory.slug)!;
 
@@ -237,7 +240,7 @@ describe('CaseStudy', () => {
 		const items = troubles.querySelectorAll('[data-testid="trouble"]');
 
 		expect(within(decisions).getAllByTestId('decision-chosen').length).toBeGreaterThan(0);
-		expect(within(decisions).getByRole('heading', { name: '어떻게 정했나' })).toBeInTheDocument();
+		expect(within(decisions).getByRole('heading', { name: '설계 선택' })).toBeInTheDocument();
 		for (const decision of withStory.decisions) {
 			for (const option of decision.options) {
 				const card = within(decisions).getByText(option.name).closest('[data-testid]')!;
@@ -255,7 +258,7 @@ describe('CaseStudy', () => {
 		});
 	});
 
-	it('대안이 있는 판단이 없는 사례는 "어떻게 정했나" 섹션을 그리지 않는다', () => {
+	it('대안이 있는 판단이 없는 사례는 "설계 선택" 섹션을 그리지 않는다', () => {
 		const without = STORIES.filter(story => story.decisions.length === 0);
 
 		expect(without.length).toBeGreaterThan(0);
@@ -264,7 +267,7 @@ describe('CaseStudy', () => {
 			const { container, unmount } = render(<CaseStudy item={each} />);
 
 			expect(container.querySelector('#decisions'), story.slug).toBeNull();
-			expect(container.textContent, story.slug).not.toContain('어떻게 정했나');
+			expect(container.textContent, story.slug).not.toContain('설계 선택');
 			unmount();
 		}
 	});
@@ -296,7 +299,7 @@ describe('CaseStudy', () => {
 		expect(PORTFOLIO_CASES.filter(each => getExhibit(each.slug)!.detailScreen).length).toBeGreaterThan(0);
 	});
 
-	it('해결 본문 바로 아래(어떻게 정했나 앞)에 가상의 예시 화면 figure 가 하나 있다', () => {
+	it('해결 본문 바로 아래(설계 선택 앞)에 가상의 예시 화면 figure 가 하나 있다', () => {
 		for (const each of PORTFOLIO_CASES) {
 			const example = getExampleScreen(each.slug)!;
 			const { container, unmount } = render(<CaseStudy item={each} />);
@@ -309,7 +312,7 @@ describe('CaseStudy', () => {
 			expect(figures, each.slug).toHaveLength(1);
 			expect(figure.parentElement, each.slug).toBe(contribution);
 			expect(figure.querySelector('figcaption')?.textContent, each.slug).toContain(EXAMPLE_NOTICE);
-			// 해결 본문 문단 뒤, 판단(어떻게 정했나) 앞.
+			// 해결 본문 문단 뒤, 판단(설계 선택) 앞.
 			const body = contribution.querySelector(':scope > div')!;
 			expect(body.compareDocumentPosition(figure) & Node.DOCUMENT_POSITION_FOLLOWING, each.slug).toBeTruthy();
 			if (decisions)
@@ -370,14 +373,14 @@ describe('CaseStudy', () => {
 		}
 	});
 
-	it('직접 넘긴 화면·스토리로 SpaceCraft 사례의 해결 아래 화면과 판단·구현 포인트를 보여 준다', () => {
+	it('SpaceCraft는 확인된 화면·구현 포인트를 보여 주고 추정 대안은 싣지 않는다', () => {
 		const { container } = render(
 			<CaseStudy item={SPACECRAFT_CASE} screen={SPACECRAFT_SCREEN} story={SPACECRAFT_STORY} />,
 		);
 
 		const contribution = container.querySelector('#contribution') as HTMLElement;
 		expect(within(contribution).getByRole('img', { name: SPACECRAFT_SCREEN.alt })).toBeInTheDocument();
-		expect(container.querySelector('#decisions')).not.toBeNull();
+		expect(container.querySelector('#decisions')).toBeNull();
 		expect(within(container.querySelector('#troubles') as HTMLElement).getAllByTestId('trouble')).toHaveLength(
 			SPACECRAFT_STORY.troubles.length,
 		);

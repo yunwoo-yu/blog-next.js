@@ -35,7 +35,24 @@ export const SPACECRAFT_PROPOSALS_SCREEN: ServiceScreen = {
 	caption: '예시 견적 요청에서 가견적과 업체 제안 금액 비교',
 };
 
-/** 인쇄 사례의 결과 아래에 싣는 주요 지표. 공개 뒤 실제로 측정한 값만 둔다. */
+/** 작성자가 GA4·Cloudflare·D1에서 확인해 제공한 최신 집계. 출처별 수치를 섞지 않는다. */
+export const SPACECRAFT_USAGE = {
+	period: '2026.12.20~12.28',
+	asOf: '2026.12.28 08:25 KST',
+	ga4: { activeUsers: 83, views: 441, events: 1112 },
+	cloudflare: { visits: 152, pageViews: 582, excludesBots: true },
+	d1: { members: 7, includesTestAccounts: true, savedSpaces: 2 },
+	webVitals: { lcpMs: 1032, inpMs: 80, cls: 0, percentile: 75 },
+	actions: [
+		{ label: '공간 편집', value: 94, period: '2026.12.20~12.28' },
+		{ label: '프리셋 선택', value: 22, period: '2026.12.20~12.28' },
+		{ label: '배치 툴 진입', value: 12, period: '2026.12.20~12.28' },
+		{ label: '자연어 파싱', value: 6, period: '2026.12.20~12.28' },
+		{ label: 'AI 스펙 파싱', value: 27, period: '2026.12.27 하루' },
+	],
+} as const;
+
+/** 인쇄 사례의 결과 아래에 싣는 주요 지표. */
 export interface SpacecraftMetric {
 	label: string;
 	value: string;
@@ -43,9 +60,13 @@ export interface SpacecraftMetric {
 }
 
 export const SPACECRAFT_METRICS: SpacecraftMetric[] = [
-	{ label: '출시 3일 활성', value: '37명', note: '2026.12.20~12.22 · GA4' },
-	{ label: '출시 3일 조회 / 이벤트', value: '187 / 474', note: '2026.12.20~12.22 · GA4' },
-	{ label: '웹 성능 (2026.12.23 확인)', value: 'LCP 836ms', note: 'INP 72ms · CLS 0.00 · Cloudflare' },
+	{ label: '활성 사용자', value: `${SPACECRAFT_USAGE.ga4.activeUsers}명`, note: `${SPACECRAFT_USAGE.period} GA4 집계` },
+	{ label: '가입 회원', value: `${SPACECRAFT_USAGE.d1.members}명`, note: 'D1 집계, 테스트 계정 포함' },
+	{
+		label: '웹 성능 P75',
+		value: `LCP ${(SPACECRAFT_USAGE.webVitals.lcpMs / 1000).toFixed(2)}초`,
+		note: 'Cloudflare 실측',
+	},
 ];
 
 /** 인쇄 사례의 기술 스택 한 줄. */
@@ -64,12 +85,12 @@ export const SPACECRAFT_STACK = [
 export const SPACECRAFT_TROUBLES: Trouble[] = [
 	{
 		problem: '통로 폭을 확보하기 어려울 때의 배치 기준',
-		fix: '회전된 가구끼리의 충돌은 OBB SAT로 판정했습니다. 경계·충돌·출입문 검사를 통과한 후보를 점수순으로 정렬하고, 상위 6개 후보에서 BFS로 출입문과 가구 사이에 필요한 폭의 통로가 이어지는지 확인했습니다.',
+		fix: '회전된 가구끼리 겹치는지는 OBB SAT로 검사했습니다. 공간 안에 들어가고 출입문을 막지 않는 후보 중 점수가 높은 6개를 골라, BFS로 필요한 폭의 통로가 이어지는지 확인했습니다.',
 		basis: 'code',
 		diagram: {
 			actors: ['배치 엔진', '검증 엔진', '3D 뷰어'],
 			steps: [
-				{ from: 0, to: 1, label: '공간 경계·가구 충돌·출입문 여유 검사' },
+				{ from: 0, to: 1, label: '경계와 충돌 검사, 출입문 여유 확인' },
 				{ from: 1, to: 0, label: '위반한 후보 제외', tone: 'problem' },
 				{ from: 0, to: 1, label: '상위 6개 후보의 통로 폭 확인' },
 				{ from: 1, to: 0, label: '통과 후보 우선, 없으면 점수 1위 선택', tone: 'fix' },
@@ -87,30 +108,15 @@ export const SPACECRAFT_TROUBLES: Trouble[] = [
 /** 포트폴리오 상세 페이지가 쓰는 판단·구현 포인트. */
 export const SPACECRAFT_STORY: CaseStory = {
 	slug: 'spacecraft',
-	decisions: [
-		{
-			question: '공유 링크를 받은 사람이 배치안을 어떻게 검토할까',
-			options: [
-				{
-					label: '이 방법',
-					name: '읽기 전용 공유 화면',
-					verdict: 'chosen',
-					reason:
-						'로그인 없이 배치·검증·가견적을 확인하고, 수정이 필요하면 같은 배치를 새 초안으로 가져올 수 있습니다.',
-					basis: 'code',
-				},
-				{
-					label: '다른 방법',
-					name: '편집기로 바로 이동',
-					verdict: 'rejected',
-					reason: '배치안을 확인하려는 사람에게도 편집 도구와 로그인 안내가 함께 보입니다.',
-					basis: 'code',
-				},
-			],
-		},
-	],
+	decisions: [],
 	troubles: SPACECRAFT_TROUBLES,
-	checks: ['GA4 출시 첫 3일(2026.12.20~12.22) 누적 활성 사용자 37명'],
+	checks: [
+		'공유 화면의 동작은 본문에 남기고 실제로 비교했는지 확인되지 않은 편집기 대안은 설계 선택에서 제외했습니다.',
+		'작성자가 2026.12.28 08:25 KST 기준 GA4·Cloudflare·D1 실측 집계를 제공했습니다. GA4 조회 441회와 Cloudflare 페이지뷰 582회를 구분하고 회원 7명은 테스트 계정을 포함합니다.',
+		'AI 스펙 파싱 27회는 2026.12.27 하루 집계입니다. 기능별 횟수는 순차 전환율이 아니며, 활성 사용자 전일 증가율은 비교 기준 확인 전까지 싣지 않습니다.',
+		'사용자가 건축 전공과 주변 건축 실무의 아날로그 업무를 배경으로, 프로덕트 엔지니어로서 기획·개발·운영 전 과정을 경험하려 시작했다고 확인했습니다.',
+		'사용자가 DWG 가져오기·내보내기 호환성을 해결하지 못했고 이후 도입할 계획이라고 확인했습니다. 과거 시도의 세부 실패 원인은 코드에서 확인한 현재 제약과 구분합니다.',
+	],
 };
 
 /** 포트폴리오 개요 목록·상세·인쇄가 함께 쓰는 개인 프로젝트 사례. */
@@ -120,7 +126,7 @@ export const SPACECRAFT_CASE: PortfolioCase = {
 	serviceUrl: SPACECRAFT_URL,
 	organization: '개인 프로젝트',
 	position: '개인 프로젝트',
-	service: 'SpaceCraft · baronote.net',
+	service: 'SpaceCraft',
 	period: '2026.12 ~',
 	summary:
 		'팝업스토어나 사무실을 준비하는 사람이 3D 배치와 가견적을 확인하는 서비스입니다. 완성한 배치안으로 시공 견적을 요청하고 업체 제안을 비교할 수 있습니다.',
@@ -129,25 +135,30 @@ export const SPACECRAFT_CASE: PortfolioCase = {
 		{
 			id: 'problem',
 			label: '문제',
-			heading: '왜 만들었나',
-			text: '팝업스토어를 준비하려면 가구가 몇 개 들어가는지, 손님이 지나다닐 통로가 남는지, 예산에 맞는지부터 판단해야 합니다. 배치안을 검토한 다음 시공업체에 공간과 예산을 다시 설명하는 수고를 줄이려고, 같은 배치안으로 견적을 요청할 수 있게 만들었습니다.',
-			highlights: ['같은 배치안으로 견적을 요청'],
+			heading: '개발 배경',
+			text: '건축을 전공했고 주변에도 건축 일을 하는 사람이 많습니다. 아직 수작업으로 처리되는 업무를 웹 서비스로 풀어보려고 공간 배치와 견적 요청을 연결했습니다. 프로덕트 엔지니어로서 기획에서 배포 후 운영까지 직접 맡아보는 것이 목표였습니다.',
+			highlights: ['수작업으로 처리되는 업무', '기획에서 배포 후 운영까지 직접 맡아보는 것'],
 			links: [],
 		},
 		{
 			id: 'contribution',
 			label: '기여',
-			heading: '어떻게 쓰나',
-			text: 'Three.js로 배치 편집기를 만들어 가구를 옮길 때 출입문과 통로를 다시 검사하도록 했습니다. 공유받은 사람은 로그인 없이 배치와 가견적을 확인하고, 수정하려면 같은 배치를 새 초안으로 가져올 수 있습니다.\n\n팝업스토어 배치안을 그대로 시공 견적 요청에 붙여 업체 제안을 비교할 수 있게 했습니다. 요청을 접수할 때 서버에서 가견적을 다시 계산하고 단가표 기준일과 금액 내역을 D1에 저장해 제안 비교의 기준을 남겼습니다.',
-			highlights: ['로그인 없이 배치와 가견적을 확인', '업체 제안을 비교', '단가표 기준일과 금액 내역을 D1에 저장'],
+			heading: '구현 내용',
+			text: 'Three.js 편집기에서 가구를 움직이면 출입문 앞 여유와 통로 폭을 다시 확인하도록 만들었습니다. 배치안은 로그인하지 않고도 볼 수 있게 공유하고, 같은 배치를 복사해 수정할 수 있도록 했습니다.\n\n완성한 배치안으로 시공 견적을 요청하고 업체의 제안을 비교할 수 있게 했습니다. 요청을 받을 때 서버에서 금액을 다시 계산하고 단가표 기준일과 계산 내역을 D1에 저장해, 이후 단가가 바뀌어도 요청 당시의 금액을 확인할 수 있게 했습니다.',
+			highlights: ['가구를 움직이면 출입문 앞 여유와 통로 폭을 다시 확인', '요청 당시의 금액을 확인'],
 			links: [],
 		},
 		{
 			id: 'result',
 			label: '결과',
-			text: '출시 첫 3일간 누적 활성 사용자 37명을 기록했습니다(GA4, 2026.12.20~12.22). 공개 데모에서 배치와 가견적을 바로 확인할 수 있습니다.',
-			highlights: ['활성 사용자 37명'],
-			links: [{ title: '공개 데모', url: SPACECRAFT_URL }],
+			heading: '운영 현황과 남은 과제',
+			text: `공개 후 12월 28일까지 활성 사용자 ${SPACECRAFT_USAGE.ga4.activeUsers}명을 확인했고, 가입 회원은 테스트 계정을 포함해 ${SPACECRAFT_USAGE.d1.members}명입니다. DWG 도면을 불러와 작업하고 다시 내보내는 기능은 아직 해결하지 못했으며, 기존 도면을 참고해 배치를 시작하는 기능부터 추가할 계획입니다.`,
+			highlights: [
+				`활성 사용자 ${SPACECRAFT_USAGE.ga4.activeUsers}명`,
+				`테스트 계정을 포함해 ${SPACECRAFT_USAGE.d1.members}명`,
+				'DWG 도면을 불러와 작업하고 다시 내보내는 기능은 아직 해결하지 못했으며',
+			],
+			links: [],
 		},
 	],
 };

@@ -293,7 +293,7 @@ describe('AI Talker 항목', () => {
 		expect(project.items.map(item => item.heading)).toEqual([
 			'AI 챗봇 대화 기능 개발',
 			'RAG 챗봇 운영 CMS 개발',
-			'고객사별 SSR 메타데이터 구축',
+			'Next.js 기반 SSR 전환',
 		]);
 		expect(project.items.map(item => item.caseSlug)).toEqual(['ai-chatbot-cms', undefined, undefined]);
 		for (const item of project.items) expect(item.date, item.heading).toBe('2025.01 ~ 2025.08');
@@ -301,15 +301,20 @@ describe('AI Talker 항목', () => {
 		const [chat, cms, ssr] = project.items;
 		for (const fact of ['스트리밍', '읽던 위치를 유지', '역방향 무한스크롤'])
 			expect(chat.summary, fact).toContain(fact);
-		for (const fact of ['프롬프트', 'File Search', '벡터 스토어', '방문자·대화 통계'])
+		for (const fact of [
+			'프롬프트',
+			'모델 설정',
+			'File Search',
+			'벡터 스토어',
+			'방문·대화·사용량·비용 통계',
+			'응답 횟수 기반 광고 노출',
+		])
 			expect(cms.summary, fact).toContain(fact);
-		// 본인 몫이 작거나 근거 없는 영역은 쓰지 않는다(portfolio/content-rules.test.ts 와 같은 결정).
-		expect(cms.summary).not.toMatch(/모델 설정|비용 통계|광고/);
-		for (const fact of ['고객사 코드', '서버에서 메타데이터·Open Graph', '프론트엔드 재배포 없이 반영']) {
+		for (const fact of ['고객사 코드', '서버에서 메타데이터·Open Graph', '프론트엔드 재배포 없이 반영', '사이트맵']) {
 			expect(ssr.summary, fact).toContain(fact);
 		}
-		// SSR 전환을 직접 했는지는 원문끼리 엇갈려 확인 전까지 '전환'으로 쓰지 않는다.
-		expect(ssr.summary).not.toContain('전환');
+		// 사용자가 Next.js 전체 마이그레이션과 사이트맵 구현을 본인 작업으로 확인했다.
+		expect(ssr.summary).toContain('React CSR 서비스를 Next.js 15 App Router로 전환');
 	});
 });
 
@@ -317,7 +322,10 @@ describe('Swing 항목', () => {
 	it('서비스 웹 단독 개발에 더해 공통 보일러플레이트·CMS UI 패키지 구축을 따로 적는다', () => {
 		const project = RESUME.projects.find(project => project.service === 'Swing')!;
 
-		expect(project.items.map(item => item.heading)).toEqual(['서비스 웹 단독 개발', '보일러플레이트·UI 패키지 구축']);
+		expect(project.items.map(item => item.heading)).toEqual([
+			'서비스 웹과 CMS 단독 개발',
+			'보일러플레이트·UI 패키지 구축',
+		]);
 		const [, boilerplate] = project.items;
 		expect(boilerplate.caseSlug).toBeUndefined();
 		expect(boilerplate.date).toBe('2024.01 ~ 2024.07');

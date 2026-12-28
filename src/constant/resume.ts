@@ -2,8 +2,8 @@ import type { ResumeLinkProps } from '@/components/resume/ResumeLink';
 import { ARGO_WORKFLOWS_PR_URL, HANGHAE_BP_PR_URL, REVERSE_INFINITE_SCROLL_POST_URL } from '@/constant';
 import { ORGANIZATIONS } from '@/constant/organizations';
 
-/** Swing 프로젝트 제목. 이력서·포트폴리오 상세·사례 카드·테스트가 같은 값을 쓴다. 서비스 웹만 단독, CMS 는 다른 개발자 기여가 있다. */
-export const SWING_PROJECT_TITLE = '서비스 웹 단독 개발과 관리자 CMS 프론트엔드 개발';
+/** Swing 프로젝트 제목. 사용자 확인에 따라 서비스 웹과 CMS 프론트엔드 모두 단독 개발로 적는다. */
+export const SWING_PROJECT_TITLE = '서비스 웹과 관리자 CMS 프론트엔드 단독 개발';
 export const WELLO_MARKET_PROJECT_TITLE = '웰마켙 결제·배송 흐름 신규 구축';
 
 export type Careers = {
@@ -178,15 +178,19 @@ export type SkillGroup = {
 /** 기술 스택: 나열 대신 분야별로 묶는다. 실무 경력 기술에 더해 사용자가 쓸 줄 안다고 확인한 폼·테스트·인프라·AI 도구를 함께 싣는다. */
 export const SKILL_GROUPS: SkillGroup[] = [
 	{
-		label: '프레임워크',
-		skills: ['React', 'Next.js', 'TypeScript', 'NestJS'],
+		label: '언어',
+		skills: ['JavaScript', 'TypeScript'],
+	},
+	{
+		label: '웹 개발',
+		skills: ['React', 'Next.js', 'NestJS', 'React Hook Form', 'Zod'],
 	},
 	{
 		label: '데이터·상태',
-		skills: ['TanStack Query', 'Axios', 'OpenAPI', 'React Hook Form', 'Zod', 'Zustand'],
+		skills: ['TanStack Query', 'Axios', 'OpenAPI', 'Zustand', 'Recoil', 'Jotai'],
 	},
 	{
-		label: '스타일·UI',
+		label: 'UI·스타일',
 		skills: ['Tailwind CSS', 'Emotion', 'styled-components', 'Storybook'],
 	},
 	{
@@ -408,7 +412,7 @@ const PROJECTS: ServiceProject[] = [
 		organization: ORGANIZATIONS.SALIN,
 		service: 'AI Talker',
 		serviceDescription: 'AI 챗봇 플랫폼',
-		role: ['사용자 챗봇과 운영 CMS 프론트엔드 개발', '고객사별 메타데이터·Open Graph 서버 렌더링과 CMS OG 편집'],
+		role: ['사용자 챗봇과 운영 CMS 프론트엔드 개발', 'Next.js 마이그레이션과 고객사별 서버 메타데이터·사이트맵 구현'],
 		techStack: ['React', 'Next.js 15', 'TypeScript', 'TanStack Query', 'Zustand', 'Emotion', 'OpenAI Assistants'],
 		items: [
 			{
@@ -434,16 +438,19 @@ const PROJECTS: ServiceProject[] = [
 				date: '2025.01 ~ 2025.08',
 				heading: 'RAG 챗봇 운영 CMS 개발',
 				summary:
-					'챗봇 SDK를 도입한 사업자가 프롬프트와 참조 문서를 직접 관리할 수 있는 CMS를 개발했습니다. 파일 업로드·삭제와 벡터 스토어 연결로 File Search 기반 응답을 구성하고 방문자·대화 통계 조회 기능을 구현했습니다.',
-				highlights: ['프롬프트와 참조 문서를 직접 관리할 수 있는 CMS를 개발', '방문자·대화 통계 조회 기능을 구현'],
+					'프롬프트·모델 설정과 참조 문서를 관리하는 사업자용 CMS를 개발했습니다. 벡터 스토어·File Search와 방문·대화·사용량·비용 통계 조회 및 무료 플랜의 응답 횟수 기반 광고 노출을 연동했습니다.',
+				highlights: [
+					'프롬프트·모델 설정과 참조 문서를 관리하는 사업자용 CMS를 개발',
+					'사용량·비용 통계 조회 및 무료 플랜의 응답 횟수 기반 광고 노출을 연동',
+				],
 			},
 			{
 				title: '고객사별 메타데이터·Open Graph 서버 렌더링',
 				date: '2025.01 ~ 2025.08',
-				heading: '고객사별 SSR 메타데이터 구축',
+				heading: 'Next.js 기반 SSR 전환',
 				summary:
-					'Next.js 15 App Router 서비스의 라우트를 고객사 코드 기준으로 재구성하고 고객사별 설정을 서버에서 메타데이터·Open Graph에 반영했습니다. 운영자가 CMS에서 값을 바꾸면 프론트엔드 재배포 없이 반영됩니다.',
-				highlights: ['프론트엔드 재배포 없이 반영'],
+					'React CSR 서비스를 Next.js 15 App Router로 전환했습니다. 고객사 코드 기반 라우트와 사이트맵을 구현하고 서버에서 메타데이터·Open Graph를 생성해 CMS 변경을 프론트엔드 재배포 없이 반영했습니다.',
+				highlights: ['React CSR 서비스를 Next.js 15 App Router로 전환', '프론트엔드 재배포 없이 반영'],
 			},
 		],
 	},
@@ -451,20 +458,17 @@ const PROJECTS: ServiceProject[] = [
 		organization: ORGANIZATIONS.SALIN,
 		service: 'Swing',
 		serviceDescription: 'WebGL 가상 오피스 기반 스타트업 업무 지원 플랫폼',
-		role: ['서비스 웹 프론트엔드 단독 개발과 관리자 CMS 프론트엔드 개발', '공통 보일러플레이트와 CMS UI 패키지 구축'],
+		role: ['서비스 웹과 관리자 CMS 프론트엔드 단독 개발', '공통 보일러플레이트와 CMS UI 패키지 구축'],
 		techStack: ['React', 'TypeScript', 'Webpack 5', 'Vite', 'AWS S3'],
 		items: [
 			{
 				title: SWING_PROJECT_TITLE,
 				caseSlug: 'swing-frontend',
 				date: '2024.01 ~ 2024.07',
-				heading: '서비스 웹 단독 개발',
+				heading: '서비스 웹과 CMS 단독 개발',
 				summary:
-					'가상 오피스 서비스 Swing의 사용자 웹 프론트엔드를 단독 개발하고 관리자 CMS 화면도 개발했습니다. 별도 Unity 개발자가 만든 3D 가상 오피스에도 웹 로그인 정보를 쿠키로 공유해 인증되도록 연동했습니다.',
-				highlights: [
-					'사용자 웹 프론트엔드를 단독 개발하고 관리자 CMS 화면도 개발',
-					'웹 로그인 정보를 쿠키로 공유해 인증되도록 연동',
-				],
+					'가상 오피스 서비스 Swing의 사용자 웹과 관리자 CMS 프론트엔드를 단독 개발했습니다. 별도 Unity 개발자가 만든 3D 가상 오피스에도 웹 로그인 정보를 쿠키로 공유해 인증되도록 연동했습니다.',
+				highlights: ['사용자 웹과 관리자 CMS 프론트엔드를 단독 개발', '웹 로그인 정보를 쿠키로 공유해 인증되도록 연동'],
 			},
 			{
 				title: 'Swing 공통 보일러플레이트·CMS UI 패키지 구축',

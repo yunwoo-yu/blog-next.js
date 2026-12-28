@@ -82,7 +82,8 @@ describe('인쇄 문구 데이터', () => {
 			'swing-frontend',
 			'mydata-integration',
 		]);
-		expect(PRINT_OTHERS[0].line).toContain('서버에서 생성');
+		expect(PRINT_OTHERS[0].line).toContain('서버 메타데이터');
+		expect(PRINT_OTHERS[0].line).toContain('모델 설정·사용량·비용 통계·광고 연동');
 		expect(PRINT_OTHERS[0].line).toContain('CMS의 OG 편집값을 재배포 없이 반영');
 		expect(PRINT_OTHERS[3].line).not.toMatch(/반려|성과|운영|\d/);
 		expect(PRINT_OTHERS[3].line).toContain('단계 복원');

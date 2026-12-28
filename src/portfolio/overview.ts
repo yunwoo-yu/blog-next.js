@@ -36,7 +36,7 @@ export const PORTFOLIO_KEY_RESULTS: PortfolioKeyResult[] = [
 	},
 	{
 		value: '약 70%',
-		label: '중복 기부 관련 CS 재문의 감소 · CS 담당자 확인',
+		label: '중복 기부 관련 CS 재문의 감소',
 		slug: 'donation-duplicate-guard',
 		tag: '기부',
 	},

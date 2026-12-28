@@ -1,5 +1,7 @@
-/** 포트폴리오 '일하는 방식' 블록 제목. 화면과 인쇄가 같은 값을 쓴다. */
-export const WORK_METHOD_TITLE = '일하는 방식';
+import { WORK_PRINCIPLE_TITLE, WORK_PRINCIPLES } from '@/constant/work-principles';
+
+/** 이력서·포트폴리오 화면과 인쇄가 같은 내용을 쓴다. */
+export const WORK_METHOD_TITLE = WORK_PRINCIPLE_TITLE;
 
 export interface WorkMethod {
 	/** 굵게 서는 한 줄. 무엇을 하는지 동작으로 끝낸다. */
@@ -8,22 +10,5 @@ export interface WorkMethod {
 	body: string;
 }
 
-/**
- * AI 코딩 에이전트를 쓰는 방식을 사례가 아니라 방식으로 보여 주는 블록.
- * 작업 지시서·평가 세션 분리는 agents-harness, push 전 검증은 이 저장소의 pre-push 훅에서 온 사실이다.
- * 사례(PORTFOLIO_CASES)와 섞지 않는다. 사례는 이력서 프로젝트를 참조하는 구조라 참조할 경력이 없는 방식을 넣으면 구조가 깨진다.
- */
-export const WORK_METHOD: readonly WorkMethod[] = [
-	{
-		heading: '설계와 경계는 직접 잡습니다',
-		body: '기능을 쪼개 목표·완료 조건과 API·데이터·UX 경계를 먼저 정합니다. AI 에이전트에는 기준이 명확한 작업만 맡기고, 되돌리기 어려운 결정은 직접 내립니다.',
-	},
-	{
-		heading: '구현과 검증을 분리합니다',
-		body: '자기 리뷰 편향을 막으려 구현 세션과 평가 세션을 나누고, 전후 트리 해시로 평가 뒤 수정이 없었는지 잠급니다. 타입·테스트·린트 게이트를 통과해야 완료로 봅니다.',
-	},
-	{
-		heading: '최종 품질은 직접 확인합니다',
-		body: '생성된 코드는 diff로 의도와 예외 처리를 직접 확인한 뒤 머지합니다. 이 저장소도 push 전 자동 검증을 통과해야만 배포되게 묶어 두었습니다.',
-	},
-];
+/** 구체적인 경력 사례와 분리된 공통 작업 원칙. */
+export const WORK_METHOD: readonly WorkMethod[] = WORK_PRINCIPLES.map(({ heading, text }) => ({ heading, body: text }));

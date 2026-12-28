@@ -9,7 +9,7 @@ interface CaseGlanceProps {
 
 /** 사례 맨 위에 대표 결과와 한 줄 요약을 보여 준다. */
 const CaseGlance = ({ summary, keyResult }: CaseGlanceProps) => (
-	<section aria-label="한눈에 보기" className="mt-8 rounded-3xl bg-pf-gray-50 p-6 md:p-8">
+	<section aria-label="한눈에 보기" className="mt-8 border-y border-pf-line py-6 md:py-7">
 		{keyResult && (
 			<div data-testid="case-number" className="mb-6 border-b border-pf-line pb-6">
 				<p className="text-[clamp(2.25rem,11vw,3.5rem)] font-bold leading-[1.1] tracking-[-0.03em] text-pf-blue md:text-[64px]">

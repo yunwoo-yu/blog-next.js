@@ -2,7 +2,7 @@
 
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { SPACECRAFT_ARCHITECTURE_TITLE, SPACECRAFT_FLOW_TITLE } from '@/components/portfolio/SpacecraftDiagrams';
 import { PORTFOLIO_CASES } from '@/portfolio/cases';
 import { SPACECRAFT_CASE } from '@/portfolio/spacecraft';
@@ -104,12 +104,19 @@ describe('/portfolio/spacecraft', () => {
 
 		expect(jsonLdOf(container).map(data => data['@type'])).toEqual(['CreativeWork', 'BreadcrumbList']);
 		expect(screen.getByRole('heading', { level: 1, name: SPACECRAFT_CASE.title })).toBeInTheDocument();
-		expect(screen.getByRole('heading', { name: '왜 만들었나' })).toBeInTheDocument();
-		expect(screen.getByRole('heading', { name: '어떻게 쓰나' })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: '개발 배경' })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: '구현 내용' })).toBeInTheDocument();
 		expect(screen.getByRole('heading', { name: SPACECRAFT_FLOW_TITLE })).toBeInTheDocument();
 		expect(screen.getByRole('heading', { name: SPACECRAFT_ARCHITECTURE_TITLE })).toBeInTheDocument();
 		expect(container.querySelectorAll('figure[data-service-screen]')).toHaveLength(2);
-		expect(screen.getByRole('link', { name: '공개 데모' })).toHaveAttribute('href', 'https://baronote.net/spaces/new');
+		expect(screen.queryByRole('heading', { name: '이용 현황' })).toBeNull();
+		expect(container.textContent).toContain('활성 사용자 83명');
+		expect(container.textContent).toContain('가입 회원은 테스트 계정을 포함해 7명');
+		expect(container.textContent).toContain('P75 기준 1.03초');
+		expect(container.textContent).not.toMatch(/1,112|582페이지뷰|기능별 사용 횟수/);
+		expect(
+			within(screen.getByRole('heading', { level: 1, name: SPACECRAFT_CASE.title })).getByRole('link'),
+		).toHaveAttribute('href', 'https://baronote.net/spaces/new');
 		expect(container.querySelector('ins.adsbygoogle')).toBeNull();
 	});
 });

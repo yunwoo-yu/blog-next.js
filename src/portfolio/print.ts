@@ -64,7 +64,7 @@ export const PRINT_FEATURED: readonly PrintFeatured[] = [
 export const PRINT_OTHERS: readonly PrintOther[] = [
 	{
 		slug: 'ai-chatbot-cms',
-		line: '스트림 답변·스크롤 보정과 지식 파일 관리 화면을 만들고, 고객사별 메타데이터를 서버에서 생성해 CMS의 OG 편집값을 재배포 없이 반영했습니다.',
+		line: 'RAG CMS의 프롬프트·모델 설정·사용량·비용 통계·광고 연동과 사이트맵을 구현하고, 서버 메타데이터에 CMS의 OG 편집값을 재배포 없이 반영했습니다.',
 	},
 	{
 		slug: 'wellobiz-chakra-zod',
@@ -72,7 +72,7 @@ export const PRINT_OTHERS: readonly PrintOther[] = [
 	},
 	{
 		slug: 'swing-frontend',
-		line: '사용자 웹을 단독 개발하고 관리자 화면도 개발했으며, 계약 첨부파일 유지와 웹 로그인의 3D 가상 오피스 진입 연결을 구현했습니다.',
+		line: '사용자 웹과 관리자 CMS 프론트엔드를 단독 개발하고, 계약 첨부파일 유지와 웹 로그인의 3D 가상 오피스 진입 연결을 구현했습니다.',
 	},
 	{
 		slug: 'mydata-integration',

@@ -1,3 +1,4 @@
+import { CAREER_DESCRIPTION_CAREERS } from '@/components/career-description/career-content';
 import RESUME from '@/constant/resume';
 
 import { CAREER_DETAIL } from './career-detail';
@@ -99,7 +100,6 @@ describe('포트폴리오 본문 규칙', () => {
 
 	it('확인된 정정에 어긋나는 표현이 없다', () => {
 		const banned = [
-			/사이트맵/,
 			/P091/,
 			/27개 API/,
 			/16개 라우트/,
@@ -113,17 +113,35 @@ describe('포트폴리오 본문 규칙', () => {
 		}
 	});
 
-	it('통합 챗봇에서 본인 몫이 작거나 근거 없는 영역(모델 설정·비용 통계·광고 정책)을 공개 문구에 쓰지 않는다', () => {
+	it('사용자가 확인한 AI CMS 담당 범위가 이력서·경력기술서·포트폴리오에 일관되게 들어 있다', () => {
 		const story = STORIES.find(story => story.slug === 'ai-chatbot-cms')!;
-		// 화면에 나가는 모든 글: 공통 공개 문구 + 사례 단계 본문 + 예시 화면(데이터·alt·caption).
 		const texts = [
-			...publicTexts(),
-			...PORTFOLIO_CASES.flatMap(item => item.stages.map(stage => stage.text)),
-			...EXAMPLE_SCREENS.map(example => JSON.stringify(example)),
+			RESUME.projects
+				.find(project => project.service === 'AI Talker')!
+				.items.map(item => item.summary)
+				.join(' '),
+			CAREER_DESCRIPTION_CAREERS.flatMap(career => career.serviceGroups)
+				.find(group => group.service === 'AI Talker')!
+				.projects.flatMap(project => project.details.map(detail => detail.title))
+				.join(' '),
+			PORTFOLIO_CASES.find(item => item.slug === story.slug)!
+				.stages.map(stage => stage.text)
+				.join(' '),
 		];
 
-		expect(story.checks.join(' ')).toMatch(/모델 설정·비용 통계·광고 정책은 본인 몫이 작거나 근거가 없어/);
-		for (const text of texts) expect(text, text).not.toMatch(/모델 설정|비용 통계|광고 정책/);
+		for (const text of texts) {
+			for (const fact of [
+				'프롬프트·모델 설정',
+				'참조 문서',
+				'벡터 스토어',
+				'File Search',
+				'사용량·비용 통계',
+				'응답 횟수 기반 광고 노출',
+			])
+				expect(text, fact).toContain(fact);
+			expect(text).not.toMatch(/지식 파일|지식 베이스|파인튜닝/);
+		}
+		expect(story.checks.join(' ')).not.toContain('본인 몫이 작거나');
 	});
 
 	it('아바타 성능 개선은 본인이 한 lazy·Suspense·CDN 작업과 Lighthouse 로 잰 FCP 를 함께 밝힌다', () => {
@@ -299,15 +317,15 @@ describe('포트폴리오 본문 규칙', () => {
 		}
 	});
 
-	it('Swing 결과에서 사용자 웹 단독 개발과 CMS 프론트엔드 개발을 구분한다', () => {
+	it('Swing 결과에서 사용자 확인에 따라 웹과 CMS 프론트엔드의 단독 개발을 적는다', () => {
 		const result = PORTFOLIO_CASES.find(item => item.slug === 'swing-frontend')!.stages.find(
 			stage => stage.id === 'result',
 		)!;
 
 		expect(result.text).toContain(
-			'사용자 웹은 단독 개발하고 관리자 CMS 프론트엔드도 개발해, 인증부터 가상 오피스 진입까지 연결했습니다.',
+			'사용자 웹과 관리자 CMS 프론트엔드를 단독 개발해, 인증부터 가상 오피스 진입까지 연결했습니다.',
 		);
-		for (const text of publicTexts()) expect(text, text).not.toMatch(/한 명|CMS[^.]*단독/);
+		for (const text of publicTexts()) expect(text, text).not.toMatch(/Unity WebGL 개발을 담당했/);
 	});
 
 	it('과장하는 수식어를 쓰지 않는다', () => {

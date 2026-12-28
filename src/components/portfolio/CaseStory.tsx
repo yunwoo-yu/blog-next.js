@@ -22,7 +22,7 @@ const CaseStory = ({ story }: { story: CaseStoryData | undefined }) => {
 			{decisions.length > 0 && (
 				<section id="decisions" aria-labelledby="decisions-title" className="mt-10">
 					<h3 id="decisions-title" className={subTitle}>
-						어떻게 정했나
+						설계 선택
 					</h3>
 					<ul className="mt-3 grid gap-8">
 						{decisions.map(decision => {
@@ -31,32 +31,27 @@ const CaseStory = ({ story }: { story: CaseStoryData | undefined }) => {
 
 							return (
 								<li key={decision.question}>
-									<p className="break-keep text-[15px] font-bold leading-[1.5] text-pf-gray-700">{decision.question}</p>
-									<div className={cn('mt-3 grid gap-3', rejected.length > 0 && 'sm:grid-cols-2')}>
-										{chosen.map(option => (
-											<div
-												key={option.name}
-												data-testid="decision-chosen"
-												className="rounded-2xl border border-pf-blue-100 bg-pf-blue-50 p-5">
-												<p className="text-[13px] font-bold text-pf-blue-700">{option.label}</p>
-												<p className="mt-1.5 break-keep text-[16px] font-bold leading-[1.5] text-pf-gray-900">
+									<h4 className="break-keep text-[17px] font-bold leading-[1.5] text-pf-gray-900">
+										{decision.question}
+									</h4>
+									<dl className="mt-3 divide-y divide-pf-line border-y border-pf-line">
+										{[...chosen, ...rejected].map(option => (
+											<div key={option.name} data-testid={`decision-${option.verdict}`} className="py-4">
+												<dt className="break-keep text-[16px] font-bold leading-[1.5] text-pf-gray-900">
+													<span
+														className={cn(
+															'mr-3 text-[13px] font-semibold',
+															option.verdict === 'chosen' ? 'text-pf-blue-700' : 'text-pf-gray-600',
+														)}>
+														{option.label}
+													</span>
 													{option.name}
 													{option.basis === 'draft' && <DraftBadge />}
-												</p>
-												<p className="mt-1.5 break-keep text-[15px] leading-[1.7] text-pf-gray-800">{option.reason}</p>
+												</dt>
+												<dd className="mt-2 break-keep text-[15px] leading-[1.7] text-pf-gray-700">{option.reason}</dd>
 											</div>
 										))}
-										{rejected.map(option => (
-											<div key={option.name} data-testid="decision-rejected" className="rounded-2xl bg-pf-gray-50 p-5">
-												<p className="text-[13px] font-bold text-pf-gray-700">{option.label}</p>
-												<p className="mt-1.5 break-keep text-[16px] font-bold leading-[1.5] text-pf-gray-800">
-													{option.name}
-													{option.basis === 'draft' && <DraftBadge />}
-												</p>
-												<p className="mt-1.5 break-keep text-[15px] leading-[1.7] text-pf-gray-700">{option.reason}</p>
-											</div>
-										))}
-									</div>
+									</dl>
 								</li>
 							);
 						})}

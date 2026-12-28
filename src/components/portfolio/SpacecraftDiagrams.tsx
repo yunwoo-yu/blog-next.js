@@ -1,6 +1,4 @@
-import { cn } from '@/utils/utils';
-
-import SpacecraftArchitecture, { ArchIcon, type ArchIconName } from './SpacecraftArchitecture';
+import SpacecraftArchitecture from './SpacecraftArchitecture';
 
 export const SPACECRAFT_DIAGRAM_LEAD = '3D 배치가 시공 견적 요청으로 이어지는 과정과 이를 운영하는 시스템 구조입니다.';
 
@@ -9,7 +7,6 @@ export const SPACECRAFT_ARCHITECTURE_TITLE = '시스템 아키텍처';
 const FLOW_EXAMPLE = '“8m × 6m 팝업스토어에 쇼케이스 4개, 통로 1.2m”';
 
 interface FlowStep {
-	icon: ArchIconName;
 	title: string;
 	detail: string;
 }
@@ -17,33 +14,22 @@ interface FlowStep {
 /** 사용자가 화면에서 겪는 순서대로 적은 4단계. 개발 용어보다 눈앞의 장면을 먼저 쓴다. */
 export const SPACECRAFT_FLOW: readonly FlowStep[] = [
 	{
-		icon: 'chat',
 		title: '공간 조건 입력',
 		detail: '공간 크기와 필요한 가구, 통로 폭과 예산을 문장으로 입력합니다.',
 	},
 	{
-		icon: 'shield',
-		title: '자동 배치·검증',
+		title: '자동 배치와 검증',
 		detail: '가구를 자동으로 놓고 충돌, 출입문 여유, 통로 폭을 확인합니다.',
 	},
 	{
-		icon: 'move',
-		title: '편집·가견적',
+		title: '배치 수정과 가견적',
 		detail: '3D에서 가구를 옮겨 동선을 다시 확인하고 가견적을 봅니다.',
 	},
 	{
-		icon: 'document',
 		title: '시공 견적 요청',
 		detail: '완성한 배치안으로 견적을 요청하고 받은 제안을 비교합니다.',
 	},
 ];
-
-/** 카드 사이 여백에 들어가는 방향 표시. */
-const STEP_LINK_CLASS = cn(
-	'absolute -bottom-4 left-1/2 size-3 -translate-x-1/2 rotate-90 text-pf-blue-700',
-	'md:bottom-auto md:left-auto md:right-[-1.125rem] md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:rotate-0',
-	'print:bottom-auto print:left-auto print:right-[-3.5mm] print:top-1/2 print:size-[2mm] print:translate-x-0 print:-translate-y-1/2 print:rotate-0',
-);
 
 /**
  * SpaceCraft 사례의 두 도식. 처음 보는 독자가 읽기 쉬운 순서로
@@ -63,54 +49,30 @@ const SpacecraftDiagrams = () => (
 				<strong className="mr-1.5 font-semibold text-pf-gray-900">입력 예시</strong>
 				{FLOW_EXAMPLE}
 			</p>
-			<ol className="mt-3 grid list-none gap-5 md:grid-cols-4 md:gap-6 print:mt-[2.5mm] print:grid-cols-4 print:gap-[5mm]">
-				{SPACECRAFT_FLOW.map(({ icon, title, detail }, index) => (
+			<ol className="mt-4 grid list-none divide-y divide-pf-line border-y border-pf-line md:grid-cols-4 md:gap-x-6 md:divide-y-0 print:mt-[2.5mm] print:grid-cols-4 print:gap-x-[5mm] print:divide-y-0">
+				{SPACECRAFT_FLOW.map(({ title, detail }, index) => (
 					<li
 						key={title}
 						data-flow-step={index + 1}
-						className="relative min-w-0 break-inside-avoid rounded-xl border border-pf-line bg-pf-gray-50 p-3 print:rounded-[2mm] print:px-[2.6mm] print:py-[2.4mm]">
-						<div className="flex min-h-6 items-center gap-1.5 md:min-h-10 print:min-h-[5mm]">
-							<svg
-								data-step-number={index + 1}
-								viewBox="0 0 24 24"
-								aria-hidden="true"
-								focusable="false"
-								className="block size-[22px] flex-none text-pf-blue-700 print:size-[4.6mm]">
-								<circle cx={12} cy={12} r={12} fill="currentColor" />
-								<text
-									x={12}
-									y={17}
-									fill="white"
-									fontSize={14}
-									textAnchor="middle"
-									className="font-pretendard font-bold tabular-nums">
-									{index + 1}
-								</text>
-							</svg>
-							<h4 className="min-w-0 flex-1 break-keep text-[15px] font-bold leading-[1.4] text-pf-gray-900 print:text-[9.3pt]">
-								{title}
-							</h4>
-							<ArchIcon
-								name={icon}
-								className="size-[18px] flex-none text-pf-blue-700 print:size-[4mm]"
-								strokeWidth={1.9}
-							/>
-						</div>
-						<p className="mt-1.5 break-keep text-[13px] leading-[1.5] text-pf-gray-700 print:mt-[1.5mm] print:text-[8.8pt]">
+						className="grid min-w-0 break-inside-avoid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 py-4 md:block print:block print:py-[2.5mm]">
+						<span
+							data-step-number={index + 1}
+							aria-hidden="true"
+							className="row-span-2 font-pretendard text-[13px] font-semibold tabular-nums text-pf-blue-700 print:text-[8.5pt]">
+							{String(index + 1).padStart(2, '0')}
+						</span>
+						<h4 className="break-keep text-[15px] font-bold leading-[1.4] text-pf-gray-900 md:mt-2 print:mt-[1.5mm] print:text-[9.3pt]">
+							{title}
+						</h4>
+						<p className="col-start-2 mt-1.5 break-keep text-[13px] leading-[1.5] text-pf-gray-700 print:mt-[1.5mm] print:text-[8.8pt]">
 							{detail}
 						</p>
-						{index < SPACECRAFT_FLOW.length - 1 && (
-							<ArchIcon name="chevron" className={STEP_LINK_CLASS} strokeWidth={2.4} />
-						)}
 					</li>
 				))}
 			</ol>
-			<p className="mt-3 flex items-start gap-1.5 break-keep text-[13px] text-pf-gray-700 print:mt-[2mm] print:text-[8.8pt]">
-				<ArchIcon name="share" className="mt-0.5 size-4 flex-none text-pf-blue-700 print:size-[3mm]" />
-				<span>
-					<strong className="mr-1.5 font-semibold text-pf-gray-900">배치안 공유</strong>
-					공유 링크로 로그인 없이 3D 배치와 가견적을 볼 수 있습니다.
-				</span>
+			<p className="mt-3 break-keep text-[13px] text-pf-gray-700 print:mt-[2mm] print:text-[8.8pt]">
+				<strong className="mr-1.5 font-semibold text-pf-gray-900">배치안 공유</strong>
+				로그인 없이 배치안과 가견적을 확인합니다.
 			</p>
 		</section>
 
@@ -118,7 +80,7 @@ const SpacecraftDiagrams = () => (
 			<h3 id="spacecraft-architecture" className="text-lg font-bold text-pf-gray-900 print:text-[12pt]">
 				{SPACECRAFT_ARCHITECTURE_TITLE}
 			</h3>
-			<figure className="mt-3 break-inside-avoid rounded-xl border border-pf-line p-3 print:mt-[2.5mm] print:rounded-none print:p-[4mm]">
+			<figure className="mt-3 break-inside-avoid print:mt-[2.5mm]">
 				<div className="overflow-x-auto print:overflow-visible">
 					<div className="min-w-[640px] print:min-w-0">
 						<SpacecraftArchitecture />
@@ -128,9 +90,9 @@ const SpacecraftDiagrams = () => (
 					좌우로 밀어서 전체 구조를 볼 수 있습니다.
 				</p>
 				<figcaption className="mt-2 text-[12.5px] leading-[1.45] text-pf-gray-600 print:mt-[2mm] print:text-[8pt] print:text-print-ink-3">
-					<strong className="font-semibold">운영 알림</strong> 견적 요청·제안과 API·AI 장애를 Slack의 운영·인프라 채널로
-					보낼 수 있게 했습니다. 같은 경보는 D1에서 10분 단위로 묶고, 전송은 API 응답을 막지 않도록 백그라운드에서
-					처리합니다.
+					<strong className="font-semibold">운영 알림</strong> 견적 요청과 업체 제안은 Slack 운영 채널로, API나 AI
+					장애는 인프라 채널로 보내도록 했습니다. 같은 경보는 D1에서 10분 단위로 묶고, 전송은 API 응답을 막지 않도록
+					백그라운드에서 처리합니다.
 				</figcaption>
 			</figure>
 			<p className="mt-3 text-[13px] text-pf-gray-700 print:mt-[2mm] print:text-[8.2pt]">

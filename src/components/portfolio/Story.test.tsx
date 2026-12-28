@@ -54,7 +54,7 @@ describe('Paragraphs', () => {
 });
 
 describe('CaseStory 문제 섹션', () => {
-	it('선택 여부와 별개로 각 옵션의 실제 라벨을 카드에 보여 준다', () => {
+	it('선택 여부와 별개로 각 옵션의 실제 라벨과 설명을 목록으로 보여 준다', () => {
 		const options: CaseStoryData['decisions'][number]['options'] = [
 			{ label: '지금 접근', name: '현재', verdict: 'chosen', reason: '현재 이유', basis: 'code' },
 			{ label: '처음 접근', name: '이전', verdict: 'rejected', reason: '이전 이유', basis: 'resume' },
@@ -72,7 +72,7 @@ describe('CaseStory 문제 섹션', () => {
 			expect(card.textContent).toContain(option.name);
 			expect(card.textContent).toContain(option.reason);
 		}
-		expect(container.querySelector('.sm\\:grid-cols-2')).not.toBeNull();
+		expect(container.querySelector('#decisions dl')).not.toBeNull();
 		expect(container.textContent).not.toMatch(/선택한 방법|검토했지만 고르지 않은 방법/);
 	});
 
@@ -114,7 +114,7 @@ describe('CaseStory 문제 섹션', () => {
 		expect(screen.getByText(/초안 · 개발 모드에서만 보임/)).toBeInTheDocument();
 	});
 
-	it('고르지 않은 방법이 없으면 선택한 방법 한 장만 그린다', () => {
+	it('비교 대상이 없으면 적용한 항목만 보여 준다', () => {
 		const only: CaseStoryData = {
 			...story,
 			troubles: [],
@@ -128,7 +128,7 @@ describe('CaseStory 문제 섹션', () => {
 		const { container } = render(<CaseStory story={only} />);
 
 		expect(screen.getByText('준비한 방식')).toBeInTheDocument();
-		expect(screen.getByRole('heading', { name: '어떻게 정했나' })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: '설계 선택' })).toBeInTheDocument();
 		expect(container.querySelectorAll('[data-testid="decision-chosen"]')).toHaveLength(1);
 		expect(container.querySelector('[data-testid="decision-rejected"]')).toBeNull();
 		expect(container.querySelector('.sm\\:grid-cols-2')).toBeNull();

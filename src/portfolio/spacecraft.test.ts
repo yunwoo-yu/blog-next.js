@@ -12,6 +12,7 @@ import {
 	SPACECRAFT_STACK,
 	SPACECRAFT_STORY,
 	SPACECRAFT_TROUBLES,
+	SPACECRAFT_USAGE,
 } from './spacecraft';
 
 /** 출처만 적은 괄호 조각은 문장으로 세지 않는다. */
@@ -171,20 +172,26 @@ describe('개인 프로젝트 SpaceCraft 사례', () => {
 	});
 
 	it('인쇄 지표는 실제 측정값만 싣고 결과 문단의 수치와 맞는다', () => {
-		expect(SPACECRAFT_METRICS.map(metric => metric.value)).toEqual(['37명', '187 / 474', 'LCP 836ms']);
-		expect(SPACECRAFT_METRICS[0].note).toBe('2026.12.20~12.22 · GA4');
-		expect(SPACECRAFT_METRICS[2].note).toBe('INP 72ms · CLS 0.00 · Cloudflare');
+		expect(SPACECRAFT_METRICS.map(metric => metric.value)).toEqual(['83명', '7명', 'LCP 1.03초']);
+		expect(SPACECRAFT_METRICS[0].note).toBe('2026.12.20~12.28 GA4 집계');
+		expect(SPACECRAFT_METRICS[1].note).toContain('테스트 계정 포함');
+		expect(SPACECRAFT_METRICS[2].note).toBe('Cloudflare 실측');
+		expect(SPACECRAFT_USAGE.ga4.views).toBe(441);
+		expect(SPACECRAFT_USAGE.cloudflare.pageViews).toBe(582);
+		expect(SPACECRAFT_USAGE.actions.at(-1)).toMatchObject({ value: 27, period: '2026.12.27 하루' });
 		expect(SPACECRAFT_STACK.join(' · ')).toBe(
 			'React 19 · TypeScript · Three.js · Vite · Zustand · Tailwind · Cloudflare Pages / Functions / D1 · Gemini API',
 		);
 	});
 
-	it('결과에 이용 수치의 출처와 공개 데모 링크를 담는다', () => {
+	it('운영 현황에는 이용 수치의 출처와 DWG 호환성의 현재 한계·확장 계획을 함께 담는다', () => {
 		const result = SPACECRAFT_CASE.stages.find(stage => stage.id === 'result')!;
 
-		expect(result.text).toContain('출시 첫 3일간 누적 활성 사용자 37명');
-		expect(result.text).toContain('(GA4, 2026.12.20~12.22)');
-		expect(result.text).not.toContain('28일');
-		expect(result.links).toEqual([{ title: '공개 데모', url: 'https://baronote.net/spaces/new' }]);
+		expect(result.text).toContain('활성 사용자 83명');
+		expect(result.text).toContain('12월 28일까지');
+		expect(result.text).toContain('테스트 계정을 포함해 7명');
+		expect(result.text).toContain('DWG 도면을 불러와 작업하고 다시 내보내는 기능은 아직 해결하지 못했으며');
+		expect(result.text).toContain('추가할 계획입니다');
+		expect(SPACECRAFT_CASE.serviceUrl).toBe('https://baronote.net/spaces/new');
 	});
 });
